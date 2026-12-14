@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://realjaykim.github.io/finmetriclab/sitemap.xml
+Sitemap: https://finmetriclab.com/sitemap.xml
