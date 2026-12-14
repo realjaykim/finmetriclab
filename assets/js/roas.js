@@ -130,9 +130,11 @@
         var h = Math.max(8, Math.round((x.v / max) * 88));
         return '<div class="bar ' + x.cls + '"><i style="height:' + h + 'px"></i><span>' + x.label + '<br>' + F.x(x.v, 2) + '</span></div>';
       }).join('');
-      out.lgBe.textContent = isFinite(d.be) ? F.x(d.be, 2) : '—';
-      out.lgTarget.textContent = isFinite(d.target) ? F.x(d.target, 2) : '—';
-      out.lgActual.textContent = isFinite(d.actual) ? F.x(d.actual, 2) : '—';
+      if (out.lgBe) {
+        out.lgBe.textContent = isFinite(d.be) ? F.x(d.be, 2) : '—';
+        out.lgTarget.textContent = isFinite(d.target) ? F.x(d.target, 2) : '—';
+        out.lgActual.textContent = isFinite(d.actual) ? F.x(d.actual, 2) : '—';
+      }
     } else {
       out.bars.innerHTML = '<div style="align-self:center;margin:auto;color:var(--muted-2);font-size:.82rem">Enter a positive price and cost to see the comparison</div>';
     }
