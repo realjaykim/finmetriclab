@@ -55,7 +55,7 @@
     <div class="masthead">
       <h1>Unit economics, written down.</h1>
       <p class="deck">Calculators for break-even ROAS, SaaS lifetime value and freelance rates. Each page publishes the equation it runs, the benchmark it compares against, and the assumptions that limit the answer. No account, no upload — the arithmetic happens in your browser.</p>
-      <p class="dateline">Three calculators · Every formula published on the page</p>
+      <p class="dateline">Seven calculators · Every formula published on the page</p>
     </div>
 
     <section class="index" id="tools" aria-labelledby="index-title">
@@ -70,9 +70,10 @@
             <button data-cat="all" aria-pressed="true">All</button>
             <button data-cat="ecommerce" aria-pressed="false">E-commerce</button>
             <button data-cat="saas" aria-pressed="false">SaaS</button>
+            <button data-cat="startup" aria-pressed="false">Startup</button>
             <button data-cat="freelance" aria-pressed="false">Freelance</button>
           </div>
-          <span class="index-count" id="dir-count">3 tools</span>
+          <span class="index-count" id="dir-count">7 tools</span>
         </div>
       </div>
 
@@ -110,15 +111,55 @@
         <span class="go">Open →</span>
       </a>
 
-      <div class="empty" id="dir-empty">No tool matches that search yet. Try “ROAS”, “churn” or “rate”, or see what is queued below.</div>
+      <a class="index-row" href="sku-margin/" data-tool data-cat="ecommerce" data-keywords="sku margin contribution margin break-even units cogs shipping marketplace fees return rate">
+        <span class="no">04</span>
+        <div class="entry">
+          <h3>SKU Contribution Margin &amp; Break-even Calculator</h3>
+          <p>Price, COGS, shipping, fees and return rate → margin per unit and the units that cover fixed costs.</p>
+        </div>
+        <span class="output">CM per unit · CM %<br>Break-even units</span>
+        <span class="go">Open →</span>
+      </a>
+
+      <a class="index-row" href="saas-nrr/" data-tool data-cat="saas" data-keywords="nrr net revenue retention grr gross retention expansion contraction churn arr saas">
+        <span class="no">05</span>
+        <div class="entry">
+          <h3>SaaS Net Revenue Retention (NRR) Simulator</h3>
+          <p>Starting ARR with expansion, contraction and churn → NRR, GRR and ending ARR for the cohort.</p>
+        </div>
+        <span class="output">NRR · GRR<br>Ending ARR</span>
+        <span class="go">Open →</span>
+      </a>
+
+      <a class="index-row" href="burn-runway/" data-tool data-cat="startup" data-keywords="burn rate runway zero cash date startup cash reserve fixed variable costs months">
+        <span class="no">06</span>
+        <div class="entry">
+          <h3>Startup Net Burn &amp; Runway Calculator</h3>
+          <p>Cash, revenue, fixed and variable costs → net burn per month, runway and a zero cash date.</p>
+        </div>
+        <span class="output">Net burn · Runway<br>Zero cash date</span>
+        <span class="go">Open →</span>
+      </a>
+
+      <a class="index-row" href="ad-pacing/" data-tool data-cat="ecommerce" data-keywords="ad spend pacing budget pacing mtd spend projected month end daily budget media buying">
+        <span class="no">07</span>
+        <div class="entry">
+          <h3>Ad Spend Pacing &amp; Projected Month-End Spend</h3>
+          <p>Budget, days elapsed and spend to date → pacing %, projected month-end spend and the daily number to finish on budget.</p>
+        </div>
+        <span class="output">Pacing %<br>Projected spend</span>
+        <span class="go">Open →</span>
+      </a>
+
+      <div class="empty" id="dir-empty">No tool matches that search yet. Try “ROAS”, “churn” or “margin”, or see what is queued below.</div>
 
       <div class="queued">
         <h3>In preparation</h3>
         <ul>
-          <li>Contribution margin per SKU <span>queued</span></li>
-          <li>Ad spend pacing (MTD vs. budget) <span>queued</span></li>
           <li>Affiliate / marketplace fee net-out <span>queued</span></li>
-          <li>SaaS net revenue retention <span>queued</span></li>
+          <li>Subscription cohort retention curve <span>queued</span></li>
+          <li>Inventory turnover &amp; stock cover <span>queued</span></li>
+          <li>Pricing floor from target margin <span>queued</span></li>
         </ul>
       </div>
     </section>
@@ -165,8 +206,8 @@
           <div class="a"><p>No. Every calculation runs locally in your browser. The site has no login, does not submit your inputs anywhere, and does not keep a history of your numbers.</p></div>
         </details>
         <details>
-          <summary>Why these three tools first?</summary>
-          <div class="a"><p>They answer the three questions that decide whether a business model works: what ad efficiency do I need before I lose money, what is a customer worth relative to what I pay for them, and what do I have to charge to actually keep the income. More tools are queued in the directory above.</p></div>
+          <summary>Why these tools first?</summary>
+          <div class="a"><p>They follow the money through a business model: what ad efficiency you need before losing money, what a customer or a unit is worth, whether the existing base grows on its own, how long the cash lasts, and whether the month is landing where it was planned. More tools are queued in the directory above.</p></div>
         </details>
         <details>
           <summary>Can I request a calculator or report a bug?</summary>
@@ -187,9 +228,13 @@
       <div>
         <h4>Tools</h4>
         <ul>
-          <li><a href="roas/">Break-even ROAS</a></li>
-          <li><a href="saas-ltv/">SaaS LTV / CAC</a></li>
-          <li><a href="freelance-rate/">Freelance rate</a></li>
+          <li><a href="./../roas//">Break-even ROAS</a></li>
+          <li><a href="./../sku-margin//">SKU contribution margin</a></li>
+          <li><a href="./../ad-pacing//">Ad spend pacing</a></li>
+          <li><a href="./../saas-ltv//">SaaS LTV / CAC</a></li>
+          <li><a href="./../saas-nrr//">SaaS NRR</a></li>
+          <li><a href="./../burn-runway//">Net burn &amp; runway</a></li>
+          <li><a href="./../freelance-rate//">Freelance rate</a></li>
         </ul>
       </div>
       <div>

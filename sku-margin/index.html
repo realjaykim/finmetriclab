@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKU Contribution Margin &amp; Break-even Calculator — FinMetric Lab</title>
+<meta name="description" content="Calculate contribution margin per unit, contribution margin percentage and break-even units from price, COGS, shipping, marketplace fees and return rate. Every formula and assumption is on the page.">
+<meta name="keywords" content="contribution margin calculator, SKU margin, break-even units, unit economics, return rate, marketplace fee, ecommerce margin">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://realjaykim.github.io/finmetriclab/sku-margin/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FinMetric Lab">
+<meta property="og:title" content="SKU Contribution Margin &amp; Break-even Calculator">
+<meta property="og:description" content="Price, COGS, shipping, fees and returns → contribution margin per unit and the number of units that covers fixed costs.">
+<meta property="og:url" content="https://realjaykim.github.io/finmetriclab/sku-margin/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111827">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/css/style.css?v=6">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "SKU Contribution Margin & Break-even Calculator",
+      "url": "https://realjaykim.github.io/finmetriclab/sku-margin/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "All",
+      "inLanguage": "en",
+      "description": "Calculates contribution margin per unit, contribution margin percentage and monthly break-even units from price, COGS, shipping, fees and return rate.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://realjaykim.github.io/finmetriclab/" },
+        { "@type": "ListItem", "position": 2, "name": "SKU contribution margin calculator", "item": "https://realjaykim.github.io/finmetriclab/sku-margin/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is contribution margin per unit?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Contribution margin is what one unit contributes toward fixed costs and profit after all variable costs. Here it is net revenue after returns, minus COGS, shipping and marketplace or payment fees. It is not the same as gross margin, which only subtracts COGS." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the return rate change the contribution margin?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A returned order refunds the price but keeps the cost of making and shipping the unit, and fees are usually charged on the original order. A return rate of 8% means 8% of the price never reaches you, spread across every unit you ship. That is why margin calculators that ignore returns overstate profit on fashion, footwear and home goods." }
+        },
+        {
+          "@type": "Question",
+          "name": "How is break-even units calculated?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Break-even units per month = fixed costs per month ÷ contribution margin per unit. With $9,000 of fixed costs and $14.30 of contribution per unit, you need 630 units a month just to break even." }
+        },
+        {
+          "@type": "Question",
+          "name": "Should marketplace fees be charged on the gross or net price?",
+          "acceptedAnswer": { "@type": "Answer", "text": "This calculator charges fees on the gross selling price, which is conservative: many marketplaces keep the commission on returned orders, and payment processors keep their processing fee. If your marketplace refunds commissions, lower the effective fee percentage to match your statements." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="../">FinMetric Lab<span class="brand-sub">Unit economics</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../#tools">Tools</a>
+      <a href="./" aria-current="page">SKU margin</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <div class="page-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a><span>/</span>SKU contribution margin</nav>
+      <h1>SKU Contribution Margin &amp; Break-even Calculator</h1>
+      <p class="lead">Enter the price you sell at and every variable cost attached to a shipped unit — including returns — to see what one unit really contributes and how many you must sell to cover fixed costs.</p>
+      <p class="page-meta">E-commerce · Per unit, per month · USD</p>
+    </div>
+
+    <div class="calc">
+      <form class="form-card" id="sku-form" novalidate>
+        <div class="head">
+          <h2>Inputs</h2>
+          <span class="tag">Per SKU</span>
+        </div>
+        <div class="body">
+          <div class="row2">
+            <div class="field">
+              <label for="price">Selling price</label>
+              <div class="input prefixed"><span class="prefix">$</span>
+                <input id="price" type="number" min="0" step="0.01" value="40.00">
+              </div>
+            </div>
+            <div class="field">
+              <label for="cogs">COGS / unit</label>
+              <div class="input prefixed"><span class="prefix">$</span>
+                <input id="cogs" type="number" min="0" step="0.01" value="12.00">
+              </div>
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="ship">Packaging &amp; shipping</label>
+              <div class="input prefixed"><span class="prefix">$</span>
+                <input id="ship" type="number" min="0" step="0.01" value="4.50">
+              </div>
+              <span class="hint">Outbound cost you pay per unit.</span>
+            </div>
+            <div class="field">
+              <label for="fee">Marketplace &amp; payment fees</label>
+              <div class="input suffixed"><span class="suffix">%</span>
+                <input id="fee" type="number" min="0" max="60" step="0.1" value="15">
+              </div>
+              <span class="hint">Of the gross price.</span>
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="returns">Return rate</label>
+              <div class="input suffixed"><span class="suffix">%</span>
+                <input id="returns" type="number" min="0" max="80" step="0.1" value="8">
+              </div>
+              <span class="hint">Units refunded ÷ units shipped.</span>
+            </div>
+            <div class="field">
+              <label for="fixed">Fixed costs / month</label>
+              <div class="input prefixed"><span class="prefix">$</span>
+                <input id="fixed" type="number" min="0" step="100" value="9000">
+              </div>
+              <span class="hint">Tools, salaries, ads you must cover.</span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn block" type="submit">Calculate</button>
+            <button class="btn ghost" type="reset" id="sku-reset" style="flex:none">Reset</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="result" aria-live="polite">
+        <div class="summary-strip">
+          <div class="strip-label">Contribution margin per unit</div>
+          <div class="strip-value" id="r-cm">—</div>
+          <div class="strip-sub" id="r-cm-sub">after returns, COGS, shipping and fees</div>
+          <div class="flag good" id="r-flag">—</div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi accent">
+            <div class="k">Contribution margin</div>
+            <div class="v" id="r-cm-pct">—</div>
+            <div class="s" id="r-cm-pct-sub">of net revenue</div>
+          </div>
+          <div class="kpi">
+            <div class="k">Break-even units / month</div>
+            <div class="v" id="r-be-units">—</div>
+            <div class="s" id="r-be-sub">to cover fixed costs</div>
+          </div>
+          <div class="kpi">
+            <div class="k">Break-even revenue / month</div>
+            <div class="v" id="r-be-rev">—</div>
+            <div class="s">at net price</div>
+          </div>
+          <div class="kpi">
+            <div class="k">Variable cost per unit</div>
+            <div class="v" id="r-var">—</div>
+            <div class="s" id="r-var-sub">COGS + shipping + fees + returns</div>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <h3>Where the price goes</h3>
+          <div class="bars" id="r-bars" aria-hidden="true"></div>
+        </div>
+
+        <div class="panel-box">
+          <h3>Per unit, written out</h3>
+          <div class="rows">
+            <div class="r"><span class="k">Selling price</span><span class="v" id="d-price">—</span></div>
+            <div class="r"><span class="k">Returns leakage</span><span class="v" id="d-returns">—</span></div>
+            <div class="r"><span class="k">Net revenue</span><span class="v" id="d-net">—</span></div>
+            <div class="r"><span class="k">COGS</span><span class="v" id="d-cogs">—</span></div>
+            <div class="r"><span class="k">Packaging &amp; shipping</span><span class="v" id="d-ship">—</span></div>
+            <div class="r"><span class="k">Marketplace &amp; payment fees</span><span class="v" id="d-fee">—</span></div>
+            <div class="r strong"><span class="k">Contribution margin</span><span class="v" id="d-cm">—</span></div>
+            <div class="r"><span class="k">Gross margin (price − COGS only)</span><span class="v" id="d-gross">—</span></div>
+            <div class="r"><span class="k">Units needed to cover fixed costs</span><span class="v" id="d-units">—</span></div>
+          </div>
+        </div>
+
+        <div class="callout warn" id="r-warn" hidden></div>
+        <div class="callout note">
+          <span aria-hidden="true">ⓘ</span>
+          <span>Excludes ad spend, marketplace subscription fees, storage and duties. Fees are charged on the gross price; returned units keep their COGS and shipping.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose" style="margin:22px 0 0">
+      <h2 id="what">Contribution margin, not gross margin</h2>
+      <p>Gross margin subtracts only the cost of the product. <strong>Contribution margin</strong> subtracts every cost that moves with a sale: COGS, packaging, outbound shipping, marketplace commission, payment processing — and the share of orders that come back. What is left is the money each unit contributes to fixed costs and profit.</p>
+      <p>The difference matters most in categories with returns. A $40 item with $12 COGS looks like a 70% gross margin. Add $4.50 of shipping, a 15% marketplace fee and an 8% return rate and the contribution margin is $14.30 — 38.9% of net revenue. The 70% number was never available to spend on ads.</p>
+
+      <h2 id="formula">The formula</h2>
+      <div class="formula">
+        <span class="c">// per unit shipped</span><br>
+        Net revenue = Price × (1 − Return rate)<br>
+        Fees = Price × Fee %<br>
+        <b>CM = Net revenue − COGS − Shipping − Fees</b><br>
+        CM % = CM ÷ Net revenue<br><br>
+        <span class="c">// break-even</span><br>
+        <b>Break-even units = Fixed costs ÷ CM</b><br>
+        Break-even revenue = Break-even units × Net revenue
+      </div>
+      <p>Returns are modelled as a price refund on a share of units, with the product cost and shipping already spent. Fees stay on the gross price because most marketplaces and processors keep their cut on refunded orders. If your marketplace refunds commission, enter the net effective fee instead.</p>
+
+      <h2 id="example">Worked example</h2>
+      <table>
+        <thead><tr><th>Line</th><th class="num">Per unit</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td>Selling price</td><td class="num">$40.00</td><td></td></tr>
+          <tr><td>Returns leakage (8%)</td><td class="num">−$3.20</td><td>Refunded price spread over shipped units</td></tr>
+          <tr><td>COGS</td><td class="num">−$12.00</td><td>Paid on every unit, returned or not</td></tr>
+          <tr><td>Packaging &amp; shipping</td><td class="num">−$4.50</td><td>Outbound only</td></tr>
+          <tr><td>Fees (15% of $40)</td><td class="num">−$6.00</td><td>Charged on the order</td></tr>
+          <tr><td><strong>Contribution margin</strong></td><td class="num"><strong>$14.30</strong></td><td>38.9% of $36.80 net revenue</td></tr>
+        </tbody>
+      </table>
+      <p>With $9,000 of monthly fixed costs the SKU needs <strong>630 units a month</strong> to break even, or about 21 a day. At 500 units the SKU loses roughly $1,850 a month; at 900 it contributes about $3,870.</p>
+
+      <h2 id="use">How to use the number</h2>
+      <ul>
+        <li><strong>Ad ceilings.</strong> Contribution margin is the most you can spend to acquire one order before the SKU stops paying for itself. Anything above it is bought at a loss.</li>
+        <li><strong>Assortment decisions.</strong> Rank SKUs by contribution margin, not revenue. A high-revenue SKU with a 12% margin can consume more cash than it returns.</li>
+        <li><strong>Return-rate hygiene.</strong> A 10-point rise in returns on this SKU removes $4.00 of margin per unit — more than the shipping cost. Sizing guides and photography often return more than fee negotiation.</li>
+        <li><strong>Fee changes.</strong> A marketplace moving from 12% to 18% takes $2.40 of margin here. Re-run the model before renewing a contract, not after.</li>
+      </ul>
+
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">
+        <details open>
+          <summary>Is contribution margin the same as profit?</summary>
+          <div class="a"><p>No. Contribution margin is per unit, before fixed costs, ad spend and taxes. Profit is what remains after all of those. Contribution margin answers "does selling this unit help?", profit answers "does the business make money?".</p></div>
+        </details>
+        <details>
+          <summary>What is a good contribution margin percentage?</summary>
+          <div class="a"><p>It depends on the category. DTC physical goods commonly land between 25% and 45% of net revenue; below 20% there is little room for acquisition cost or discounting, and above 50% usually means a premium position or a low return rate. The benchmark is not a target — compare SKUs within your own assortment first.</p></div>
+        </details>
+        <details>
+          <summary>Should return shipping be included?</summary>
+          <div class="a"><p>Ideally yes. This model includes the refunded price and the original shipping, but not the cost of shipping a returned unit back or refurbishing it. If you pay return labels, add that cost to packaging &amp; shipping, or raise the return rate slightly to approximate it.</p></div>
+        </details>
+        <details>
+          <summary>How do I handle bundle or multi-unit orders?</summary>
+          <div class="a"><p>Run the model on the bundle as its own SKU: bundle price, summed COGS, one shipping cost and the fee percentage that applies to the bundle. Averaging single-unit margins across a bundle usually overstates what the bundle contributes.</p></div>
+        </details>
+      </div>
+
+      <h2>Related tools</h2>
+      <div class="related">
+        <a href="../roas/"><strong>Break-even ROAS calculator</strong><span>The ad ceiling this margin implies</span></a>
+        <a href="../ad-pacing/"><strong>Ad spend pacing calculator</strong><span>Whether this month's spend is on track</span></a>
+        <a href="../burn-runway/"><strong>Net burn &amp; runway</strong><span>How fixed costs and cash interact</span></a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../">FinMetric Lab</a>
+        <p style="max-width:32em;margin:0">Unit economics calculators for e-commerce, SaaS and freelance operators. Formulas and assumptions are published on every page.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="../../roas//">Break-even ROAS</a></li>
+          <li><a href="../../sku-margin//">SKU contribution margin</a></li>
+          <li><a href="../../ad-pacing//">Ad spend pacing</a></li>
+          <li><a href="../../saas-ltv//">SaaS LTV / CAC</a></li>
+          <li><a href="../../saas-nrr//">SaaS NRR</a></li>
+          <li><a href="../../burn-runway//">Net burn &amp; runway</a></li>
+          <li><a href="../../freelance-rate//">Freelance rate</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="../about/">About</a></li>
+          <li><a href="../privacy/">Privacy policy</a></li>
+          <li><a href="../contact/">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      FinMetric Lab provides planning estimates, not financial, tax or legal advice. Results depend on the inputs you enter and on assumptions that may not match your business. Verify material decisions with your accountant or finance lead.
+      <div class="copy">© 2026 FinMetric Lab.</div>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/common.js?v=3"></script>
+<script src="../assets/js/sku-margin.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ad Spend Pacing &amp; Projected Month-End Spend Calculator — FinMetric Lab</title>
+<meta name="description" content="Compare month-to-date ad spend with the days elapsed to get a pacing percentage, a projected month-end spend and the daily budget left for the rest of the month.">
+<meta name="keywords" content="ad spend pacing calculator, budget pacing, projected monthly spend, media budget pacing, daily budget calculator, MTD ad spend">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://realjaykim.github.io/finmetriclab/ad-pacing/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FinMetric Lab">
+<meta property="og:title" content="Ad Spend Pacing &amp; Projected Month-End Spend">
+<meta property="og:description" content="Month-to-date spend versus days elapsed → pacing %, projected month-end spend and the daily budget that finishes on target.">
+<meta property="og:url" content="https://realjaykim.github.io/finmetriclab/ad-pacing/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111827">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/css/style.css?v=6">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Ad Spend Pacing & Projected Month-End Spend Calculator",
+      "url": "https://realjaykim.github.io/finmetriclab/ad-pacing/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "All",
+      "inLanguage": "en",
+      "description": "Calculates ad spend pacing percentage, projected month-end spend and the recommended daily spend for the remaining days.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://realjaykim.github.io/finmetriclab/" },
+        { "@type": "ListItem", "position": 2, "name": "Ad spend pacing calculator", "item": "https://realjaykim.github.io/finmetriclab/ad-pacing/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does a pacing percentage of 88% mean?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It means you have spent 88% of what a perfectly even budget would have spent by this point in the month. Below 100% is underspending, above 100% is overspending against the straight-line plan." }
+        },
+        {
+          "@type": "Question",
+          "name": "How is pacing calculated?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Pacing % = (spend to date ÷ monthly budget) ÷ (days elapsed ÷ days in month) × 100. It compares the share of budget used with the share of the month gone." }
+        },
+        {
+          "@type": "Question",
+          "name": "Should every day spend the same amount?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Weekends, paydays and promotions change demand, so a flat daily line is a baseline rather than a rule. Pacing is most useful for catching real drift early — a campaign stuck at 60% by mid-month rarely recovers in the last week." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix an underspending month?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Divide the remaining budget by the days left to get the daily number, then check whether the campaigns can absorb it at your target ROAS. Raising daily caps often lowers efficiency, so compare the extra spend against marginal return rather than average return." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="../">FinMetric Lab<span class="brand-sub">Unit economics</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../#tools">Tools</a>
+      <a href="./" aria-current="page">Pacing</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <div class="page-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a><span>/</span>Ad spend pacing</nav>
+      <h1>Ad Spend Pacing &amp; Projected Month-End Spend</h1>
+      <p class="lead">Month-to-date spend tells you nothing on its own. Compare it with the days elapsed to see whether the month finishes over budget, under budget, or exactly where you planned.</p>
+      <p class="page-meta">Paid media · Monthly budget · USD</p>
+    </div>
+
+    <div class="calc">
+      <form class="form-card" id="pacing-form" novalidate>
+        <div class="head">
+          <h2>Inputs</h2>
+          <span class="tag">This month</span>
+        </div>
+        <div class="body">
+          <div class="row2">
+            <div class="field">
+              <label for="budget">Monthly budget</label>
+              <div class="input prefixed"><span class="prefix">$</span>
+                <input id="budget" type="number" min="0" step="100" value="30000">
+              </div>
+            </div>
+            <div class="field">
+              <label for="days">Days in month</label>
+              <div class="input">
+                <input id="days" type="number" min="1" max="31" step="1" value="31">
+              </div>
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="elapsed">Days elapsed</label>
+              <div class="input">
+                <input id="elapsed" type="number" min="0" max="31" step="1" value="18">
+              </div>
+              <span class="hint">Count today as elapsed.</span>
+            </div>
+            <div class="field">
+              <label for="spent">Spend to date</label>
+              <div class="input prefixed"><span class="prefix">$</span>
+                <input id="spent" type="number" min="0" step="100" value="15400">
+              </div>
+              <span class="hint">Month-to-date, all campaigns.</span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn block" type="submit">Calculate</button>
+            <button class="btn ghost" type="reset" id="pacing-reset" style="flex:none">Reset</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="result" aria-live="polite">
+        <div class="summary-strip">
+          <div class="strip-label">Pacing</div>
+          <div class="strip-value" id="r-pacing">—</div>
+          <div class="strip-sub" id="r-pacing-sub">of the straight-line plan</div>
+          <div class="flag good" id="r-flag">—</div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi accent">
+            <div class="k">Projected month-end spend</div>
+            <div class="v" id="r-projected">—</div>
+            <div class="s" id="r-projected-sub">at the current daily rate</div>
+          </div>
+          <div class="kpi">
+            <div class="k">Budget remaining</div>
+            <div class="v" id="r-remaining">—</div>
+            <div class="s" id="r-remaining-sub">days left</div>
+          </div>
+          <div class="kpi">
+            <div class="k">Daily spend to finish on budget</div>
+            <div class="v" id="r-daily">—</div>
+            <div class="s">for the rest of the month</div>
+          </div>
+          <div class="kpi">
+            <div class="k">Current daily average</div>
+            <div class="v" id="r-average">—</div>
+            <div class="s" id="r-average-sub">spend ÷ days elapsed</div>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <h3>Where pacing sits</h3>
+          <div class="meter-top">
+            <span>Spend versus plan</span>
+            <span class="val" id="r-meter-val">—</span>
+          </div>
+          <div class="meter">
+            <div class="fill brand" id="r-meter-fill"></div>
+            <div class="mark" style="left:62.5%"><span>100%</span></div>
+            <div class="mark" style="left:68.75%"><span>110%</span></div>
+          </div>
+          <div class="meter-legend"><span>0%</span><span>80%</span><span>160%</span></div>
+        </div>
+
+        <div class="panel-box">
+          <h3>Spend against budget</h3>
+          <div class="bars" id="r-bars" aria-hidden="true"></div>
+        </div>
+
+        <div class="panel-box">
+          <h3>Written out</h3>
+          <div class="rows">
+            <div class="r"><span class="k">Monthly budget</span><span class="v" id="d-budget">—</span></div>
+            <div class="r"><span class="k">Spend to date</span><span class="v" id="d-spent">—</span></div>
+            <div class="r"><span class="k">Budget consumed</span><span class="v" id="d-consumed">—</span></div>
+            <div class="r"><span class="k">Month elapsed</span><span class="v" id="d-elapsed">—</span></div>
+            <div class="r"><span class="k">Even-spend target to date</span><span class="v" id="d-even">—</span></div>
+            <div class="r strong"><span class="k">Pacing</span><span class="v" id="d-pacing">—</span></div>
+            <div class="r"><span class="k">Projected month-end</span><span class="v" id="d-projected">—</span></div>
+            <div class="r"><span class="k">Overspend / underspend vs budget</span><span class="v" id="d-delta">—</span></div>
+          </div>
+        </div>
+
+        <div class="callout warn" id="r-warn" hidden></div>
+        <div class="callout note">
+          <span aria-hidden="true">ⓘ</span>
+          <span>Assumes the rest of the month spends at the current daily rate. Platform-reported spend can lag by a day, and month-end seasonality is not modelled.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose" style="margin:22px 0 0">
+      <h2 id="what">What pacing measures</h2>
+      <p>Pacing compares two percentages: how much of the budget you have used, and how much of the month has passed. Spend 51% of the budget with 58% of the month gone and you are pacing at 88% — behind plan, but recoverable. Spend 70% by the halfway point and the month is heading for a 40% overspend unless something changes.</p>
+      <p>It is a control metric, not a performance metric. A campaign can pace perfectly and still lose money; that is what break-even ROAS is for. Pacing answers a narrower question: will the budget land where it was supposed to?</p>
+
+      <h2 id="formula">The formula</h2>
+      <div class="formula">
+        <span class="c">// pace against an even monthly plan</span><br>
+        <b>Pacing % = (Spend ÷ Budget) ÷ (Days elapsed ÷ Days in month) × 100</b><br><br>
+        <span class="c">// where the month ends at the current rate</span><br>
+        Projected spend = Spend ÷ Days elapsed × Days in month<br><br>
+        <span class="c">// what to spend from here to land on budget</span><br>
+        <b>Daily spend = (Budget − Spend) ÷ (Days in month − Days elapsed)</b><br><br>
+        <span class="c">// spend level that would have been on plan today</span><br>
+        Even-spend target = Budget × Days elapsed ÷ Days in month
+      </div>
+      <p>Pacing above 100% means faster than plan, below means slower. How far from 100% is acceptable depends on how much room the platform has to adjust: a 5-point gap is usually noise, a 20-point gap at mid-month rarely closes without intervention.</p>
+
+      <h2 id="example">Worked example</h2>
+      <table>
+        <thead><tr><th>Line</th><th class="num">Value</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td>Monthly budget</td><td class="num">$30,000</td><td></td></tr>
+          <tr><td>Days in month / elapsed</td><td class="num">31 / 18</td><td>58.1% of the month gone</td></tr>
+          <tr><td>Spend to date</td><td class="num">$15,400</td><td>51.3% of budget used</td></tr>
+          <tr><td>Even-spend target to date</td><td class="num">$17,419</td><td></td></tr>
+          <tr><td><strong>Pacing</strong></td><td class="num"><strong>88.4%</strong></td><td>$2,019 behind plan</td></tr>
+          <tr><td>Projected month-end</td><td class="num">$26,522</td><td>$3,478 under budget</td></tr>
+          <tr><td>Daily spend to finish on budget</td><td class="num">$1,123</td><td>Over the remaining 13 days</td></tr>
+        </tbody>
+      </table>
+      <p>The month is on track to underspend by about $3,500. Recovering it means lifting the daily rate from $856 to $1,123 — a 31% increase. Whether that is worth doing depends on the marginal ROAS at the higher spend: if the last $3,500 buys conversions below break-even, finishing under budget is the better outcome.</p>
+
+      <h2 id="use">How to use it weekly</h2>
+      <ul>
+        <li><strong>Check twice a week, not daily.</strong> Daily noise from attribution lag makes pacing look volatile; two readings a week are enough to catch drift.</li>
+        <li><strong>Compare marginal, not average, return.</strong> The budget left should be judged by what the next dollar returns, not by the campaign's blended ROAS.</li>
+        <li><strong>Separate fixed commitments.</strong> Retainers and sponsorships are spent whether or not the month paces; pace only the flexible budget.</li>
+        <li><strong>Expect month-end seasonality.</strong> Paydays, holidays and promotions move spend. A month that ends 5% over plan on a promo week is not the same as a month that drifts 5% over on autopilot.</li>
+      </ul>
+
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">
+        <details open>
+          <summary>Is being under pace always a problem?</summary>
+          <div class="a"><p>No. If efficiency falls at higher spend, underspending protects margin. Pacing is a signal to make a deliberate choice — spend the remainder at a known marginal return, or keep it — not an instruction to spend.</p></div>
+        </details>
+        <details>
+          <summary>Should I count today as elapsed?</summary>
+          <div class="a"><p>Yes, if today's spend is included in the figure. Counting today as elapsed while excluding today's spend makes pacing look artificially low; the two inputs should cover the same days.</p></div>
+        </details>
+        <details>
+          <summary>How do platform attribution delays affect this?</summary>
+          <div class="a"><p>Spend is usually more reliable than conversions, but some platforms restate spend for a day or two. If pacing looks impossible — say 130% with no bid change — check the platform's own month-to-date figure before moving budgets.</p></div>
+        </details>
+        <details>
+          <summary>What about a 28-day or 4-week budget cycle?</summary>
+          <div class="a"><p>Set "days in month" to the length of your cycle and "days elapsed" to the days completed in it. The formulas are the same; only the labels assume a calendar month.</p></div>
+        </details>
+      </div>
+
+      <h2>Related tools</h2>
+      <div class="related">
+        <a href="../roas/"><strong>Break-even ROAS calculator</strong><span>Whether the remaining budget can pay for itself</span></a>
+        <a href="../sku-margin/"><strong>SKU contribution margin</strong><span>Margin per unit behind the ad spend</span></a>
+        <a href="../burn-runway/"><strong>Net burn &amp; runway</strong><span>How ad spend affects cash runway</span></a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../">FinMetric Lab</a>
+        <p style="max-width:32em;margin:0">Unit economics calculators for e-commerce, SaaS and freelance operators. Formulas and assumptions are published on every page.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="../../roas//">Break-even ROAS</a></li>
+          <li><a href="../../sku-margin//">SKU contribution margin</a></li>
+          <li><a href="../../ad-pacing//">Ad spend pacing</a></li>
+          <li><a href="../../saas-ltv//">SaaS LTV / CAC</a></li>
+          <li><a href="../../saas-nrr//">SaaS NRR</a></li>
+          <li><a href="../../burn-runway//">Net burn &amp; runway</a></li>
+          <li><a href="../../freelance-rate//">Freelance rate</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="../about/">About</a></li>
+          <li><a href="../privacy/">Privacy policy</a></li>
+          <li><a href="../contact/">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      FinMetric Lab provides planning estimates, not financial, tax or legal advice. Results depend on the inputs you enter and on assumptions that may not match your business. Verify material decisions with your accountant or finance lead.
+      <div class="copy">© 2026 FinMetric Lab.</div>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/common.js?v=3"></script>
+<script src="../assets/js/ad-pacing.js?v=1"></script>
+</body>
+</html>

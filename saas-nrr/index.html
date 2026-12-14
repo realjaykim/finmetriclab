@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Net Revenue Retention (NRR) Simulator — FinMetric Lab</title>
+<meta name="description" content="Turn starting ARR, expansion, contraction and churn into NRR, GRR and next-year ARR. See how much new sales are needed just to stand still, with the formula on the page.">
+<meta name="keywords" content="net revenue retention calculator, NRR calculator, GRR calculator, SaaS retention, expansion revenue, churn, ARR">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://realjaykim.github.io/finmetriclab/saas-nrr/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FinMetric Lab">
+<meta property="og:title" content="SaaS Net Revenue Retention (NRR) Simulator">
+<meta property="og:description" content="Starting ARR plus expansion minus contraction and churn → NRR, GRR and ending ARR.">
+<meta property="og:url" content="https://realjaykim.github.io/finmetriclab/saas-nrr/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111827">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/css/style.css?v=6">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "SaaS Net Revenue Retention (NRR) Simulator",
+      "url": "https://realjaykim.github.io/finmetriclab/saas-nrr/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "All",
+      "inLanguage": "en",
+      "description": "Calculates net revenue retention, gross retention and ending ARR from starting ARR, expansion, contraction and churn.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://realjaykim.github.io/finmetriclab/" },
+        { "@type": "ListItem", "position": 2, "name": "SaaS NRR simulator", "item": "https://realjaykim.github.io/finmetriclab/saas-nrr/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is net revenue retention?",
+          "acceptedAnswer": { "@type": "Answer", "text": "NRR measures how much recurring revenue a fixed group of customers keeps and grows over a period, before any new customers are added. NRR = (starting ARR + expansion − contraction − churn) ÷ starting ARR. Above 100% means the existing base grows on its own." }
+        },
+        {
+          "@type": "Question",
+          "name": "How is NRR different from GRR?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Gross revenue retention (GRR) excludes expansion revenue. GRR = (starting ARR − contraction − churn) ÷ starting ARR. GRR can never exceed 100% and shows how much revenue you keep; NRR shows whether upgrades and seat growth outweigh the losses." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a good NRR?",
+          "acceptedAnswer": { "@type": "Answer", "text": "For SaaS, NRR around 100–110% is respectable and 120% or more is strong, especially in usage-based or seat-based models. Below 90% means the installed base is shrinking fast enough that new sales mostly replace lost revenue. Benchmark by segment: enterprise accounts usually retain better than SMB." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does NRR include new customers?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. NRR is measured on the cohort that existed at the start of the period. Revenue from new logos is excluded, which is why NRR and total ARR growth can differ — a company can grow quickly on new sales while its base is leaking." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="../">FinMetric Lab<span class="brand-sub">Unit economics</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../#tools">Tools</a>
+      <a href="./" aria-current="page">NRR</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <div class="page-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a><span>/</span>SaaS NRR simulator</nav>
+      <h1>SaaS Net Revenue Retention (NRR) Simulator</h1>
+      <p class="lead">Give the revenue your existing customers start with, then what they added, what they cut and what left. The result separates retention you earned from growth you bought.</p>
+      <p class="page-meta">SaaS · Annual recurring revenue · USD</p>
+    </div>
+
+    <div class="calc">
+      <form class="form-card" id="nrr-form" novalidate>
+        <div class="head">
+          <h2>Inputs</h2>
+          <span class="tag">12-month cohort</span>
+        </div>
+        <div class="body">
+          <div class="field">
+            <label for="start">Starting ARR</label>
+            <div class="input prefixed"><span class="prefix">$</span>
+              <input id="start" type="number" min="0" step="1000" value="1200000">
+            </div>
+            <span class="hint">ARR from the customer base at the start of the period.</span>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="expansion">Expansion</label>
+              <div class="input prefixed"><span class="prefix">$</span>
+                <input id="expansion" type="number" min="0" step="1000" value="180000">
+              </div>
+              <span class="hint">Upgrades, seats, usage.</span>
+            </div>
+            <div class="field">
+              <label for="contraction">Contraction</label>
+              <div class="input prefixed"><span class="prefix">$</span>
+                <input id="contraction" type="number" min="0" step="1000" value="60000">
+              </div>
+              <span class="hint">Downgrades, fewer seats.</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="churn">Churn</label>
+            <div class="input prefixed"><span class="prefix">$</span>
+              <input id="churn" type="number" min="0" step="1000" value="96000">
+            </div>
+            <span class="hint">ARR lost from customers who cancelled.</span>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn block" type="submit">Calculate</button>
+            <button class="btn ghost" type="reset" id="nrr-reset" style="flex:none">Reset</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="result" aria-live="polite">
+        <div class="summary-strip">
+          <div class="strip-label">Net revenue retention</div>
+          <div class="strip-value" id="r-nrr">—</div>
+          <div class="strip-sub" id="r-nrr-sub">starting ARR → ending ARR, new customers excluded</div>
+          <div class="flag good" id="r-flag">—</div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi accent">
+            <div class="k">Gross retention (GRR)</div>
+            <div class="v" id="r-grr">—</div>
+            <div class="s">expansion excluded</div>
+          </div>
+          <div class="kpi">
+            <div class="k">Ending ARR</div>
+            <div class="v" id="r-end">—</div>
+            <div class="s" id="r-end-sub">12 months later</div>
+          </div>
+          <div class="kpi">
+            <div class="k">Net change in ARR</div>
+            <div class="v" id="r-change">—</div>
+            <div class="s" id="r-change-sub">expansion − contraction − churn</div>
+          </div>
+          <div class="kpi">
+            <div class="k">New ARR needed to hold flat</div>
+            <div class="v" id="r-gap">—</div>
+            <div class="s">to offset losses</div>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <h3>Where NRR sits</h3>
+          <div class="meter-top">
+            <span>Net revenue retention</span>
+            <span class="val" id="r-meter-val">—</span>
+          </div>
+          <div class="meter">
+            <div class="fill brand" id="r-meter-fill"></div>
+            <div class="mark" style="left:66.7%"><span>100%</span></div>
+            <div class="mark" style="left:80%"><span>120%</span></div>
+          </div>
+          <div class="meter-legend"><span>0%</span><span>75%</span><span>150%</span></div>
+        </div>
+
+        <div class="panel-box">
+          <h3>Cohort movement</h3>
+          <div class="bars" id="r-bars" aria-hidden="true"></div>
+        </div>
+
+        <div class="panel-box">
+          <h3>Written out</h3>
+          <div class="rows">
+            <div class="r"><span class="k">Starting ARR</span><span class="v" id="d-start">—</span></div>
+            <div class="r"><span class="k">Expansion</span><span class="v" id="d-expansion">—</span></div>
+            <div class="r"><span class="k">Contraction</span><span class="v" id="d-contraction">—</span></div>
+            <div class="r"><span class="k">Churn</span><span class="v" id="d-churn">—</span></div>
+            <div class="r strong"><span class="k">Ending ARR</span><span class="v" id="d-end">—</span></div>
+            <div class="r"><span class="k">NRR</span><span class="v" id="d-nrr">—</span></div>
+            <div class="r"><span class="k">GRR</span><span class="v" id="d-grr">—</span></div>
+            <div class="r"><span class="k">Monthly NRR equivalent</span><span class="v" id="d-monthly">—</span></div>
+          </div>
+        </div>
+
+        <div class="callout warn" id="r-warn" hidden></div>
+        <div class="callout note">
+          <span aria-hidden="true">ⓘ</span>
+          <span>Uses one starting cohort. Expansion, contraction and churn are annual amounts; new customer revenue is deliberately excluded.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose" style="margin:22px 0 0">
+      <h2 id="what">What NRR tells you</h2>
+      <p>Net revenue retention answers one question: if you sold nothing to anyone new for a year, would your recurring revenue grow or shrink? It follows a fixed cohort of customers, adds what they upgraded into, subtracts what they downgraded or cancelled, and divides by where they started.</p>
+      <p>Above 100% and the installed base pays for part of your growth. Below 100% and every new deal partly refills a leaking bucket — which is why two companies with identical sales efficiency can have very different growth.</p>
+
+      <h2 id="formula">The formula</h2>
+      <div class="formula">
+        <span class="c">// net revenue retention</span><br>
+        <b>NRR = (Starting ARR + Expansion − Contraction − Churn) ÷ Starting ARR</b><br><br>
+        <span class="c">// gross revenue retention — no expansion</span><br>
+        <b>GRR = (Starting ARR − Contraction − Churn) ÷ Starting ARR</b><br><br>
+        <span class="c">// ending ARR of the cohort</span><br>
+        Ending ARR = Starting ARR + Expansion − Contraction − Churn<br><br>
+        <span class="c">// monthly equivalent, if retention were even</span><br>
+        Monthly NRR = (Ending ARR ÷ Starting ARR)<sup>1/12</sup> − 1
+      </div>
+      <p>NRR and GRR are usually reported together because they answer different questions. GRR is the ceiling on how much revenue you keep from the base; NRR adds expansion and is the only one that can exceed 100%. A company at 115% NRR and 95% GRR is growing its base through upgrades while still losing 5% of revenue to churn — fix the churn and the same upsell motion compounds faster.</p>
+
+      <h2 id="example">Worked example</h2>
+      <table>
+        <thead><tr><th>Line</th><th class="num">ARR</th><th>What it means</th></tr></thead>
+        <tbody>
+          <tr><td>Starting ARR</td><td class="num">$1,200,000</td><td>Cohort at day one</td></tr>
+          <tr><td>Expansion</td><td class="num">+$180,000</td><td>Upgrades and usage growth</td></tr>
+          <tr><td>Contraction</td><td class="num">−$60,000</td><td>Downgrades</td></tr>
+          <tr><td>Churn</td><td class="num">−$96,000</td><td>Cancellations</td></tr>
+          <tr><td><strong>Ending ARR</strong></td><td class="num"><strong>$1,224,000</strong></td><td>102.0% NRR, 87.0% GRR</td></tr>
+        </tbody>
+      </table>
+      <p>The base grew 2% on its own. That looks fine until you compare it with the $156,000 of lost revenue: expansion had to be $156,000 just to stand still, so three quarters of the expansion effort went into replacing churn. A 5-point improvement in churn would add about $60,000 of ARR a year without a single new logo.</p>
+
+      <h2 id="use">How teams use it</h2>
+      <ul>
+        <li><strong>Set the sales target honestly.</strong> If NRR is 95%, new ARR must exceed 5% of the base just to keep total ARR flat. Put that number next to the new-business quota.</li>
+        <li><strong>Split the motion.</strong> Low GRR with high NRR points at onboarding and support; high GRR with low NRR points at pricing, packaging and upsell paths.</li>
+        <li><strong>Segment before you judge.</strong> Blended NRR hides a healthy enterprise cohort and a leaking SMB one. Run the model per segment; the average is rarely actionable.</li>
+        <li><strong>Watch the period.</strong> Monthly and annual NRR are not interchangeable. This model is annual; convert with the monthly equivalent only for comparison, not for reporting.</li>
+      </ul>
+
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">
+        <details open>
+          <summary>Can NRR be negative or above 150%?</summary>
+          <div class="a"><p>NRR floors at 0% if a cohort loses all of its revenue, and has no fixed ceiling. Values above 150% are rare and usually come from a small cohort with a large usage-based expansion event — check the base size before presenting it as a company-wide metric.</p></div>
+        </details>
+        <details>
+          <summary>Should I use ARR or MRR?</summary>
+          <div class="a"><p>Either works as long as every input uses the same unit and period. This calculator labels inputs as ARR; if you enter MRR, the ratios are identical but the dollar amounts represent one month.</p></div>
+        </details>
+        <details>
+          <summary>How do price increases show up?</summary>
+          <div class="a"><p>As expansion, if existing customers pay more for the same seats, or as a mix of expansion and churn if some leave over the increase. Record the revenue effect, not the intent — NRR measures dollars retained, not customer sentiment.</p></div>
+        </details>
+        <details>
+          <summary>Does reactivation count as NRR?</summary>
+          <div class="a"><p>Usually no. Revenue from a customer who cancelled and later returned is normally treated as new business, because they were not in the starting cohort at the measurement date. Pick one convention and keep it across periods.</p></div>
+        </details>
+      </div>
+
+      <h2>Related tools</h2>
+      <div class="related">
+        <a href="../saas-ltv/"><strong>SaaS LTV / CAC calculator</strong><span>What a retained customer is worth</span></a>
+        <a href="../burn-runway/"><strong>Net burn &amp; runway</strong><span>How long the ARR base buys you</span></a>
+        <a href="../sku-margin/"><strong>SKU contribution margin</strong><span>Per-unit margin for product businesses</span></a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../">FinMetric Lab</a>
+        <p style="max-width:32em;margin:0">Unit economics calculators for e-commerce, SaaS and freelance operators. Formulas and assumptions are published on every page.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="../../roas//">Break-even ROAS</a></li>
+          <li><a href="../../sku-margin//">SKU contribution margin</a></li>
+          <li><a href="../../ad-pacing//">Ad spend pacing</a></li>
+          <li><a href="../../saas-ltv//">SaaS LTV / CAC</a></li>
+          <li><a href="../../saas-nrr//">SaaS NRR</a></li>
+          <li><a href="../../burn-runway//">Net burn &amp; runway</a></li>
+          <li><a href="../../freelance-rate//">Freelance rate</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="../about/">About</a></li>
+          <li><a href="../privacy/">Privacy policy</a></li>
+          <li><a href="../contact/">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      FinMetric Lab provides planning estimates, not financial, tax or legal advice. Results depend on the inputs you enter and on assumptions that may not match your business. Verify material decisions with your accountant or finance lead.
+      <div class="copy">© 2026 FinMetric Lab.</div>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/common.js?v=3"></script>
+<script src="../assets/js/saas-nrr.js?v=1"></script>
+</body>
+</html>

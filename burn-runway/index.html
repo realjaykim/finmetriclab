@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Startup Net Burn &amp; Runway Calculator — FinMetric Lab</title>
+<meta name="description" content="Work out net burn rate, months of runway and the month your cash hits zero from cash in the bank, monthly revenue, fixed costs and variable costs. Formula and assumptions published.">
+<meta name="keywords" content="burn rate calculator, runway calculator, net burn, startup runway, zero cash date, cash runway months">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://realjaykim.github.io/finmetriclab/burn-runway/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FinMetric Lab">
+<meta property="og:title" content="Net Burn &amp; Runway Calculator">
+<meta property="og:description" content="Cash, revenue, fixed and variable costs → net burn per month, runway in months and a zero cash date.">
+<meta property="og:url" content="https://realjaykim.github.io/finmetriclab/burn-runway/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111827">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/css/style.css?v=6">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Startup Net Burn & Runway Calculator",
+      "url": "https://realjaykim.github.io/finmetriclab/burn-runway/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "All",
+      "inLanguage": "en",
+      "description": "Calculates net burn rate, cash runway in months and an estimated zero cash date from cash reserve, monthly revenue, fixed and variable costs.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://realjaykim.github.io/finmetriclab/" },
+        { "@type": "ListItem", "position": 2, "name": "Net burn & runway calculator", "item": "https://realjaykim.github.io/finmetriclab/burn-runway/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between gross burn and net burn?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Gross burn is total cash going out each month: fixed plus variable costs. Net burn subtracts revenue, so it is the amount of cash the business actually consumes. Runway is always calculated on net burn." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you calculate runway?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Runway in months = cash reserve ÷ net burn per month. With $750,000 of cash and $47,000 of net burn, runway is about 16 months. If revenue exceeds costs, there is no runway limit from burn alone." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does runway include money you plan to raise?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. This calculator shows runway on the cash you already have, which is the number that matters for planning a raise. A common rule is to start raising when you have 9–12 months left, because a round takes 3–6 months to close." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the zero cash date move earlier than runway suggests?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Because costs rarely stay flat. Hiring, annual software renewals and seasonality change the burn rate, so the date is an estimate at the current rate. Re-run it monthly and treat the result as the month the current trajectory runs out, not a deadline you can plan around." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="../">FinMetric Lab<span class="brand-sub">Unit economics</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../#tools">Tools</a>
+      <a href="./" aria-current="page">Runway</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <div class="page-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a><span>/</span>Net burn &amp; runway</nav>
+      <h1>Startup Net Burn &amp; Runway Calculator</h1>
+      <p class="lead">Cash in the bank, revenue and monthly costs are enough to see how fast the business consumes cash, how many months that buys, and roughly when the balance reaches zero at the current rate.</p>
+      <p class="page-meta">Startup finance · Monthly · USD</p>
+    </div>
+
+    <div class="calc">
+      <form class="form-card" id="burn-form" novalidate>
+        <div class="head">
+          <h2>Inputs</h2>
+          <span class="tag">Per month</span>
+        </div>
+        <div class="body">
+          <div class="field">
+            <label for="cash">Cash reserve</label>
+            <div class="input prefixed"><span class="prefix">$</span>
+              <input id="cash" type="number" min="0" step="1000" value="750000">
+            </div>
+            <span class="hint">Unrestricted cash today, excluding receivables.</span>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="revenue">Monthly revenue</label>
+              <div class="input prefixed"><span class="prefix">$</span>
+                <input id="revenue" type="number" min="0" step="500" value="40000">
+              </div>
+              <span class="hint">Cash collected, not bookings.</span>
+            </div>
+            <div class="field">
+              <label for="fixed">Monthly fixed costs</label>
+              <div class="input prefixed"><span class="prefix">$</span>
+                <input id="fixed" type="number" min="0" step="500" value="65000">
+              </div>
+              <span class="hint">Payroll, rent, software.</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="variable">Monthly variable costs</label>
+            <div class="input prefixed"><span class="prefix">$</span>
+              <input id="variable" type="number" min="0" step="500" value="22000">
+            </div>
+            <span class="hint">Hosting, ads, fulfilment, contractor hours.</span>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn block" type="submit">Calculate</button>
+            <button class="btn ghost" type="reset" id="burn-reset" style="flex:none">Reset</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="result" aria-live="polite">
+        <div class="summary-strip">
+          <div class="strip-label">Net burn rate</div>
+          <div class="strip-value" id="r-burn">—</div>
+          <div class="strip-sub" id="r-burn-sub">fixed + variable − revenue, per month</div>
+          <div class="flag good" id="r-flag">—</div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi accent">
+            <div class="k">Runway</div>
+            <div class="v" id="r-runway">—</div>
+            <div class="s" id="r-runway-sub">at the current burn rate</div>
+          </div>
+          <div class="kpi">
+            <div class="k">Zero cash date</div>
+            <div class="v" id="r-date">—</div>
+            <div class="s">estimated</div>
+          </div>
+          <div class="kpi">
+            <div class="k">Gross burn</div>
+            <div class="v" id="r-gross">—</div>
+            <div class="s">fixed + variable</div>
+          </div>
+          <div class="kpi">
+            <div class="k">Revenue coverage</div>
+            <div class="v" id="r-cover">—</div>
+            <div class="s" id="r-cover-sub">of monthly costs</div>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <h3>Cash in and out, each month</h3>
+          <div class="bars" id="r-bars" aria-hidden="true"></div>
+        </div>
+
+        <div class="panel-box">
+          <h3>Written out</h3>
+          <div class="rows">
+            <div class="r"><span class="k">Cash reserve</span><span class="v" id="d-cash">—</span></div>
+            <div class="r"><span class="k">Monthly revenue</span><span class="v" id="d-revenue">—</span></div>
+            <div class="r"><span class="k">Fixed costs</span><span class="v" id="d-fixed">—</span></div>
+            <div class="r"><span class="k">Variable costs</span><span class="v" id="d-variable">—</span></div>
+            <div class="r"><span class="k">Gross burn</span><span class="v" id="d-gross">—</span></div>
+            <div class="r strong"><span class="k">Net burn</span><span class="v" id="d-burn">—</span></div>
+            <div class="r"><span class="k">Runway (months)</span><span class="v" id="d-runway">—</span></div>
+            <div class="r"><span class="k">Cash remaining after 12 months</span><span class="v" id="d-year">—</span></div>
+          </div>
+        </div>
+
+        <div class="callout warn" id="r-warn" hidden></div>
+        <div class="callout note">
+          <span aria-hidden="true">ⓘ</span>
+          <span>Assumes constant revenue and costs, no new funding, no receivables delay and no capex. The zero cash date is today plus runway at the current rate.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose" style="margin:22px 0 0">
+      <h2 id="what">Burn and runway, defined</h2>
+      <p><strong>Gross burn</strong> is everything that leaves the account in a month. <strong>Net burn</strong> is what leaves after revenue comes in — the number that actually drains the balance. <strong>Runway</strong> is how many months the current cash lasts at the current net burn.</p>
+      <p>The distinction matters when revenue is growing. A company with $87,000 of gross burn and $40,000 of revenue burns $47,000 net, so $750,000 of cash lasts about 16 months. If revenue doubles, the same cash lasts far longer without any cost-cutting — which is why runway should be re-run whenever the revenue line moves.</p>
+
+      <h2 id="formula">The formula</h2>
+      <div class="formula">
+        <span class="c">// monthly cash flow</span><br>
+        Gross burn = Fixed costs + Variable costs<br>
+        <b>Net burn = Gross burn − Monthly revenue</b><br><br>
+        <span class="c">// how long the cash lasts</span><br>
+        <b>Runway (months) = Cash reserve ÷ Net burn</b><br>
+        Zero cash date ≈ Today + Runway months<br><br>
+        <span class="c">// if net burn ≤ 0</span><br>
+        Cash-flow positive → no runway limit from burn
+      </div>
+      <p>Runway is a straight-line projection: it assumes the burn rate holds. In practice burn steps up with hiring and annual renewals, so treat the zero cash date as the month the current trajectory runs out rather than a date you can plan around.</p>
+
+      <h2 id="example">Worked example</h2>
+      <table>
+        <thead><tr><th>Line</th><th class="num">Monthly</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td>Revenue</td><td class="num">$40,000</td><td></td></tr>
+          <tr><td>Fixed costs</td><td class="num">−$65,000</td><td>Team, rent, tooling</td></tr>
+          <tr><td>Variable costs</td><td class="num">−$22,000</td><td>Hosting, ads, fulfilment</td></tr>
+          <tr><td><strong>Net burn</strong></td><td class="num"><strong>$47,000</strong></td><td>Gross burn $87,000</td></tr>
+          <tr><td>Cash reserve</td><td class="num">$750,000</td><td></td></tr>
+          <tr><td><strong>Runway</strong></td><td class="num"><strong>15.9 months</strong></td><td>$750,000 ÷ $47,000</td></tr>
+        </tbody>
+      </table>
+      <p>Revenue covers 46% of monthly costs. To reach cash-flow neutral the company needs $47,000 more revenue a month, or $47,000 less cost — cutting variable costs alone would not be enough, which points at pricing or headcount rather than ad spend.</p>
+
+      <h2 id="use">How to use it</h2>
+      <ul>
+        <li><strong>Start raising at 9–12 months.</strong> A round typically takes 3–6 months from first meeting to money in the bank; waiting until 6 months left removes your negotiating position.</li>
+        <li><strong>Model the next hire before you make it.</strong> One senior hire at $12,000 fully loaded cuts runway by roughly 3 months here. Run the number before the offer, not after.</li>
+        <li><strong>Separate fixed from variable.</strong> Variable costs scale with revenue and can be trimmed fast; fixed costs cannot. A high fixed share makes the burn rate inflexible.</li>
+        <li><strong>Track net, report gross.</strong> Boards want gross burn for cost discipline and net burn for the cash question. Keep both in the same sheet so the gap is visible.</li>
+      </ul>
+
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">
+        <details open>
+          <summary>Should I use cash collected or bookings for revenue?</summary>
+          <div class="a"><p>Cash collected. Runway is a bank balance question, so annual prepayments help the month they land and receivables that arrive 60 days later do not. If your billing is annual, model a smoothed monthly figure to avoid a runway that looks better than it is.</p></div>
+        </details>
+        <details>
+          <summary>Where do one-off costs go?</summary>
+          <div class="a"><p>Out of the monthly rate. Legal fees for a raise, a deposit or a hardware purchase are not recurring, so spread them over the months they affect or keep a separate line. Mixing them into monthly burn distorts runway.</p></div>
+        </details>
+        <details>
+          <summary>What runway is considered healthy?</summary>
+          <div class="a"><p>For an early-stage company, 12–18 months is the usual planning range and 6 months is a warning sign. The right number depends on your raise timeline and how quickly costs can be cut; what matters is that runway exceeds the time you need to close the next round.</p></div>
+        </details>
+        <details>
+          <summary>Does the calculator include taxes and interest?</summary>
+          <div class="a"><p>No. Add them to fixed costs if they are material — for example a loan repayment or an expected tax bill. The model also ignores working-capital swings such as inventory build, which can consume cash without appearing as an expense.</p></div>
+        </details>
+      </div>
+
+      <h2>Related tools</h2>
+      <div class="related">
+        <a href="../saas-nrr/"><strong>SaaS NRR simulator</strong><span>How much the base grows without new sales</span></a>
+        <a href="../ad-pacing/"><strong>Ad spend pacing</strong><span>Keep acquisition spend inside the month</span></a>
+        <a href="../freelance-rate/"><strong>Freelance rate calculator</strong><span>Revenue needed to cover costs</span></a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../">FinMetric Lab</a>
+        <p style="max-width:32em;margin:0">Unit economics calculators for e-commerce, SaaS and freelance operators. Formulas and assumptions are published on every page.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="../../roas//">Break-even ROAS</a></li>
+          <li><a href="../../sku-margin//">SKU contribution margin</a></li>
+          <li><a href="../../ad-pacing//">Ad spend pacing</a></li>
+          <li><a href="../../saas-ltv//">SaaS LTV / CAC</a></li>
+          <li><a href="../../saas-nrr//">SaaS NRR</a></li>
+          <li><a href="../../burn-runway//">Net burn &amp; runway</a></li>
+          <li><a href="../../freelance-rate//">Freelance rate</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="../about/">About</a></li>
+          <li><a href="../privacy/">Privacy policy</a></li>
+          <li><a href="../contact/">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      FinMetric Lab provides planning estimates, not financial, tax or legal advice. Results depend on the inputs you enter and on assumptions that may not match your business. Verify material decisions with your accountant or finance lead.
+      <div class="copy">© 2026 FinMetric Lab.</div>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/common.js?v=3"></script>
+<script src="../assets/js/burn-runway.js?v=1"></script>
+</body>
+</html>
