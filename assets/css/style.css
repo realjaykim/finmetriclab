@@ -290,12 +290,13 @@ input[type=number] { -moz-appearance: textfield; }
 .callout b { font-weight: 750; }
 
 /* chart */
-.bars { display: flex; align-items: flex-end; gap: 10px; min-height: 150px; padding-top: 26px; }
+.bars { display: flex; align-items: flex-end; gap: 10px; min-height: 132px; padding-top: 10px; }
 .bars .bar { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 8px; height: 100%; }
 .bars .bar i { display: block; width: 100%; max-width: 54px; border-radius: 5px 5px 2px 2px; background: var(--soft-2); }
 .bars .bar span { font-size: .66rem; line-height: 1.3; color: var(--muted-2); font-weight: 650; text-align: center; white-space: normal; }
 .bars .bar.on span, .bars .bar.good span { color: var(--ink-2); }
 .bars .bar.on i { background: linear-gradient(180deg, #8b85f5, #4f46e5); }
+.bars .bar.mid i { background: linear-gradient(180deg, #d9d7fb, #b3aef8); }
 .bars .bar.good i { background: linear-gradient(180deg, #6ee7b7, #10b981); }
 
 /* prose */

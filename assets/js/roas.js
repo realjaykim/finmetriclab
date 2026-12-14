@@ -120,14 +120,14 @@
     /* bars */
     var vals = [
       { label: 'Break-even', v: d.be, cls: 'on' },
-      { label: '20% margin', v: d.target, cls: '' },
+      { label: '20% margin', v: d.target, cls: 'mid' },
       { label: 'Actual', v: d.actual, cls: 'good' }
     ].filter(function (x) { return isFinite(x.v) && x.v > 0; });
 
     if (vals.length) {
       var max = Math.max.apply(null, vals.map(function (x) { return x.v; }));
       out.bars.innerHTML = vals.map(function (x) {
-        var h = Math.max(8, Math.round((x.v / max) * 88));
+        var h = Math.max(10, Math.round((x.v / max) * 96));
         return '<div class="bar ' + x.cls + '"><i style="height:' + h + 'px"></i><span>' + x.label + '<br>' + F.x(x.v, 2) + '</span></div>';
       }).join('');
       if (out.lgBe) {
