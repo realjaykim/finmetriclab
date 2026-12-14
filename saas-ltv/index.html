@@ -14,9 +14,12 @@
 <meta property="og:description" content="LTV, LTV:CAC ratio and payback months from four inputs, with benchmarks marked.">
 <meta property="og:url" content="https://realjaykim.github.io/finmetriclab/saas-ltv/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#111827">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/css/style.css?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/css/style.css?v=5">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -73,10 +76,7 @@
 
 <header class="site-header">
   <div class="container inner">
-    <a class="brand" href="../">
-      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M21 20H3"/></svg></span>
-      <span class="full">FinMetric<span style="color:var(--muted-2);font-weight:600"> Lab</span></span>
-    </a>
+    <a class="brand" href="../">FinMetric Lab<span class="brand-sub">Unit economics</span></a>
     <nav class="nav" aria-label="Main">
       <a href="../#tools">Tools</a>
       <a href="./" aria-current="page">LTV / CAC</a>
@@ -92,12 +92,7 @@
       <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a><span>/</span>SaaS LTV / CAC</nav>
       <h1>SaaS LTV / CAC &amp; Payback Calculator</h1>
       <p class="lead">Four inputs — ARPA, gross margin, monthly churn and CAC — and you get lifetime value, the LTV:CAC ratio against the 3:1 benchmark, and how many months it takes to earn back acquisition cost.</p>
-      <div class="pills">
-        <span class="pill brand">SaaS</span>
-        <span class="pill">Subscription unit economics</span>
-        <span class="pill">Monthly churn</span>
-        <span class="pill">USD</span>
-      </div>
+      <p class="page-meta">SaaS · Subscription unit economics · Monthly churn · USD</p>
     </div>
 
     <div class="calc">
@@ -148,10 +143,10 @@
       </form>
 
       <div class="result" aria-live="polite">
-        <div class="hero-metric">
-          <div class="cap">Lifetime value (gross profit)</div>
-          <div class="big" id="r-ltv">—</div>
-          <div class="sub" id="r-ltv-sub">ARPA × gross margin ÷ churn</div>
+        <div class="summary-strip">
+          <div class="strip-label">Lifetime value (gross profit)</div>
+          <div class="strip-value" id="r-ltv">—</div>
+          <div class="strip-sub" id="r-ltv-sub">ARPA × gross margin ÷ churn</div>
           <div class="flag good" id="r-flag">—</div>
         </div>
 
@@ -300,8 +295,8 @@
   <div class="container">
     <div class="cols">
       <div>
-        <a class="brand" href="../"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M21 20H3"/></svg></span><span>FinMetric Lab</span></a>
-        <p style="max-width:30em;margin:0">Unit economics calculators for e-commerce, SaaS and freelance operators. Formulas and assumptions are published on every page.</p>
+        <a class="brand" href="../">FinMetric Lab</a>
+        <p style="max-width:32em;margin:0">Unit economics calculators for e-commerce, SaaS and freelance operators. Formulas and assumptions are published on every page.</p>
       </div>
       <div>
         <h4>Tools</h4>
@@ -327,7 +322,7 @@
   </div>
 </footer>
 
-<script src="../assets/js/common.js?v=2"></script>
-<script src="../assets/js/saas-ltv.js?v=2"></script>
+<script src="../assets/js/common.js?v=3"></script>
+<script src="../assets/js/saas-ltv.js?v=3"></script>
 </body>
 </html>

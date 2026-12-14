@@ -14,9 +14,12 @@
 <meta property="og:description" content="Turn a target net income into an hourly rate, day rate and monthly tax reserve.">
 <meta property="og:url" content="https://realjaykim.github.io/finmetriclab/freelance-rate/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#111827">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/css/style.css?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/css/style.css?v=5">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -73,10 +76,7 @@
 
 <header class="site-header">
   <div class="container inner">
-    <a class="brand" href="../">
-      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M21 20H3"/></svg></span>
-      <span class="full">FinMetric<span style="color:var(--muted-2);font-weight:600"> Lab</span></span>
-    </a>
+    <a class="brand" href="../">FinMetric Lab<span class="brand-sub">Unit economics</span></a>
     <nav class="nav" aria-label="Main">
       <a href="../#tools">Tools</a>
       <a href="./" aria-current="page">Freelance rate</a>
@@ -92,12 +92,7 @@
       <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a><span>/</span>Freelance rate</nav>
       <h1>Freelance Hourly Rate &amp; Tax Reserve Calculator</h1>
       <p class="lead">Tell it the income you actually want to keep, how many hours you can bill, and your tax rate. It returns the rate to quote, an 8-hour day rate, and the amount to move into a tax account each month.</p>
-      <div class="pills">
-        <span class="pill brand">Freelance</span>
-        <span class="pill">Pricing</span>
-        <span class="pill">Self-employment tax</span>
-        <span class="pill">USD</span>
-      </div>
+      <p class="page-meta">Freelance · Pricing · Self-employment tax · USD</p>
     </div>
 
     <div class="calc">
@@ -156,10 +151,10 @@
       </form>
 
       <div class="result" aria-live="polite">
-        <div class="hero-metric">
-          <div class="cap">Recommended hourly rate</div>
-          <div class="big" id="r-hourly">—</div>
-          <div class="sub" id="r-hourly-sub">across — billable hours a year</div>
+        <div class="summary-strip">
+          <div class="strip-label">Recommended hourly rate</div>
+          <div class="strip-value" id="r-hourly">—</div>
+          <div class="strip-sub" id="r-hourly-sub">across — billable hours a year</div>
           <div class="flag good" id="r-flag">—</div>
         </div>
 
@@ -294,8 +289,8 @@
   <div class="container">
     <div class="cols">
       <div>
-        <a class="brand" href="../"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M21 20H3"/></svg></span><span>FinMetric Lab</span></a>
-        <p style="max-width:30em;margin:0">Unit economics calculators for e-commerce, SaaS and freelance operators. Formulas and assumptions are published on every page.</p>
+        <a class="brand" href="../">FinMetric Lab</a>
+        <p style="max-width:32em;margin:0">Unit economics calculators for e-commerce, SaaS and freelance operators. Formulas and assumptions are published on every page.</p>
       </div>
       <div>
         <h4>Tools</h4>
@@ -321,7 +316,7 @@
   </div>
 </footer>
 
-<script src="../assets/js/common.js?v=2"></script>
-<script src="../assets/js/freelance-rate.js?v=2"></script>
+<script src="../assets/js/common.js?v=3"></script>
+<script src="../assets/js/freelance-rate.js?v=3"></script>
 </body>
 </html>
