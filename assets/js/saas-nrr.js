@@ -96,7 +96,7 @@
     out.endSub.textContent = isFinite(d.nrr) ? (d.end >= d.start ? 'up ' : 'down ') + F.compact(Math.abs(d.end - d.start)) + ' on the cohort' : '12 months later';
     out.change.innerHTML = signed(d.change);
     out.changeSub.textContent = signed(d.expansion) + ' expansion − ' + F.compact(d.losses) + ' lost';
-    out.gap.innerHTML = F.compact(d.gap);
+    out.gap.innerHTML = d.gap > 0 ? F.compact(d.gap) : '$0';
     out.gap.title = 'New ARR required to keep total ARR flat for this cohort';
 
     var parts = [
