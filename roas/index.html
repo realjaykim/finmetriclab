@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Break-Even ROAS Calculator (Shopify &amp; E-commerce) — FinMetric Lab</title>
+<meta name="description" content="Calculate your break-even ROAS from product price, COGS, shipping and payment fees. See net profit per order, contribution margin, and the ROAS you need for a 20% net margin.">
+<meta name="keywords" content="break-even ROAS calculator, ROAS calculator, Shopify ROAS, ecommerce unit economics, target ROAS, contribution margin">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://realjaykim.github.io/finmetriclab/roas/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FinMetric Lab">
+<meta property="og:title" content="Break-Even ROAS Calculator">
+<meta property="og:description" content="Find the ROAS where paid ads stop losing money — from price, COGS, shipping and payment fees.">
+<meta property="og:url" content="https://realjaykim.github.io/finmetriclab/roas/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Break-Even ROAS Calculator",
+      "url": "https://realjaykim.github.io/finmetriclab/roas/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "All",
+      "inLanguage": "en",
+      "description": "Calculates break-even ROAS, net profit per order, contribution margin and the ROAS required for a 20% net margin.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://realjaykim.github.io/finmetriclab/" },
+        { "@type": "ListItem", "position": 2, "name": "Break-even ROAS calculator", "item": "https://realjaykim.github.io/finmetriclab/roas/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is break-even ROAS?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Break-even ROAS is the return on ad spend at which ad spend equals your gross profit per order, so net profit is exactly zero. It equals product price divided by contribution margin per order (price minus COGS, shipping and payment fees). Below that ROAS you lose money on every order you sell through ads." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I calculate break-even ROAS?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Break-even ROAS = Price ÷ (Price − COGS − Shipping − Payment fees). Example: a $49.99 product with $14 COGS, $5.50 shipping and a 2.9% payment fee leaves $29.04 of contribution margin, so break-even ROAS is 49.99 ÷ 29.04 = 1.72." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my break-even ROAS so low compared to my target?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Break-even ROAS only covers your product and payment costs — it leaves zero profit. The ROAS you actually need must also cover fixed costs, returns, and the profit you want to keep. That is why target ROAS is usually well above break-even." }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I include shipping revenue in the calculation?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, if you charge customers for shipping, add that amount to the price you enter (or net the shipping cost against it), so the revenue side reflects what an order actually brings in. If you offer free shipping, enter the real cost in the shipping field." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="../">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M21 20H3"/></svg></span>
+      <span class="full">FinMetric<span style="color:var(--muted-2);font-weight:600"> Lab</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../#tools">Tools</a>
+      <a href="./" aria-current="page">ROAS</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <div class="page-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a><span>/</span>Break-even ROAS</nav>
+      <h1>Break-Even ROAS Calculator</h1>
+      <p class="lead">Set your price, costs and payment fee to find the ROAS where paid traffic stops losing money — plus the target ROAS that actually leaves you a 20% net margin.</p>
+      <div class="pills">
+        <span class="pill brand">E-commerce / Shopify</span>
+        <span class="pill">Contribution margin</span>
+        <span class="pill">USD</span>
+        <span class="pill">No sign-up</span>
+      </div>
+    </div>
+
+    <div class="calc">
+      <form class="form-card" id="roas-form" novalidate>
+        <div class="head">
+          <h2>Inputs</h2>
+          <span class="tag">Per order</span>
+        </div>
+        <div class="body">
+          <div class="row2">
+            <div class="field">
+              <label for="price">Product price</label>
+              <div class="input prefixed"><span class="prefix">$</span>
+                <input id="price" type="number" min="0" step="0.01" value="49.99">
+              </div>
+            </div>
+            <div class="field">
+              <label for="cogs">COGS</label>
+              <div class="input prefixed"><span class="prefix">$</span>
+                <input id="cogs" type="number" min="0" step="0.01" value="14.00">
+              </div>
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="shipping">Shipping cost</label>
+              <div class="input prefixed"><span class="prefix">$</span>
+                <input id="shipping" type="number" min="0" step="0.01" value="5.50">
+              </div>
+              <span class="hint">Cost you pay per order.</span>
+            </div>
+            <div class="field">
+              <label for="fee">Payment fee</label>
+              <div class="input suffixed"><span class="suffix">%</span>
+                <input id="fee" type="number" min="0" max="20" step="0.1" value="2.9">
+              </div>
+              <span class="hint">Of the selling price.</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="adspend">Ad spend (monthly)</label>
+            <div class="input prefixed"><span class="prefix">$</span>
+              <input id="adspend" type="number" min="0" step="10" value="3000">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="orders">Orders (monthly)</label>
+            <div class="input">
+              <input id="orders" type="number" min="0" step="1" value="200">
+            </div>
+            <span class="hint">Used to work out your actual ROAS and profit per order.</span>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn block" type="submit">Calculate</button>
+            <button class="btn ghost" type="reset" id="roas-reset" style="flex:none">Reset</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="result" aria-live="polite">
+        <div class="hero-metric">
+          <div class="cap">Break-even ROAS</div>
+          <div class="big" id="r-be">—</div>
+          <div class="sub" id="r-be-sub">Every $1 of ad spend needs to return —</div>
+          <div class="flag good" id="r-flag">—</div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi accent">
+            <div class="k">Net profit per order</div>
+            <div class="v" id="r-net">—</div>
+            <div class="s" id="r-net-sub">at your actual ROAS</div>
+          </div>
+          <div class="kpi">
+            <div class="k">Contribution margin</div>
+            <div class="v" id="r-cm">—</div>
+            <div class="s" id="r-cm-sub">per order</div>
+          </div>
+          <div class="kpi">
+            <div class="k">Target ROAS (20% net)</div>
+            <div class="v" id="r-target">—</div>
+            <div class="s">ad spend = CM − 20% of price</div>
+          </div>
+          <div class="kpi">
+            <div class="k">Actual ROAS</div>
+            <div class="v" id="r-actual">—</div>
+            <div class="s" id="r-actual-sub">revenue ÷ ad spend</div>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <h3>Where your ROAS sits</h3>
+          <div class="bars" id="r-bars" aria-hidden="true"></div>
+          <div class="meter-legend" style="margin-top:14px">
+            <span>Break-even <b id="lg-be">—</b></span>
+            <span>20% margin <b id="lg-target">—</b></span>
+            <span>Actual <b id="lg-actual">—</b></span>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <h3>At your volume</h3>
+          <div class="rows">
+            <div class="r"><span class="k">Revenue</span><span class="v" id="d-rev">—</span></div>
+            <div class="r"><span class="k">Contribution (after COGS, shipping, fees)</span><span class="v" id="d-cm">—</span></div>
+            <div class="r"><span class="k">Ad spend</span><span class="v" id="d-ad">—</span></div>
+            <div class="r strong"><span class="k">Net profit</span><span class="v" id="d-net">—</span></div>
+            <div class="r"><span class="k">Max ad spend before you break even</span><span class="v" id="d-maxad">—</span></div>
+            <div class="r"><span class="k">Break-even cost per order</span><span class="v" id="d-cpa">—</span></div>
+          </div>
+        </div>
+
+        <div class="callout warn" id="r-warn" hidden></div>
+        <div class="callout note">
+          <span aria-hidden="true">ⓘ</span>
+          <span>Excludes fixed costs, returns, VAT/sales tax and subscription discounts. Attribution windows differ by platform, so compare like with like.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose" style="margin:22px 0 0">
+      <h2 id="what">What break-even ROAS means</h2>
+      <p>ROAS is revenue divided by ad spend. <strong>Break-even ROAS</strong> is the value at which ad spend exactly equals the gross profit you keep from an order — profit is zero, and every order above that point is losing money before you've paid a single fixed cost.</p>
+      <p>It is a property of your product economics, not of your ads. A product with a 58% contribution margin breaks even around 1.72× ROAS; a product with a 30% margin needs 3.33×. That difference is why two stores can run the "same" campaign and only one makes money.</p>
+
+      <h2 id="formula">The formula</h2>
+      <div class="formula">
+        <span class="c">// contribution margin per order</span><br>
+        CM = Price − COGS − Shipping − (Price × Payment fee %)<br><br>
+        <span class="c">// the ROAS where profit = 0</span><br>
+        <b>Break-even ROAS = Price ÷ CM</b><br><br>
+        <span class="c">// ROAS needed for a target net margin m</span><br>
+        Target ROAS = Price ÷ (CM − m × Price)<br><br>
+        <span class="c">// actual performance at a given volume</span><br>
+        Actual ROAS = (Orders × Price) ÷ Ad spend<br>
+        Net profit = Orders × CM − Ad spend
+      </div>
+      <p>The target ROAS formula works backwards from the profit you want to keep: ad spend per order has to be small enough that CM minus ad spend still leaves 20% of the price. If <em>CM − 0.2 × Price</em> is zero or negative, no ROAS gets you there — the product doesn't have enough margin at that price.</p>
+
+      <h2 id="example">Worked example</h2>
+      <p>A $49.99 product with $14.00 COGS, $5.50 shipping and a 2.9% payment fee leaves <strong>$29.04</strong> of contribution margin per order (58.1% of price).</p>
+      <table>
+        <thead><tr><th>Metric</th><th class="num">Value</th><th>What it tells you</th></tr></thead>
+        <tbody>
+          <tr><td>Contribution margin</td><td class="num">$29.04</td><td>What's left before ad spend and fixed costs</td></tr>
+          <tr><td>Break-even ROAS</td><td class="num">1.72×</td><td>At $3,000 spend you need $5,164 of revenue just to get to zero</td></tr>
+          <tr><td>Target ROAS for 20% net</td><td class="num">2.63×</td><td>$19.04 of ad spend per order leaves $10.00 profit</td></tr>
+          <tr><td>Actual ROAS (200 orders, $3,000)</td><td class="num">3.33×</td><td>$15.00 of ad spend per order</td></tr>
+          <tr><td>Net profit per order</td><td class="num">$14.04</td><td>$29.04 contribution − $15.00 ad spend</td></tr>
+        </tbody>
+      </table>
+      <p>At that volume the campaign is profitable: about $2,808 of net profit on $9,998 of revenue, before fixed costs.</p>
+
+      <h2 id="use">How to use it when you set bids</h2>
+      <ul>
+        <li><strong>Use it as the floor, not the goal.</strong> Bidding to break-even ROAS means buying revenue at zero profit. Set the target a step above it — usually the target ROAS column above.</li>
+        <li><strong>Check it before you scale budget.</strong> If a campaign's reported ROAS is drifting toward break-even, the marginal spend is already unprofitable even though the blended number still looks fine.</li>
+        <li><strong>Re-run it when costs move.</strong> A supplier price increase or a marketplace fee change shifts break-even ROAS immediately; last quarter's target may now be underwater.</li>
+        <li><strong>Mind the margin of error.</strong> Platform-reported ROAS typically counts revenue the platform can attribute. Compare it with your bank or Shopify revenue before treating it as real.</li>
+      </ul>
+
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">
+        <details open>
+          <summary>What is break-even ROAS?</summary>
+          <div class="a"><p>The ROAS at which ad spend equals your gross profit per order, so net profit is exactly zero. It equals price ÷ contribution margin. Below it, you lose money on every order sold through ads.</p></div>
+        </details>
+        <details>
+          <summary>Does break-even ROAS include fixed costs?</summary>
+          <div class="a"><p>No. It only covers variable costs (COGS, shipping, payment fees). Fixed costs — software, salaries, rent — still have to come out of the profit above break-even. If you need to cover them, add a required profit margin and use the target ROAS figure instead.</p></div>
+        </details>
+        <details>
+          <summary>Where do returns and discounts fit?</summary>
+          <div class="a"><p>They don't appear as separate fields because they change the effective price and cost per <em>kept</em> order. A practical approach: use the average realised selling price after discounts, and include the cost of returned units in COGS or shipping. A 10% return rate on a $29 contribution margin is roughly $2.90 of margin lost per order.</p></div>
+        </details>
+        <details>
+          <summary>Is ROAS the same as ROI?</summary>
+          <div class="a"><p>No. ROAS is revenue ÷ ad spend and ignores product costs. ROI (or profit on ad spend) compares profit to spend. A 4× ROAS can be a loss if your margin is thin; a 1.8× ROAS can be very profitable if your margin is fat. This is exactly why the break-even figure matters.</p></div>
+        </details>
+      </div>
+
+      <h2>Related tools</h2>
+      <div class="related">
+        <a href="../saas-ltv/"><strong>SaaS LTV / CAC calculator</strong><span>Lifetime value, ratio and payback months</span></a>
+        <a href="../freelance-rate/"><strong>Freelance rate calculator</strong><span>Hourly rate and monthly tax reserve</span></a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M21 20H3"/></svg></span><span>FinMetric Lab</span></a>
+        <p style="max-width:30em;margin:0">Unit economics calculators for e-commerce, SaaS and freelance operators. Formulas and assumptions are published on every page.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="../roas/">Break-even ROAS</a></li>
+          <li><a href="../saas-ltv/">SaaS LTV / CAC</a></li>
+          <li><a href="../freelance-rate/">Freelance rate</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="../about/">About</a></li>
+          <li><a href="../privacy/">Privacy policy</a></li>
+          <li><a href="../contact/">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      FinMetric Lab provides planning estimates, not financial, tax or legal advice. Results depend on the inputs you enter and on assumptions that may not match your business. Verify material decisions with your accountant or finance lead.
+      <div class="copy">© 2026 FinMetric Lab.</div>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/roas.js"></script>
+</body>
+</html>

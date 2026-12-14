@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelance Hourly Rate &amp; Tax Reserve Calculator — FinMetric Lab</title>
+<meta name="description" content="Work out the hourly rate you need to hit a target net income, plus your day rate and the monthly tax reserve to set aside. Based on billable hours, weeks off, expenses and effective tax rate.">
+<meta name="keywords" content="freelance hourly rate calculator, day rate calculator, tax reserve calculator, contractor rate, billable hours, self employed income">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://realjaykim.github.io/finmetriclab/freelance-rate/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FinMetric Lab">
+<meta property="og:title" content="Freelance Hourly Rate & Tax Reserve Calculator">
+<meta property="og:description" content="Turn a target net income into an hourly rate, day rate and monthly tax reserve.">
+<meta property="og:url" content="https://realjaykim.github.io/finmetriclab/freelance-rate/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Freelance Hourly Rate & Tax Reserve Calculator",
+      "url": "https://realjaykim.github.io/finmetriclab/freelance-rate/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "All",
+      "inLanguage": "en",
+      "description": "Calculates the recommended hourly rate, day rate and monthly tax reserve from target net income, billable hours, expenses and effective tax rate.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://realjaykim.github.io/finmetriclab/" },
+        { "@type": "ListItem", "position": 2, "name": "Freelance rate calculator", "item": "https://realjaykim.github.io/finmetriclab/freelance-rate/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I calculate my freelance hourly rate?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Start with the net income you want to keep, gross it up for tax, add business expenses, then divide by the hours you can actually bill: Rate = (Target net income ÷ (1 − tax rate) + Expenses) ÷ (Billable hours per week × (52 − weeks off))." }
+        },
+        {
+          "@type": "Question",
+          "name": "How many hours a week can a freelancer bill?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Most freelancers bill 20 to 30 hours in a 40-hour week; sales, admin, invoicing and learning take the rest. Using 40 billable hours is the single most common way freelancers underprice themselves." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the calculator gross up for tax?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Because tax is charged on profit, not on take-home pay. To keep a target net income you have to earn more than that amount and hand part of it over. The formula divides the target by (1 − effective tax rate) so the leftover after tax matches your goal." }
+        },
+        {
+          "@type": "Question",
+          "name": "How much should I set aside each month for taxes?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A practical rule is to move the tax share of each month's profit into a separate account as soon as the invoice is paid. This calculator gives that monthly figure directly, based on your effective tax rate rather than a guess." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="../">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M21 20H3"/></svg></span>
+      <span class="full">FinMetric<span style="color:var(--muted-2);font-weight:600"> Lab</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../#tools">Tools</a>
+      <a href="./" aria-current="page">Freelance rate</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <div class="page-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a><span>/</span>Freelance rate</nav>
+      <h1>Freelance Hourly Rate &amp; Tax Reserve Calculator</h1>
+      <p class="lead">Tell it the income you actually want to keep, how many hours you can bill, and your tax rate. It returns the rate to quote, an 8-hour day rate, and the amount to move into a tax account each month.</p>
+      <div class="pills">
+        <span class="pill brand">Freelance</span>
+        <span class="pill">Pricing</span>
+        <span class="pill">Self-employment tax</span>
+        <span class="pill">USD</span>
+      </div>
+    </div>
+
+    <div class="calc">
+      <form class="form-card" id="fr-form" novalidate>
+        <div class="head">
+          <h2>Inputs</h2>
+          <span class="tag">Annual</span>
+        </div>
+        <div class="body">
+          <div class="field">
+            <label for="net">Target annual net income</label>
+            <div class="input prefixed"><span class="prefix">$</span>
+              <input id="net" type="number" min="0" step="1000" value="90000">
+            </div>
+            <span class="hint">What you want to take home after tax and expenses.</span>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="hours">Billable hours / week</label>
+              <div class="input">
+                <input id="hours" type="number" min="1" max="60" step="1" value="30">
+              </div>
+              <span class="hint">Client work only, not admin.</span>
+            </div>
+            <div class="field">
+              <label for="weeks">Weeks off / year</label>
+              <div class="input">
+                <input id="weeks" type="number" min="0" max="52" step="1" value="6">
+              </div>
+              <span class="hint">Holidays + time off.</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="expenses">Business expenses</label>
+            <div class="input prefixed"><span class="prefix">$</span>
+              <input id="expenses" type="number" min="0" step="500" value="12000">
+            </div>
+            <span class="hint">Software, insurance, equipment, accounting, co-working.</span>
+          </div>
+
+          <div class="field">
+            <label for="tax">Effective tax rate</label>
+            <div class="input suffixed"><span class="suffix">%</span>
+              <input id="tax" type="number" min="0" max="60" step="1" value="25">
+            </div>
+            <span class="hint">Income tax plus self-employment contributions, as a share of profit.</span>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn block" type="submit">Calculate</button>
+            <button class="btn ghost" type="reset" id="fr-reset" style="flex:none">Reset</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="result" aria-live="polite">
+        <div class="hero-metric">
+          <div class="cap">Recommended hourly rate</div>
+          <div class="big" id="r-hourly">—</div>
+          <div class="sub" id="r-hourly-sub">across — billable hours a year</div>
+          <div class="flag good" id="r-flag">—</div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi accent">
+            <div class="k">Day rate (8 h)</div>
+            <div class="v" id="r-day">—</div>
+            <div class="s">hourly × 8</div>
+          </div>
+          <div class="kpi">
+            <div class="k">Monthly tax reserve</div>
+            <div class="v" id="r-reserve">—</div>
+            <div class="s">profit × tax ÷ 12</div>
+          </div>
+          <div class="kpi">
+            <div class="k">Revenue needed</div>
+            <div class="v" id="r-revenue">—</div>
+            <div class="s">before tax, after expenses</div>
+          </div>
+          <div class="kpi">
+            <div class="k">Billable hours / year</div>
+            <div class="v" id="r-hours">—</div>
+            <div class="s" id="r-hours-sub">hours × weeks worked</div>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <h3>What the revenue covers</h3>
+          <div class="rows">
+            <div class="r"><span class="k">Business expenses</span><span class="v" id="d-exp">—</span></div>
+            <div class="r"><span class="k">Profit before tax</span><span class="v" id="d-profit">—</span></div>
+            <div class="r"><span class="k">Tax set aside (annual)</span><span class="v" id="d-tax">—</span></div>
+            <div class="r strong"><span class="k">Net income you keep</span><span class="v" id="d-net">—</span></div>
+            <div class="r"><span class="k">Monthly revenue target</span><span class="v" id="d-monthly">—</span></div>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <h3>If your billable hours change</h3>
+          <table style="width:100%;border-collapse:collapse;font-size:.87rem">
+            <thead>
+              <tr>
+                <th style="text-align:left;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--line)">Hours / week</th>
+                <th style="text-align:right;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--line)">Hourly rate</th>
+                <th style="text-align:right;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--line)">Day rate</th>
+              </tr>
+            </thead>
+            <tbody id="r-sens"></tbody>
+          </table>
+        </div>
+
+        <div class="callout warn" id="r-warn" hidden></div>
+        <div class="callout note">
+          <span aria-hidden="true">ⓘ</span>
+          <span>Tax rules differ by country and entity type. Treat the effective rate as an input you confirm with an accountant, not a rate this tool knows.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose" style="margin:22px 0 0">
+      <h2 id="what">Why the rate isn't "target income ÷ hours"</h2>
+      <p>If you want to keep $90,000 and bill 1,380 hours, $65 an hour looks right — and it is wrong twice over. Tax comes out of the profit before you see it, and the business has to pay for software, insurance and accounting out of the same revenue. Grossing up for both is what turns a take-home goal into a quoteable rate.</p>
+
+      <h2 id="formula">The formula</h2>
+      <div class="formula">
+        <span class="c">// hours you can actually sell</span><br>
+        Billable hours/year = Hours per week × (52 − Weeks off)<br><br>
+        <span class="c">// revenue the business must invoice</span><br>
+        Revenue = Target net ÷ (1 − Tax rate) + Expenses<br><br>
+        <span class="c">// the rate to quote</span><br>
+        <b>Hourly rate = Revenue ÷ Billable hours per year</b><br>
+        Day rate = Hourly rate × 8<br><br>
+        <span class="c">// money to move to a tax account</span><br>
+        Monthly tax reserve = (Revenue − Expenses) × Tax rate ÷ 12
+      </div>
+
+      <h2 id="example">Worked example</h2>
+      <p>Target net $90,000, 30 billable hours a week, 6 weeks off, $12,000 of expenses, 25% effective tax:</p>
+      <table>
+        <thead><tr><th>Step</th><th class="num">Value</th></tr></thead>
+        <tbody>
+          <tr><td>Billable hours (30 × 46)</td><td class="num">1,380 h</td></tr>
+          <tr><td>Revenue needed ($90,000 ÷ 0.75 + $12,000)</td><td class="num">$132,000</td></tr>
+          <tr><td>Hourly rate ($132,000 ÷ 1,380)</td><td class="num">$95.65</td></tr>
+          <tr><td>Day rate (× 8)</td><td class="num">$765.22</td></tr>
+          <tr><td>Profit before tax</td><td class="num">$120,000</td></tr>
+          <tr><td>Annual tax at 25%</td><td class="num">$30,000</td></tr>
+          <tr><td>Monthly tax reserve</td><td class="num">$2,500</td></tr>
+        </tbody>
+      </table>
+      <p>Notice what a single change does: dropping to 25 billable hours a week (leaving 6 weeks off) raises the required rate to $114.78 — the same income over 230 fewer hours. That is the real cost of unpaid admin time.</p>
+
+      <h2 id="mistakes">Common pricing mistakes</h2>
+      <ul>
+        <li><strong>Assuming 40 billable hours.</strong> Sales calls, proposals, invoicing and learning are unpaid. 20–30 billable hours in a 40-hour week is realistic for most independent consultants.</li>
+        <li><strong>Forgetting the tax gross-up.</strong> A rate that lands you exactly on your target income leaves you short by the tax bill at year end.</li>
+        <li><strong>Leaving expenses out of the rate.</strong> If the business pays for something, the rate has to cover it — otherwise you are subsidising clients.</li>
+        <li><strong>Using one rate for every engagement.</strong> Day rates, retainers and fixed-fee projects each carry different risk; convert them back to an effective hourly figure before comparing.</li>
+        <li><strong>Never revisiting it.</strong> A rate set two years ago is a rate set before your last two expense increases and tax changes.</li>
+      </ul>
+
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">
+        <details open>
+          <summary>How many hours a week can a freelancer bill?</summary>
+          <div class="a"><p>Most freelancers bill 20 to 30 hours in a 40-hour week. The rest goes to sales, admin, invoicing and keeping skills current. If you bill 40, either you are working 50+ hour weeks or your admin is being done for free.</p></div>
+        </details>
+        <details>
+          <summary>What effective tax rate should I use?</summary>
+          <div class="a"><p>Your total income tax plus self-employment or social contributions, as a share of profit. A rough starting point is 25–35% in many countries, but it depends on entity type, deductions and local rules. Confirm it with an accountant and adjust as your income changes.</p></div>
+        </details>
+        <details>
+          <summary>Should the day rate just be hourly × 8?</summary>
+          <div class="a"><p>Often yes as a baseline, though many freelancers price days slightly higher to account for the fact that a booked day is harder to fill than an hour. Use the 8-hour figure as the floor and add a premium for short-notice or exclusive booking.</p></div>
+        </details>
+        <details>
+          <summary>Does this work for agencies or multiple contractors?</summary>
+          <div class="a"><p>The rate formula works for a solo operator. With a team, add each person's cost and a utilisation assumption before dividing by hours — the headline rate changes quickly when utilisation drops below about 70%.</p></div>
+        </details>
+      </div>
+
+      <h2>Related tools</h2>
+      <div class="related">
+        <a href="../roas/"><strong>Break-even ROAS calculator</strong><span>E-commerce ad efficiency threshold</span></a>
+        <a href="../saas-ltv/"><strong>SaaS LTV / CAC calculator</strong><span>Lifetime value, ratio and payback</span></a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M21 20H3"/></svg></span><span>FinMetric Lab</span></a>
+        <p style="max-width:30em;margin:0">Unit economics calculators for e-commerce, SaaS and freelance operators. Formulas and assumptions are published on every page.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="../roas/">Break-even ROAS</a></li>
+          <li><a href="../saas-ltv/">SaaS LTV / CAC</a></li>
+          <li><a href="../freelance-rate/">Freelance rate</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="../about/">About</a></li>
+          <li><a href="../privacy/">Privacy policy</a></li>
+          <li><a href="../contact/">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      FinMetric Lab provides planning estimates, not financial, tax or legal advice. Results depend on the inputs you enter and on assumptions that may not match your business. Verify material decisions with your accountant or finance lead.
+      <div class="copy">© 2026 FinMetric Lab.</div>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/freelance-rate.js"></script>
+</body>
+</html>

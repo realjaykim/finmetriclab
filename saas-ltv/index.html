@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS LTV / CAC Calculator with Payback Period — FinMetric Lab</title>
+<meta name="description" content="Calculate SaaS LTV, LTV:CAC ratio and CAC payback months from ARPA, gross margin, monthly churn and CAC. Includes the 3:1 benchmark and the payback months 12-month reference line.">
+<meta name="keywords" content="SaaS LTV calculator, LTV CAC ratio, CAC payback period calculator, monthly churn, ARPA, unit economics">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://realjaykim.github.io/finmetriclab/saas-ltv/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FinMetric Lab">
+<meta property="og:title" content="SaaS LTV / CAC & Payback Period Calculator">
+<meta property="og:description" content="LTV, LTV:CAC ratio and payback months from four inputs, with benchmarks marked.">
+<meta property="og:url" content="https://realjaykim.github.io/finmetriclab/saas-ltv/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "SaaS LTV / CAC & Payback Period Calculator",
+      "url": "https://realjaykim.github.io/finmetriclab/saas-ltv/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "All",
+      "inLanguage": "en",
+      "description": "Calculates customer lifetime value, LTV:CAC ratio and CAC payback months from ARPA, gross margin, churn and CAC.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://realjaykim.github.io/finmetriclab/" },
+        { "@type": "ListItem", "position": 2, "name": "SaaS LTV / CAC calculator", "item": "https://realjaykim.github.io/finmetriclab/saas-ltv/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is SaaS LTV calculated?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The simple, widely used version is LTV = ARPA × gross margin % ÷ monthly churn %. With $150 ARPA, 80% gross margin and 3% monthly churn, LTV is $4,000. It represents the gross profit a customer is expected to generate over their life." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a good LTV:CAC ratio?",
+          "acceptedAnswer": { "@type": "Answer", "text": "3:1 is the common rule of thumb: a customer should generate about three times what it cost to acquire them. Below 1:1 you lose money on acquisition, 1:1 to 3:1 is usually an investment phase, and well above 5:1 can mean you are underinvesting in growth." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a good CAC payback period?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Around 12 months is the usual reference for SMB and mid-market SaaS; enterprise deals with long contracts often run 18 to 24 months. Shorter payback means you recover acquisition cost faster and can reinvest sooner, at the cost of possibly underspending on growth." }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use gross margin or revenue in LTV?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Use gross margin if you want LTV to be comparable with CAC, because CAC is a real cash cost. Revenue-based LTV overstates what a customer is worth by the cost of serving them — often 15 to 30% in SaaS — and makes LTV:CAC look better than it is." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="../">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M21 20H3"/></svg></span>
+      <span class="full">FinMetric<span style="color:var(--muted-2);font-weight:600"> Lab</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../#tools">Tools</a>
+      <a href="./" aria-current="page">LTV / CAC</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <div class="page-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a><span>/</span>SaaS LTV / CAC</nav>
+      <h1>SaaS LTV / CAC &amp; Payback Calculator</h1>
+      <p class="lead">Four inputs — ARPA, gross margin, monthly churn and CAC — and you get lifetime value, the LTV:CAC ratio against the 3:1 benchmark, and how many months it takes to earn back acquisition cost.</p>
+      <div class="pills">
+        <span class="pill brand">SaaS</span>
+        <span class="pill">Subscription unit economics</span>
+        <span class="pill">Monthly churn</span>
+        <span class="pill">USD</span>
+      </div>
+    </div>
+
+    <div class="calc">
+      <form class="form-card" id="ltv-form" novalidate>
+        <div class="head">
+          <h2>Inputs <span style="font-weight:400;color:var(--muted-2)">· monthly</span></h2>
+          <span class="tag">Per customer</span>
+        </div>
+        <div class="body">
+          <div class="field">
+            <label for="arpa">ARPA (average revenue per account)</label>
+            <div class="input prefixed"><span class="prefix">$</span>
+              <input id="arpa" type="number" min="0" step="1" value="150">
+            </div>
+            <span class="hint">Monthly recurring revenue ÷ number of accounts.</span>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="gm">Gross margin</label>
+              <div class="input suffixed"><span class="suffix">%</span>
+                <input id="gm" type="number" min="0" max="100" step="1" value="80">
+              </div>
+              <span class="hint">Revenue minus hosting and support.</span>
+            </div>
+            <div class="field">
+              <label for="churn">Monthly churn</label>
+              <div class="input suffixed"><span class="suffix">%</span>
+                <input id="churn" type="number" min="0.1" max="100" step="0.1" value="3">
+              </div>
+              <span class="hint">Accounts lost ÷ accounts at start.</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="cac">CAC (customer acquisition cost)</label>
+            <div class="input prefixed"><span class="prefix">$</span>
+              <input id="cac" type="number" min="0" step="10" value="1800">
+            </div>
+            <span class="hint">All sales &amp; marketing spend ÷ new customers in the period.</span>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn block" type="submit">Calculate</button>
+            <button class="btn ghost" type="reset" id="ltv-reset" style="flex:none">Reset</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="result" aria-live="polite">
+        <div class="hero-metric">
+          <div class="cap">Lifetime value (gross profit)</div>
+          <div class="big" id="r-ltv">—</div>
+          <div class="sub" id="r-ltv-sub">ARPA × gross margin ÷ churn</div>
+          <div class="flag good" id="r-flag">—</div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi accent">
+            <div class="k">LTV : CAC</div>
+            <div class="v" id="r-ratio">—</div>
+            <div class="s">3:1 benchmark</div>
+          </div>
+          <div class="kpi">
+            <div class="k">CAC payback</div>
+            <div class="v" id="r-payback">—</div>
+            <div class="s">months to break even</div>
+          </div>
+          <div class="kpi">
+            <div class="k">Average lifetime</div>
+            <div class="v" id="r-life">—</div>
+            <div class="s">1 ÷ monthly churn</div>
+          </div>
+          <div class="kpi">
+            <div class="k">Gross profit / month</div>
+            <div class="v" id="r-gp">—</div>
+            <div class="s">per account</div>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <h3>LTV : CAC against the 3:1 line</h3>
+          <div class="meter-top"><span>Ratio</span><span class="val" id="m-ratio">—</span></div>
+          <div class="meter">
+            <div class="mark" style="left:60%"><span>3:1</span></div>
+            <div class="fill brand" id="m-fill" style="width:0%"></div>
+          </div>
+          <div class="meter-legend"><span>0</span><span>1:1</span><span>3:1</span><span>5:1</span></div>
+        </div>
+
+        <div class="panel-box">
+          <h3>CAC payback against the 12-month line</h3>
+          <div class="meter-top"><span>Months</span><span class="val" id="m-payback">—</span></div>
+          <div class="meter">
+            <div class="mark" style="left:50%"><span>12 mo</span></div>
+            <div class="fill brand" id="m-pay-fill" style="width:0%"></div>
+          </div>
+          <div class="meter-legend"><span>0</span><span>12</span><span>24</span><span>36</span></div>
+        </div>
+
+        <div class="panel-box">
+          <h3>Detail</h3>
+          <div class="rows">
+            <div class="r"><span class="k">Monthly churn → annual churn</span><span class="v" id="d-annual">—</span></div>
+            <div class="r"><span class="k">Gross profit per account per year</span><span class="v" id="d-yeargp">—</span></div>
+            <div class="r"><span class="k">Gross profit over average lifetime</span><span class="v" id="d-total">—</span></div>
+            <div class="r"><span class="k">CAC you could afford at 3:1</span><span class="v" id="d-maxcac">—</span></div>
+            <div class="r strong"><span class="k">Surplus (LTV − CAC)</span><span class="v" id="d-surplus">—</span></div>
+          </div>
+        </div>
+
+        <div class="callout warn" id="r-warn" hidden></div>
+        <div class="callout note">
+          <span aria-hidden="true">ⓘ</span>
+          <span>Uses a constant churn rate and no expansion revenue. Real cohorts decay faster early and may expand later; treat this as a planning baseline.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose" style="margin:22px 0 0">
+      <h2 id="what">What LTV and CAC are measuring</h2>
+      <p><strong>LTV</strong> (lifetime value) is the gross profit a customer is expected to generate before they churn. <strong>CAC</strong> is what it costs to win one. Put together they answer a single question: does acquiring a customer create more value than it consumes, and how quickly?</p>
+      <p>Two versions of LTV circulate. Revenue LTV (ARPA ÷ churn) shows total billings; gross-profit LTV multiplies by gross margin first. This calculator uses <strong>gross-profit LTV</strong> because CAC is cash out, and comparing cash out to revenue makes acquisition look cheaper than it is.</p>
+
+      <h2 id="formula">The formulas</h2>
+      <div class="formula">
+        <span class="c">// lifetime value (gross profit)</span><br>
+        <b>LTV = ARPA × Gross margin % ÷ Monthly churn %</b><br><br>
+        <span class="c">// equivalent: gross profit per month × average lifetime</span><br>
+        Average lifetime (months) = 1 ÷ Monthly churn %<br>
+        LTV = (ARPA × Gross margin %) × Average lifetime<br><br>
+        <span class="c">// acquisition efficiency</span><br>
+        LTV : CAC = LTV ÷ CAC<br>
+        <b>CAC payback (months) = CAC ÷ (ARPA × Gross margin %)</b><br><br>
+        <span class="c">// churn conversion</span><br>
+        Annual churn = 1 − (1 − Monthly churn)<sup>12</sup>
+      </div>
+
+      <h2 id="benchmarks">Benchmarks, and what they don't mean</h2>
+      <table>
+        <thead><tr><th>LTV : CAC</th><th>Typical reading</th></tr></thead>
+        <tbody>
+          <tr><td>Below 1:1</td><td>Every customer destroys value. Fix pricing, retention or acquisition cost before scaling spend.</td></tr>
+          <tr><td>1:1 – 3:1</td><td>Usually an investment phase. Growth is affordable, but payback and churn decide whether it is sustainable.</td></tr>
+          <tr><td>3:1</td><td>The common rule of thumb for a healthy acquisition engine.</td></tr>
+          <tr><td>Above 5:1</td><td>Often means the company is underinvesting in growth — the constraint is usually spend, not economics.</td></tr>
+        </tbody>
+      </table>
+      <p>These are rules of thumb, not accounting standards. A 3:1 ratio with a 30-month payback still strains cash; a 2:1 ratio with a 4-month payback can fund itself. That is why the payback figure sits next to the ratio rather than below it.</p>
+
+      <h2 id="example">Worked example</h2>
+      <p>ARPA $150, gross margin 80%, monthly churn 3%, CAC $1,800:</p>
+      <ul>
+        <li>Gross profit per account per month: <strong>$120</strong></li>
+        <li>Average lifetime: 1 ÷ 3% = <strong>33.3 months</strong></li>
+        <li>LTV: $120 × 33.3 = <strong>$4,000</strong></li>
+        <li>LTV : CAC = $4,000 ÷ $1,800 = <strong>2.2×</strong> — below the 3:1 benchmark</li>
+        <li>CAC payback: $1,800 ÷ $120 = <strong>15 months</strong> — above the 12-month reference</li>
+      </ul>
+      <p>Two levers move this fastest: reducing churn from 3% to 2% lifts LTV to $6,000 (ratio 3.3×), and cutting CAC to $1,200 brings the ratio to 3.3× with a 10-month payback. Holding both flat and only raising price works too, but it tends to raise churn in the same move.</p>
+
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li><strong>Mixing churn definitions.</strong> Logo churn (accounts lost) and revenue churn (MRR lost, net of downgrades) give very different LTVs. Pick one and use it consistently.</li>
+        <li><strong>Ignoring expansion.</strong> Net revenue retention above 100% means the constant-churn LTV understates value for existing accounts — but only if expansion is actually happening.</li>
+        <li><strong>Using all of S&amp;M spend.</strong> Brand and content spend that pays back slowly can inflate CAC if lumped into a single month alongside fast paid acquisition.</li>
+        <li><strong>Treating LTV as cash.</strong> LTV arrives over years. Payback and cash runway decide whether you survive long enough to collect it.</li>
+      </ul>
+
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">
+        <details open>
+          <summary>How is SaaS LTV calculated?</summary>
+          <div class="a"><p>LTV = ARPA × gross margin % ÷ monthly churn %. It is the gross profit a customer generates over their expected life. With $150 ARPA, 80% margin and 3% churn, that is $4,000.</p></div>
+        </details>
+        <details>
+          <summary>Should CAC include salaries?</summary>
+          <div class="a"><p>Yes if you want the fully loaded picture: sales and marketing salaries, tools, agency fees, and paid media all count. Excluding salaries gives a flattering CAC that is useful for channel decisions but not for company-level unit economics.</p></div>
+        </details>
+        <details>
+          <summary>Why is my LTV:CAC above 10:1?</summary>
+          <div class="a"><p>Usually one of three things: churn is very low (which inflates LTV), CAC excludes salaries and overhead, or growth spend is being held back. A very high ratio is a signal to invest more in acquisition, not automatically a sign of health.</p></div>
+        </details>
+        <details>
+          <summary>What churn should I enter for a new product?</summary>
+          <div class="a"><p>Use actual cohort data if you have it. With fewer than 3–4 months of history, churn estimates are noisy — model a range (for example 3%–6%) and see how much the LTV:CAC verdict changes before committing to a spend plan.</p></div>
+        </details>
+      </div>
+
+      <h2>Related tools</h2>
+      <div class="related">
+        <a href="../roas/"><strong>Break-even ROAS calculator</strong><span>E-commerce ad efficiency threshold</span></a>
+        <a href="../freelance-rate/"><strong>Freelance rate calculator</strong><span>Hourly rate and monthly tax reserve</span></a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M21 20H3"/></svg></span><span>FinMetric Lab</span></a>
+        <p style="max-width:30em;margin:0">Unit economics calculators for e-commerce, SaaS and freelance operators. Formulas and assumptions are published on every page.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="../roas/">Break-even ROAS</a></li>
+          <li><a href="../saas-ltv/">SaaS LTV / CAC</a></li>
+          <li><a href="../freelance-rate/">Freelance rate</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="../about/">About</a></li>
+          <li><a href="../privacy/">Privacy policy</a></li>
+          <li><a href="../contact/">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      FinMetric Lab provides planning estimates, not financial, tax or legal advice. Results depend on the inputs you enter and on assumptions that may not match your business. Verify material decisions with your accountant or finance lead.
+      <div class="copy">© 2026 FinMetric Lab.</div>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/saas-ltv.js"></script>
+</body>
+</html>

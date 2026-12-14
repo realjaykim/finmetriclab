@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="FinMetric Lab">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6f68f0"/>
+      <stop offset="1" stop-color="#3b33c9"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#g)"/>
+  <g stroke="#fff" stroke-width="5.5" stroke-linecap="round" fill="none">
+    <path d="M15 49V32"/>
+    <path d="M27 49V17"/>
+    <path d="M39 49v-15"/>
+    <path d="M15 55h43"/>
+  </g>
+</svg>
