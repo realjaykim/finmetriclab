@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROAS vs SKU contribution margin: which one decides if ads are profitable? — FinMetric Lab</title>
+<meta name="description" content="Break-even ROAS and SKU contribution margin answer different questions. How to connect them, set a target ROAS from real unit margin, and spot the ROAS that still loses money.">
+<meta name="keywords" content="ROAS vs contribution margin, break-even ROAS, SKU margin, contribution margin per order, target ROAS, ad spend ceiling, ecommerce unit economics">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://finmetriclab.com/guide/roas-vs-sku-margin/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FinMetric Lab">
+<meta property="og:title" content="ROAS vs SKU contribution margin: which one decides if ads are profitable?">
+<meta property="og:description" content="Connect break-even ROAS to real unit margin, set a target ROAS, and see when fixed costs demand more.">
+<meta property="og:url" content="https://finmetriclab.com/guide/roas-vs-sku-margin/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111827">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css?v=8">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ROAS vs SKU contribution margin: which one decides if ads are profitable?",
+      "description": "Break-even ROAS and SKU contribution margin answer different questions. How to connect them, set a target ROAS from real unit margin, and spot the ROAS that still loses money.",
+      "url": "https://finmetriclab.com/guide/roas-vs-sku-margin/",
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://finmetriclab.com/guide/roas-vs-sku-margin/" },
+      "inLanguage": "en",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "author": { "@type": "Organization", "name": "FinMetric Lab", "url": "https://finmetriclab.com/" },
+      "publisher": { "@type": "Organization", "name": "FinMetric Lab", "url": "https://finmetriclab.com/" },
+      "isPartOf": { "@type": "WebSite", "name": "FinMetric Lab", "url": "https://finmetriclab.com/" },
+      "about": [
+        { "@type": "Thing", "name": "Break-even ROAS" },
+        { "@type": "Thing", "name": "Contribution margin" },
+        { "@type": "Thing", "name": "E-commerce unit economics" }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://finmetriclab.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://finmetriclab.com/#guides" },
+        { "@type": "ListItem", "position": 3, "name": "ROAS vs SKU contribution margin", "item": "https://finmetriclab.com/guide/roas-vs-sku-margin/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is break-even ROAS the same as ROAS?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. ROAS is revenue divided by ad spend. Break-even ROAS is the ROAS at which ad spend equals contribution margin per order, so net profit is zero. Below it, every ad-driven order loses money on variable costs." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why can a 3.0× ROAS still lose money?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Because ROAS ignores product costs. If contribution margin is 20% of net revenue, break-even ROAS is 5.0×, so a 3.0× ROAS spends $33 of the $100 revenue on ads to earn $20 of margin — a loss of $13 per order. ROAS only becomes meaningful next to your margin." }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use gross margin or contribution margin for ROAS?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Contribution margin. Subtract COGS, packaging and shipping, payment or marketplace fees, and return leakage. Gross margin leaves out costs that move with each order and overstates what is available to spend on ads." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do returns change the calculation?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Model returns as refunded price spread over shipped units: net revenue = price × (1 − return rate). Fees usually stay on the gross price. Returns raise break-even ROAS: in the worked example, an 8% return rate and a 15% marketplace fee push it to 2.57×." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does break-even ROAS include fixed costs?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Break-even ROAS covers variable costs only. Fixed costs have to come out of the profit above break-even, so the ROAS required to cover them is higher. In the worked example, a $9,000 monthly fixed cost base lifts the required ROAS at 900 units to about 8.56×." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="../../">FinMetric Lab<span class="brand-sub">Unit economics</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../#tools">Tools</a>
+      <a href="../../#guides" aria-current="page">Guides</a>
+      <a href="../../about/">About</a>
+      <a href="../../contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <div class="page-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a><span>/</span><a href="../../#guides">Guides</a><span>/</span>ROAS vs SKU margin</nav>
+      <h1>ROAS vs SKU contribution margin: which one decides if ads are profitable?</h1>
+      <p class="lead">ROAS tells you how much revenue a dollar of ad spend returned. Contribution margin tells you what a single order leaves after every cost that moves with it. Used alone, each can mislead; together, one sets the floor and the other sets the target.</p>
+      <p class="page-meta">Guide · 17 December 2026 · E-commerce unit economics</p>
+    </div>
+
+    <article class="prose" style="margin:22px 0 0">
+      <nav class="toc" aria-label="Contents">
+        <strong>In this guide</strong>
+        <ol>
+          <li><a href="#summary">Short answer</a></li>
+          <li><a href="#two-questions">Two numbers, two questions</a></li>
+          <li><a href="#formulas">The formulas side by side</a></li>
+          <li><a href="#example">Worked example: same 2.2× ROAS, opposite outcomes</a></li>
+          <li><a href="#gross-vs-contribution">Why gross margin isn't enough</a></li>
+          <li><a href="#target">Setting a target ROAS from unit margin</a></li>
+          <li><a href="#fixed-costs">Fixed costs: why the ROAS you need can be far above break-even</a></li>
+          <li><a href="#pacing">Where ad spend pacing fits</a></li>
+          <li><a href="#routine">A five-step routine before you scale</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="summary">Short answer</h2>
+      <div class="lead-note">
+        <ul>
+          <li><strong>ROAS</strong> = revenue ÷ ad spend. It says nothing about what the product costs to make, ship or sell.</li>
+          <li><strong>Contribution margin (CM)</strong> = net revenue − COGS − shipping − payment or marketplace fees, after return leakage. It is the most you can spend to acquire one order before the SKU stops paying for itself.</li>
+          <li><strong>Break-even ROAS = net revenue per shipped unit ÷ CM per unit</strong> (the same as 1 ÷ CM%).</li>
+          <li><strong>Target ROAS = net revenue ÷ (CM − target profit per unit)</strong>. If CM minus the target profit is zero or negative, no ROAS gets you there.</li>
+          <li>The same ROAS across two SKUs can be a profit on one and a loss on the other. Margin decides which.</li>
+        </ul>
+      </div>
+
+      <h2 id="two-questions">Two numbers, two questions</h2>
+      <p>These two metrics are often quoted in the same meeting as if they measured the same thing. They do not.</p>
+      <p><strong>ROAS is a revenue efficiency ratio.</strong> It takes the revenue a platform attributes to ads and divides it by what you spent. A 3.0× ROAS means every $1 of ad spend produced $3 of recorded revenue. That is useful for comparing campaigns and creatives against each other — and it is exactly what the ad platform reports, because platforms see revenue, not your COGS.</p>
+      <p><strong>Contribution margin is a per-order profit figure.</strong> It starts from what an order actually brings in (after returns), subtracts the costs that move with that order — product cost, packaging and outbound shipping, payment processing, marketplace commission — and leaves the amount that contributes to fixed costs and profit. It answers the question ROAS cannot: "how much can I afford to pay for one order?"</p>
+      <p>When the two are connected, ROAS stops being a scoreboard and becomes a threshold. Below the break-even ROAS you lose money on variable costs; between break-even and target you cover costs but miss your profit goal; above target the order adds profit for fixed costs and the bottom line.</p>
+
+      <h2 id="formulas">The formulas side by side</h2>
+      <div class="formula">
+        <span class="c">// ROAS (platform view)</span><br>
+        ROAS = Revenue ÷ Ad spend<br><br>
+        <span class="c">// SKU contribution margin (per unit shipped, with returns)</span><br>
+        Net revenue = Price × (1 − Return rate)<br>
+        Fees = Price × Fee %<br>
+        CM = Net revenue − COGS − Shipping − Fees<br>
+        CM % = CM ÷ Net revenue<br><br>
+        <span class="c">// connect them</span><br>
+        <b>Break-even ROAS = Net revenue ÷ CM</b><br>
+        Ad spend ceiling per order = CM<br>
+        Target ROAS = Net revenue ÷ (CM − target profit per unit)<br>
+        Net profit per order = CM − (Net revenue ÷ actual ROAS)
+      </div>
+      <p>Two details matter for the connection to hold. First, use <strong>net revenue</strong> on both sides: if the platform counts orders that are later returned, an 8% return rate means its reported ROAS overstates the ROAS you actually keep, so compare like with like (or multiply reported ROAS by 1 − return rate). Second, the ad spend ceiling per order is just CM — not CM minus fixed costs. Fixed costs come on top, and they change the ROAS you need, as the next sections show.</p>
+
+      <h2 id="example">Worked example: same 2.2× ROAS, opposite outcomes</h2>
+      <p>Take two products from the same catalogue with the same reported ROAS of 2.2×.</p>
+      <table>
+        <thead><tr><th>Metric</th><th class="num">SKU A — DTC, no returns</th><th class="num">SKU B — marketplace, 8% returns</th></tr></thead>
+        <tbody>
+          <tr><td>Selling price</td><td class="num">$49.99</td><td class="num">$40.00</td></tr>
+          <tr><td>Return leakage</td><td class="num">—</td><td class="num">−$3.20 (8%)</td></tr>
+          <tr><td>Net revenue per shipped unit</td><td class="num">$49.99</td><td class="num">$36.80</td></tr>
+          <tr><td>COGS</td><td class="num">−$14.00</td><td class="num">−$12.00</td></tr>
+          <tr><td>Packaging &amp; shipping</td><td class="num">−$5.50</td><td class="num">−$4.50</td></tr>
+          <tr><td>Fees</td><td class="num">−$1.45 (2.9% payment)</td><td class="num">−$6.00 (15% marketplace)</td></tr>
+          <tr><td>Contribution margin (CM)</td><td class="num">$29.04 (58.1%)</td><td class="num">$14.30 (38.9%)</td></tr>
+          <tr><td>Break-even ROAS</td><td class="num">1.72×</td><td class="num">2.57×</td></tr>
+          <tr><td>Target ROAS (20% net on A; 10% of net revenue on B)</td><td class="num">2.63×</td><td class="num">3.47×</td></tr>
+          <tr><td>Ad spend per shipped order at 2.2× ROAS</td><td class="num">$22.72</td><td class="num">$16.73</td></tr>
+          <tr><td><strong>Net profit per order at 2.2× ROAS</strong></td><td class="num"><strong>+$6.32</strong></td><td class="num"><strong>−$2.43</strong></td></tr>
+        </tbody>
+      </table>
+      <p>At the same 2.2× ROAS, SKU A makes $6.32 per order and SKU B loses $2.43 per order. SKU B only reaches break-even at 2.57× and needs 3.47× to keep a 10% net margin. For SKU A, 2.2× sits above break-even but below its 20% target — profitable, not yet at goal.</p>
+      <p>The calculations for the target figures: SKU A's target keeps 20% of the $49.99 price ($10.00) per order, so ad spend per order must stay at or below $29.04 − $10.00 = $19.04, which is a ROAS of $49.99 ÷ $19.04 = 2.63×. SKU B's target keeps 10% of net revenue ($3.68), leaving $14.30 − $3.68 = $10.62 for ads — $36.80 ÷ $10.62 = 3.47×.</p>
+
+      <h2 id="gross-vs-contribution">Why gross margin isn't enough</h2>
+      <p>Gross margin subtracts only the cost of the product. On SKU B, that is $40.00 − $12.00 = $28.00, a 70% gross margin. That number looks like there is plenty of room for ads. But add $4.50 of shipping, a 15% marketplace fee and an 8% return rate and the contribution margin is $14.30 — 38.9% of net revenue. The 70% was never available to spend on ads.</p>
+      <p>Returns deserve particular attention. SKU B's break-even ROAS is 2.57× with the 8% return rate. Without returns, the contribution margin would be $17.50 and break-even ROAS $40.00 ÷ $17.50 = 2.29×. The return rate alone adds about 0.28× to the ROAS you need — more than most fee negotiations will save you. A 10-point rise in returns on this SKU removes about $4.00 of margin per shipped unit.</p>
+      <p>This is also why <a href="../../sku-margin/">the SKU contribution margin calculator</a> models returns as refunded price spread over shipped units, with fees still charged on the gross price: most marketplaces and processors keep their cut on refunded orders. If your marketplace refunds commission, enter the net effective fee instead.</p>
+
+      <h2 id="target">Setting a target ROAS from unit margin</h2>
+      <p>Work backwards from the profit you want to keep per order:</p>
+      <ol>
+        <li><strong>Find CM per unit.</strong> Start with net revenue after returns, subtract COGS, shipping and fees. The SKU calculator gives you this number and the break-even units for your fixed costs.</li>
+        <li><strong>Set the floor.</strong> Break-even ROAS = net revenue ÷ CM. Bid below this and every ad-driven order loses money before fixed costs.</li>
+        <li><strong>Pick a target profit per unit.</strong> Either a share of net revenue (say 20% of price) or a dollar amount. Subtract it from CM to get the maximum allowed ad spend per order.</li>
+        <li><strong>Convert to target ROAS.</strong> Target ROAS = net revenue ÷ allowed ad spend per order. If the allowed amount is zero or negative, the product does not have enough margin at that price — fix price or cost before buying traffic.</li>
+        <li><strong>Check it against your actual ROAS</strong> — on net revenue, and against bank-settled revenue rather than the platform dashboard alone.</li>
+      </ol>
+      <p>The <a href="../../roas/">break-even ROAS calculator</a> does this from the four inputs per order (price, COGS, shipping, payment fee) and shows the 20% net margin target line next to your actual ROAS. Remember its scope note: it excludes fixed costs, returns, VAT/sales tax and subscription discounts — for returns, use the SKU calculator's net revenue and CM.</p>
+
+      <h2 id="fixed-costs">Fixed costs: why the ROAS you need can be far above break-even</h2>
+      <p>Break-even ROAS covers variable costs only. Fixed costs — software, rent, salaries, tooling — have to come out of the profit above break-even. That can lift the ROAS you actually need well above the break-even line.</p>
+      <p>Take SKU B with $9,000 of monthly fixed costs. Its break-even volume is $9,000 ÷ $14.30 = 630 units a month, about 21 a day. At 500 units it loses roughly $1,850 a month; at 900 units it contributes about $3,870 before ads. If all 900 units came from paid traffic, the most ad spend could be is $3,870 — an ROAS of $33,120 net revenue ÷ $3,870 = 8.56×, more than three times the 2.57× break-even. With a realistic organic mix the target sits between the two, but the direction is clear: break-even ROAS is the floor you never bid below, not the number you aim for.</p>
+
+      <h2 id="pacing">Where ad spend pacing fits</h2>
+      <p>Once you have a target ROAS, <a href="../../ad-pacing/">ad spend pacing</a> answers a different control question: will this month's budget land where it was planned? Pacing % = (spend ÷ budget) ÷ (days elapsed ÷ days in month) × 100. It is a control metric, not a performance metric — a campaign can pace perfectly and still lose money. Use break-even and target ROAS to decide whether the spend should happen at all, and pacing to keep the month inside the budget you chose.</p>
+
+      <h2 id="routine">A five-step routine before you scale</h2>
+      <ol>
+        <li><strong>Re-run unit margin whenever costs move.</strong> A supplier price increase, a marketplace fee change, or a higher return rate shifts break-even ROAS immediately.</li>
+        <li><strong>Check each SKU separately.</strong> Blended ROAS hides a winner and a loser sold through the same campaign. Compare every SKU's actual ROAS with its own break-even figure.</li>
+        <li><strong>Judge the next dollar, not the average.</strong> Marginal spend decides whether scaling is profitable; the blended number can look fine while the last increment is underwater.</li>
+        <li><strong>Adjust for returns and attribution.</strong> Attribution windows differ by platform; platform-reported revenue may include orders that are later refunded. Compare with bank or store revenue before treating it as real.</li>
+        <li><strong>Revisit the target ROAS quarterly.</strong> A target set before the last fee increase or price change may now sit below break-even.</li>
+      </ol>
+
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">
+        <details open>
+          <summary>Is break-even ROAS the same as ROAS?</summary>
+          <div class="a"><p>No. ROAS is revenue divided by ad spend. Break-even ROAS is the ROAS at which ad spend equals contribution margin per order, so net profit is zero. Below it, every ad-driven order loses money on variable costs.</p></div>
+        </details>
+        <details>
+          <summary>Why can a 3.0× ROAS still lose money?</summary>
+          <div class="a"><p>Because ROAS ignores product costs. If contribution margin is 20% of net revenue, break-even ROAS is 5.0×, so a 3.0× ROAS spends $33 of the $100 revenue on ads to earn $20 of margin — a loss of $13 per order. ROAS only becomes meaningful next to your margin.</p></div>
+        </details>
+        <details>
+          <summary>Should I use gross margin or contribution margin for ROAS?</summary>
+          <div class="a"><p>Contribution margin. Subtract COGS, packaging and shipping, payment or marketplace fees, and return leakage. Gross margin leaves out costs that move with each order and overstates what is available to spend on ads.</p></div>
+        </details>
+        <details>
+          <summary>How do returns change the calculation?</summary>
+          <div class="a"><p>Model returns as refunded price spread over shipped units: net revenue = price × (1 − return rate). Fees usually stay on the gross price. Returns raise break-even ROAS: in the worked example, an 8% return rate and a 15% marketplace fee push it to 2.57×.</p></div>
+        </details>
+        <details>
+          <summary>Does break-even ROAS include fixed costs?</summary>
+          <div class="a"><p>No. Break-even ROAS covers variable costs only. Fixed costs have to come out of the profit above break-even, so the ROAS required to cover them is higher. In the worked example, a $9,000 monthly fixed cost base lifts the required ROAS at 900 units to about 8.56×.</p></div>
+        </details>
+      </div>
+
+      <h2>Related tools</h2>
+      <div class="related">
+        <a href="../../roas/"><strong>Break-even ROAS calculator</strong><span>Break-even and target ROAS from price, COGS, shipping and fees</span></a>
+        <a href="../../sku-margin/"><strong>SKU contribution margin &amp; break-even calculator</strong><span>CM per unit, CM%, break-even units</span></a>
+        <a href="../../ad-pacing/"><strong>Ad spend pacing calculator</strong><span>Pacing %, projected month-end spend, daily budget</span></a>
+      </div>
+
+      <h2>Related guides</h2>
+      <div class="related">
+        <a href="../saas-ltv-nrr-benchmarks/"><strong>SaaS benchmarks in context: LTV:CAC, CAC payback and NRR</strong><span>What the standard SaaS rules of thumb really tell you</span></a>
+        <a href="../startup-burn-runway/"><strong>Net burn and runway: how to read your zero-cash date</strong><span>Gross burn vs net burn and what moves the date</span></a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../../">FinMetric Lab</a>
+        <p style="max-width:32em;margin:0">Unit economics calculators for e-commerce, SaaS and freelance operators. Formulas and assumptions are published on every page.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="../../roas/">Break-even ROAS</a></li>
+          <li><a href="../../sku-margin/">SKU contribution margin</a></li>
+          <li><a href="../../ad-pacing/">Ad spend pacing</a></li>
+          <li><a href="../../saas-ltv/">SaaS LTV / CAC</a></li>
+          <li><a href="../../saas-nrr/">SaaS NRR</a></li>
+          <li><a href="../../burn-runway/">Net burn &amp; runway</a></li>
+          <li><a href="../../freelance-rate/">Freelance rate</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="../../about/">About</a></li>
+          <li><a href="../../privacy/">Privacy policy</a></li>
+          <li><a href="../../contact/">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      FinMetric Lab provides planning estimates, not financial, tax or legal advice. Results depend on the inputs you enter and on assumptions that may not match your business. Verify material decisions with your accountant or finance lead.
+      <div class="visitor-counter" data-visitor-counter data-ns="finmetriclab" data-locale="en-US" hidden>
+        <span class="vc-label">Visitors</span>
+        <span class="vc-item">Today <strong data-vc-today>0</strong></span>
+        <span class="vc-sep" aria-hidden="true">·</span>
+        <span class="vc-item">Total <strong data-vc-total>0</strong></span>
+      </div>
+      <div class="copy">© 2026 FinMetric Lab.</div>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/js/visitor-counter.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS benchmarks in context: LTV:CAC, CAC payback and NRR — FinMetric Lab</title>
+<meta name="description" content="What 3:1 LTV:CAC, a 12-month payback and 100%+ NRR actually mean, how they are calculated, and when the standard SaaS benchmarks mislead.">
+<meta name="keywords" content="SaaS LTV CAC benchmark, CAC payback period, net revenue retention, NRR vs GRR, 3:1 LTV CAC rule, SaaS unit economics, ARR cohort">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://finmetriclab.com/guide/saas-ltv-nrr-benchmarks/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FinMetric Lab">
+<meta property="og:title" content="SaaS benchmarks in context: LTV:CAC, CAC payback and NRR">
+<meta property="og:description" content="What the standard SaaS rules of thumb really tell you, how they are calculated, and when they mislead.">
+<meta property="og:url" content="https://finmetriclab.com/guide/saas-ltv-nrr-benchmarks/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111827">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css?v=8">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "SaaS benchmarks in context: LTV:CAC, CAC payback and NRR",
+      "description": "What 3:1 LTV:CAC, a 12-month payback and 100%+ NRR actually mean, how they are calculated, and when the standard SaaS benchmarks mislead.",
+      "url": "https://finmetriclab.com/guide/saas-ltv-nrr-benchmarks/",
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://finmetriclab.com/guide/saas-ltv-nrr-benchmarks/" },
+      "inLanguage": "en",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "author": { "@type": "Organization", "name": "FinMetric Lab", "url": "https://finmetriclab.com/" },
+      "publisher": { "@type": "Organization", "name": "FinMetric Lab", "url": "https://finmetriclab.com/" },
+      "isPartOf": { "@type": "WebSite", "name": "FinMetric Lab", "url": "https://finmetriclab.com/" },
+      "about": [
+        { "@type": "Thing", "name": "SaaS LTV:CAC ratio" },
+        { "@type": "Thing", "name": "CAC payback period" },
+        { "@type": "Thing", "name": "Net revenue retention" }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://finmetriclab.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://finmetriclab.com/#guides" },
+        { "@type": "ListItem", "position": 3, "name": "SaaS benchmarks in context", "item": "https://finmetriclab.com/guide/saas-ltv-nrr-benchmarks/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is SaaS LTV calculated?",
+          "acceptedAnswer": { "@type": "Answer", "text": "LTV = ARPA × gross margin % ÷ monthly churn %. With $150 ARPA, 80% gross margin and 3% monthly churn, LTV is $4,000 — the gross profit a customer is expected to generate over their life." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a good LTV:CAC ratio?",
+          "acceptedAnswer": { "@type": "Answer", "text": "3:1 is the common rule of thumb. Below 1:1 you lose money on acquisition, 1:1 to 3:1 is usually an investment phase, and above 5:1 can mean you are underinvesting in growth. It is a reference line, not an accounting standard — a 3:1 ratio with a 30-month payback still strains cash." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do NRR and GRR differ?",
+          "acceptedAnswer": { "@type": "Answer", "text": "NRR includes expansion revenue and can exceed 100%. GRR excludes expansion, can never exceed 100%, and is the ceiling on how much revenue you keep from the base. Report them together: 102% NRR with 87% GRR means upgrades offset a large chunk of churn." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can NRR be above 100%?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. NRR above 100% means the starting cohort's revenue grew without any new logos. Values above 150% are rare and usually come from a small cohort with a large usage-based expansion event." }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use ARR or MRR?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Either works as long as every input uses the same unit and period. The ratios are identical; the dollar amounts represent one year or one month." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="../../">FinMetric Lab<span class="brand-sub">Unit economics</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../#tools">Tools</a>
+      <a href="../../#guides" aria-current="page">Guides</a>
+      <a href="../../about/">About</a>
+      <a href="../../contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <div class="page-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a><span>/</span><a href="../../#guides">Guides</a><span>/</span>SaaS benchmarks</nav>
+      <h1>SaaS benchmarks in context: LTV:CAC, CAC payback and NRR</h1>
+      <p class="lead">Three benchmarks dominate SaaS planning: LTV:CAC, CAC payback and net revenue retention. Each answers a different question about the same customer base — value created, cash tied up, and whether the installed base grows without new sales.</p>
+      <p class="page-meta">Guide · 17 December 2026 · SaaS unit economics</p>
+    </div>
+
+    <article class="prose" style="margin:22px 0 0">
+      <nav class="toc" aria-label="Contents">
+        <strong>In this guide</strong>
+        <ol>
+          <li><a href="#summary">Short answer</a></li>
+          <li><a href="#measures">What each benchmark measures</a></li>
+          <li><a href="#formulas">The formulas</a></li>
+          <li><a href="#benchmarks">Benchmarks as reference lines, not verdicts</a></li>
+          <li><a href="#example-ltv">Worked example 1: LTV:CAC and payback</a></li>
+          <li><a href="#example-nrr">Worked example 2: NRR and GRR</a></li>
+          <li><a href="#together">Reading the three together</a></li>
+          <li><a href="#mistakes">Common mistakes</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="summary">Short answer</h2>
+      <div class="lead-note">
+        <ul>
+          <li><strong>LTV:CAC</strong> compares the gross profit a customer generates over their life with the cost of winning them. 3:1 is a rule of thumb, not a law.</li>
+          <li><strong>CAC payback</strong> is how many months of gross profit it takes to repay acquisition cost. Around 12 months is the common reference for SMB and mid-market SaaS; enterprise deals often run 18 to 24 months.</li>
+          <li><strong>NRR</strong> asks whether a fixed cohort's revenue grows without new logos: (starting ARR + expansion − contraction − churn) ÷ starting ARR. Above 100% means the installed base grows on its own.</li>
+          <li><strong>GRR</strong> excludes expansion and cannot exceed 100%. It is the ceiling on how much of the base you keep.</li>
+          <li>A 3:1 ratio with a 30-month payback still strains cash; a 2:1 ratio with a 4-month payback can fund itself. Read them together.</li>
+        </ul>
+      </div>
+
+      <h2 id="measures">What each benchmark measures</h2>
+      <p><strong>LTV (lifetime value)</strong> is the gross profit a customer is expected to generate before they churn. <strong>CAC (customer acquisition cost)</strong> is what it costs to win one. Put together, they answer one question: does acquiring a customer create more value than it consumes — and how quickly does the cash come back?</p>
+      <p>There are two versions of LTV in circulation. Revenue LTV (ARPA ÷ churn) shows total billings; gross-profit LTV multiplies by gross margin first. <a href="../../saas-ltv/">The LTV / CAC calculator</a> uses gross-profit LTV because CAC is cash out, and comparing cash out to revenue makes acquisition look cheaper than it is. Often 15 to 30% of each revenue dollar goes to serving the customer.</p>
+      <p><strong>CAC payback</strong> is the time dimension the ratio lacks. LTV:CAC tells you whether the deal is worth doing over a customer's lifetime; payback tells you how long your cash is tied up before it comes back. Two companies can post the same ratio while one recovers acquisition cost in 5 months and the other in 25.</p>
+      <p><strong>NRR (net revenue retention)</strong> shifts from the individual customer to the whole cohort. It follows a fixed group of customers over a year, adds what they upgraded into, subtracts what they downgraded or cancelled, and divides by where they started. It answers: "if we sold nothing to anyone new for a year, would recurring revenue grow or shrink?" NRR and GRR are usually reported together because GRR — which excludes expansion — shows how much revenue you actually keep, while NRR shows whether upsell and seat growth outweigh the losses.</p>
+
+      <h2 id="formulas">The formulas</h2>
+      <div class="formula">
+        <span class="c">// lifetime value (gross profit)</span><br>
+        LTV = ARPA × Gross margin % ÷ Monthly churn %<br>
+        Average lifetime (months) = 1 ÷ Monthly churn %<br><br>
+        <span class="c">// acquisition efficiency</span><br>
+        <b>LTV : CAC = LTV ÷ CAC</b><br>
+        CAC payback (months) = CAC ÷ (ARPA × Gross margin %)<br><br>
+        <span class="c">// churn conversion</span><br>
+        Annual churn = 1 − (1 − Monthly churn)<sup>12</sup><br><br>
+        <span class="c">// net revenue retention</span><br>
+        <b>NRR = (Starting ARR + Expansion − Contraction − Churn) ÷ Starting ARR</b><br>
+        GRR = (Starting ARR − Contraction − Churn) ÷ Starting ARR<br>
+        Ending ARR = Starting ARR + Expansion − Contraction − Churn<br>
+        Monthly NRR = (Ending ARR ÷ Starting ARR)<sup>1/12</sup> − 1
+      </div>
+      <p>Pick one churn definition and stay with it. Logo churn (accounts lost) and revenue churn (MRR lost, net of downgrades) produce very different LTVs. A 3% monthly churn rate is roughly 30.6% a year (1 − 0.97¹²), so do not mix monthly and annual inputs in the same model.</p>
+
+      <h2 id="benchmarks">Benchmarks as reference lines, not verdicts</h2>
+      <table>
+        <thead><tr><th>Metric</th><th>Reference line</th><th>Typical reading</th></tr></thead>
+        <tbody>
+          <tr><td>LTV : CAC</td><td>Below 1:1</td><td>Every customer destroys value. Fix pricing, retention or acquisition cost before scaling spend.</td></tr>
+          <tr><td></td><td>1:1 – 3:1</td><td>Usually an investment phase. Growth is affordable, but payback and churn decide whether it is sustainable.</td></tr>
+          <tr><td></td><td>3:1</td><td>The common rule of thumb for a healthy acquisition engine.</td></tr>
+          <tr><td></td><td>Above 5:1</td><td>Often means the company is underinvesting in growth — the constraint is usually spend, not economics.</td></tr>
+          <tr><td>CAC payback</td><td>~12 months</td><td>Usual reference for SMB and mid-market SaaS; enterprise deals with long contracts often run 18–24 months.</td></tr>
+          <tr><td>NRR</td><td>100%</td><td>The cohort keeps its revenue; above 100%, expansion more than offsets churn and contraction.</td></tr>
+          <tr><td></td><td>100–110% / 120%+</td><td>Around 100–110% is respectable; 120% or more is strong, especially in usage- or seat-based models. Below 90% means the base is shrinking faster than new sales can replace.</td></tr>
+          <tr><td>GRR</td><td>—</td><td>Ceiling on retained revenue from the base; excludes expansion and can never exceed 100%.</td></tr>
+        </tbody>
+      </table>
+      <p>These figures are rules of thumb, not accounting standards. A 3:1 ratio with a 30-month payback still strains cash; a 2:1 ratio with a 4-month payback can fund itself. That is why the payback figure sits next to the ratio rather than below it. The same caution applies to NRR: benchmark by segment, because the average usually hides a healthy enterprise cohort and a leaking SMB one.</p>
+
+      <h2 id="example-ltv">Worked example 1: LTV:CAC and payback</h2>
+      <p>ARPA $150, gross margin 80%, monthly churn 3%, CAC $1,800. <a href="../../saas-ltv/">The LTV / CAC calculator</a> gives:</p>
+      <table>
+        <thead><tr><th>Step</th><th class="num">Value</th></tr></thead>
+        <tbody>
+          <tr><td>Gross profit per account per month</td><td class="num">$120</td></tr>
+          <tr><td>Average lifetime (1 ÷ 3%)</td><td class="num">33.3 months</td></tr>
+          <tr><td>LTV ($120 × 33.3)</td><td class="num">$4,000</td></tr>
+          <tr><td>LTV : CAC ($4,000 ÷ $1,800)</td><td class="num">2.2× — below the 3:1 benchmark</td></tr>
+          <tr><td>CAC payback ($1,800 ÷ $120)</td><td class="num">15 months — above the 12-month reference</td></tr>
+        </tbody>
+      </table>
+      <p>The verdict is "affordable but not yet healthy": the ratio is below 3:1 and payback runs past a year. Two levers move it fastest:</p>
+      <table>
+        <thead><tr><th>Change</th><th class="num">LTV</th><th class="num">LTV : CAC</th><th class="num">Payback</th></tr></thead>
+        <tbody>
+          <tr><td>Base case (3% churn, $1,800 CAC)</td><td class="num">$4,000</td><td class="num">2.2×</td><td class="num">15 months</td></tr>
+          <tr><td>Churn 3% → 2%</td><td class="num">$6,000</td><td class="num">3.3×</td><td class="num">15 months</td></tr>
+          <tr><td>CAC $1,800 → $1,200</td><td class="num">$4,000</td><td class="num">3.3×</td><td class="num">10 months</td></tr>
+          <tr><td>Both changes</td><td class="num">$6,000</td><td class="num">5.0×</td><td class="num">10 months</td></tr>
+        </tbody>
+      </table>
+      <p>Notice that cutting churn lifts the ratio but does not shorten payback: payback depends on CAC and monthly gross profit, not on how long the customer stays afterwards. Holding both flat and only raising price works too, but it tends to raise churn in the same move.</p>
+
+      <h2 id="example-nrr">Worked example 2: NRR and GRR</h2>
+      <p>A cohort starts the year at $1,200,000 ARR, with expansion +$180,000, contraction −$60,000 and churn −$96,000. From <a href="../../saas-nrr/">the NRR simulator</a>:</p>
+      <table>
+        <thead><tr><th>Line</th><th class="num">ARR</th><th>What it means</th></tr></thead>
+        <tbody>
+          <tr><td>Starting ARR</td><td class="num">$1,200,000</td><td>Cohort at day one</td></tr>
+          <tr><td>Expansion</td><td class="num">+$180,000</td><td>Upgrades and usage growth</td></tr>
+          <tr><td>Contraction</td><td class="num">−$60,000</td><td>Downgrades</td></tr>
+          <tr><td>Churn</td><td class="num">−$96,000</td><td>Cancellations</td></tr>
+          <tr><td>Ending ARR</td><td class="num">$1,224,000</td><td>102.0% NRR, 87.0% GRR</td></tr>
+        </tbody>
+      </table>
+      <p>The base grew 2% on its own — that looks fine until you compare it with the $156,000 of lost revenue. Expansion had to be $156,000 just to stand still, so about three quarters of the expansion effort went into replacing churn. A 5-point improvement in churn would add roughly $60,000 of ARR a year without a single new logo. On a monthly-equivalent basis, 102.0% annual NRR is about 0.18% a month — useful for comparison only; report annual NRR as annual.</p>
+      <p>If NRR is 95% instead, new ARR must exceed 5% of the base just to keep total ARR flat. Put that number next to the new-business quota, or sales targets will look met while total revenue shrinks. A low GRR with high NRR usually points at onboarding and support; a high GRR with low NRR points at pricing, packaging and upsell paths.</p>
+
+      <h2 id="together">Reading the three together</h2>
+      <ul>
+        <li><strong>High NRR masks acquisition slow payback only partly.</strong> NRR above 100% means the installed base funds part of growth, but if LTV:CAC is 2.2× with a 15-month payback, new logos still consume cash faster than they return it. Watch <a href="../../burn-runway/">runway</a> alongside payback.</li>
+        <li><strong>NRR below 100% turns new sales into a treadmill.</strong> Every new deal partly refills a leaking bucket, so acquisition efficiency looks worse than the unit economics suggest.</li>
+        <li><strong>Constant-churn LTV ignores expansion.</strong> If NRR is above 100%, LTV built on constant churn understates the value of existing accounts — but only to the extent expansion is actually happening.</li>
+        <li><strong>Segment before judging.</strong> Blended NRR hides a healthy enterprise cohort and a leaking SMB cohort. Run the model per segment; the average is rarely actionable.</li>
+        <li><strong>Match the period and the definition.</strong> Monthly vs annual NRR are not interchangeable; logo churn vs revenue churn are different measures. Pick one and keep it across periods.</li>
+      </ul>
+
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li><strong>Mixing churn definitions.</strong> Logo churn and revenue churn give very different LTVs. Choose one and use it consistently.</li>
+        <li><strong>Ignoring expansion in LTV.</strong> Net revenue retention above 100% means constant-churn LTV understates value for existing accounts — when expansion is real.</li>
+        <li><strong>Using all of S&amp;M spend.</strong> Brand and content spend that pays back slowly can inflate CAC when lumped into a single month alongside fast paid acquisition. For channel decisions, use channel-specific CAC; for company economics, include salaries and overhead.</li>
+        <li><strong>Treating LTV as cash.</strong> LTV arrives over years. Payback and cash runway decide whether you survive long enough to collect it.</li>
+        <li><strong>Presenting a tiny-cohort NRR as company-wide.</strong> Values above 150% are rare and usually come from a small cohort with a large usage-based expansion event. Check the base size first.</li>
+      </ul>
+
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">
+        <details open>
+          <summary>How is SaaS LTV calculated?</summary>
+          <div class="a"><p>LTV = ARPA × gross margin % ÷ monthly churn %. With $150 ARPA, 80% gross margin and 3% monthly churn, LTV is $4,000 — the gross profit a customer is expected to generate over their life.</p></div>
+        </details>
+        <details>
+          <summary>What is a good LTV:CAC ratio?</summary>
+          <div class="a"><p>3:1 is the common rule of thumb. Below 1:1 you lose money on acquisition, 1:1 to 3:1 is usually an investment phase, and above 5:1 can mean you are underinvesting in growth. It is a reference line, not an accounting standard — a 3:1 ratio with a 30-month payback still strains cash.</p></div>
+        </details>
+        <details>
+          <summary>How do NRR and GRR differ?</summary>
+          <div class="a"><p>NRR includes expansion revenue and can exceed 100%. GRR excludes expansion, can never exceed 100%, and is the ceiling on how much revenue you keep from the base. Report them together: 102% NRR with 87% GRR means upgrades offset a large chunk of churn.</p></div>
+        </details>
+        <details>
+          <summary>Can NRR be above 100%?</summary>
+          <div class="a"><p>Yes. NRR above 100% means the starting cohort's revenue grew without any new logos. Values above 150% are rare and usually come from a small cohort with a large usage-based expansion event.</p></div>
+        </details>
+        <details>
+          <summary>Should I use ARR or MRR?</summary>
+          <div class="a"><p>Either works as long as every input uses the same unit and period. The ratios are identical; the dollar amounts represent one year or one month.</p></div>
+        </details>
+      </div>
+
+      <h2>Related tools</h2>
+      <div class="related">
+        <a href="../../saas-ltv/"><strong>SaaS LTV / CAC &amp; payback calculator</strong><span>LTV, LTV:CAC ratio and payback months</span></a>
+        <a href="../../saas-nrr/"><strong>SaaS NRR simulator</strong><span>NRR, GRR and ending ARR for a cohort</span></a>
+        <a href="../../burn-runway/"><strong>Startup net burn &amp; runway calculator</strong><span>Net burn, runway and zero cash date</span></a>
+      </div>
+
+      <h2>Related guides</h2>
+      <div class="related">
+        <a href="../startup-burn-runway/"><strong>Net burn and runway: how to read your zero-cash date</strong><span>Gross burn vs net burn and what moves the date</span></a>
+        <a href="../roas-vs-sku-margin/"><strong>ROAS vs SKU contribution margin</strong><span>Which number decides if ads are profitable</span></a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../../">FinMetric Lab</a>
+        <p style="max-width:32em;margin:0">Unit economics calculators for e-commerce, SaaS and freelance operators. Formulas and assumptions are published on every page.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="../../roas/">Break-even ROAS</a></li>
+          <li><a href="../../sku-margin/">SKU contribution margin</a></li>
+          <li><a href="../../ad-pacing/">Ad spend pacing</a></li>
+          <li><a href="../../saas-ltv/">SaaS LTV / CAC</a></li>
+          <li><a href="../../saas-nrr/">SaaS NRR</a></li>
+          <li><a href="../../burn-runway/">Net burn &amp; runway</a></li>
+          <li><a href="../../freelance-rate/">Freelance rate</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="../../about/">About</a></li>
+          <li><a href="../../privacy/">Privacy policy</a></li>
+          <li><a href="../../contact/">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      FinMetric Lab provides planning estimates, not financial, tax or legal advice. Results depend on the inputs you enter and on assumptions that may not match your business. Verify material decisions with your accountant or finance lead.
+      <div class="visitor-counter" data-visitor-counter data-ns="finmetriclab" data-locale="en-US" hidden>
+        <span class="vc-label">Visitors</span>
+        <span class="vc-item">Today <strong data-vc-today>0</strong></span>
+        <span class="vc-sep" aria-hidden="true">·</span>
+        <span class="vc-item">Total <strong data-vc-total>0</strong></span>
+      </div>
+      <div class="copy">© 2026 FinMetric Lab.</div>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/js/visitor-counter.js?v=1"></script>
+</body>
+</html>
