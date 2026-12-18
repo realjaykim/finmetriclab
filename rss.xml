@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>FinMetric Lab — Unit Economics Calculators</title>
+    <link>https://finmetriclab.com/</link>
+    <description>Free unit economics calculators for e-commerce, SaaS, startups and freelance operators: contribution margin, break-even ROAS, NRR, LTV/CAC, burn and runway, ad pacing and hourly rate — formulas and assumptions on every page.</description>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 18 Dec 2026 06:37:39 +0000</lastBuildDate>
+    <atom:link href="https://finmetriclab.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>ROAS vs SKU contribution margin: which one decides if ads are profitable?</title>
+      <link>https://finmetriclab.com/guide/roas-vs-sku-margin/</link>
+      <guid isPermaLink="true">https://finmetriclab.com/guide/roas-vs-sku-margin/</guid>
+      <pubDate>Thu, 17 Dec 2026 10:00:00 +0900</pubDate>
+      <category>Guide</category>
+      <description>Connect break-even ROAS to real unit margin, set a target ROAS, and see when fixed costs demand more.</description>
+    </item>
+    <item>
+      <title>SaaS benchmarks in context: LTV:CAC, CAC payback and NRR</title>
+      <link>https://finmetriclab.com/guide/saas-ltv-nrr-benchmarks/</link>
+      <guid isPermaLink="true">https://finmetriclab.com/guide/saas-ltv-nrr-benchmarks/</guid>
+      <pubDate>Thu, 17 Dec 2026 10:00:00 +0900</pubDate>
+      <category>Guide</category>
+      <description>What the standard SaaS rules of thumb really tell you, how they are calculated, and when they mislead.</description>
+    </item>
+    <item>
+      <title>Net burn and runway: how to read your zero-cash date</title>
+      <link>https://finmetriclab.com/guide/startup-burn-runway/</link>
+      <guid isPermaLink="true">https://finmetriclab.com/guide/startup-burn-runway/</guid>
+      <pubDate>Thu, 17 Dec 2026 10:00:00 +0900</pubDate>
+      <category>Guide</category>
+      <description>Gross burn vs net burn, the runway formula, and how to use a zero-cash date to plan a raise, a hire or a cost cut.</description>
+    </item>
+    <item>
+      <title>Break-Even ROAS Calculator</title>
+      <link>https://finmetriclab.com/roas/</link>
+      <guid isPermaLink="true">https://finmetriclab.com/roas/</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Calculator</category>
+      <description>Find the ROAS where paid ads stop losing money — from price, COGS, shipping and payment fees.</description>
+    </item>
+    <item>
+      <title>SKU Contribution Margin &amp; Break-even Calculator</title>
+      <link>https://finmetriclab.com/sku-margin/</link>
+      <guid isPermaLink="true">https://finmetriclab.com/sku-margin/</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Calculator</category>
+      <description>Price, COGS, shipping, fees and returns → contribution margin per unit and the number of units that covers fixed costs.</description>
+    </item>
+    <item>
+      <title>SaaS LTV / CAC &amp; Payback Period Calculator</title>
+      <link>https://finmetriclab.com/saas-ltv/</link>
+      <guid isPermaLink="true">https://finmetriclab.com/saas-ltv/</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Calculator</category>
+      <description>LTV, LTV:CAC ratio and payback months from four inputs, with benchmarks marked.</description>
+    </item>
+    <item>
+      <title>SaaS Net Revenue Retention (NRR) Simulator</title>
+      <link>https://finmetriclab.com/saas-nrr/</link>
+      <guid isPermaLink="true">https://finmetriclab.com/saas-nrr/</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Calculator</category>
+      <description>Starting ARR plus expansion minus contraction and churn → NRR, GRR and ending ARR.</description>
+    </item>
+    <item>
+      <title>Net Burn &amp; Runway Calculator</title>
+      <link>https://finmetriclab.com/burn-runway/</link>
+      <guid isPermaLink="true">https://finmetriclab.com/burn-runway/</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Calculator</category>
+      <description>Cash, revenue, fixed and variable costs → net burn per month, runway in months and a zero cash date.</description>
+    </item>
+    <item>
+      <title>Ad Spend Pacing &amp; Projected Month-End Spend</title>
+      <link>https://finmetriclab.com/ad-pacing/</link>
+      <guid isPermaLink="true">https://finmetriclab.com/ad-pacing/</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Calculator</category>
+      <description>Month-to-date spend versus days elapsed → pacing %, projected month-end spend and the daily budget that finishes on target.</description>
+    </item>
+    <item>
+      <title>Freelance Hourly Rate &amp; Tax Reserve Calculator</title>
+      <link>https://finmetriclab.com/freelance-rate/</link>
+      <guid isPermaLink="true">https://finmetriclab.com/freelance-rate/</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Calculator</category>
+      <description>Turn a target net income into an hourly rate, day rate and monthly tax reserve.</description>
+    </item>
+    <item>
+      <title>FinMetric Lab — Unit Economics Calculators</title>
+      <link>https://finmetriclab.com/</link>
+      <guid isPermaLink="true">https://finmetriclab.com/</guid>
+      <pubDate>Fri, 18 Dec 2026 09:30:00 +0900</pubDate>
+      <description>Contribution margin, break-even ROAS, SaaS NRR, startup runway, ad pacing and freelance rate calculators with formulas and benchmarks.</description>
+    </item>
+  </channel>
+</rss>
