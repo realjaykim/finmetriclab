@@ -649,6 +649,8 @@ input[type=number] { -moz-appearance: textfield; }
   margin: 14px 0 22px;
 }
 .formula .c { color: var(--muted-2); font-family: var(--serif); font-style: italic; }
+.prose .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0 20px; }
+.prose .table-scroll table { margin: 0; }
 .formula b { color: var(--ink); font-weight: 700; }
 .formula .hl { color: var(--accent); }
 

@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../../assets/css/style.css?v=8">
+<link rel="stylesheet" href="../../assets/css/style.css?v=9">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -223,7 +223,7 @@
 
       <h2 id="example">Worked example: $250 ARPA, 80% gross margin, 2% monthly churn</h2>
       <p>Take a subscription business with ARPA of $250 a month, 80% gross margin, 2% monthly churn and a CAC of $2,400. Gross profit per account is $250 × 80% = $200 a month.</p>
-      <table>
+      <div class="table-scroll"><table>
         <thead><tr><th>Metric</th><th class="num">Value</th><th>Calculation</th></tr></thead>
         <tbody>
           <tr><td>Gross profit per account / month</td><td class="num">$200</td><td>$250 × 80%</td></tr>
@@ -233,9 +233,9 @@
           <tr><td>CAC payback</td><td class="num">12.0 months</td><td>$2,400 ÷ $200</td></tr>
           <tr><td>Annual churn</td><td class="num">21.5%</td><td>1 − (1 − 0.02)<sup>12</sup></td></tr>
         </tbody>
-      </table>
+      </table></div>
       <p>The business clears both common rules: LTV:CAC is above 3:1 and payback is right at 12 months. Now change one input at a time to see which metric reacts.</p>
-      <table>
+      <div class="table-scroll"><table>
         <thead><tr><th>Monthly churn</th><th class="num">LTV</th><th class="num">LTV : CAC</th><th class="num">CAC payback</th><th class="num">Annual churn</th></tr></thead>
         <tbody>
           <tr><td>1%</td><td class="num">$20,000</td><td class="num">8.33 : 1</td><td class="num">12.0 mo</td><td class="num">11.4%</td></tr>
@@ -243,20 +243,20 @@
           <tr><td>3%</td><td class="num">$6,667</td><td class="num">2.78 : 1</td><td class="num">12.0 mo</td><td class="num">30.6%</td></tr>
           <tr><td>4%</td><td class="num">$5,000</td><td class="num">2.08 : 1</td><td class="num">12.0 mo</td><td class="num">38.7%</td></tr>
         </tbody>
-      </table>
-      <table>
+      </table></div>
+      <div class="table-scroll"><table>
         <thead><tr><th>CAC</th><th class="num">LTV : CAC (2% churn)</th><th class="num">CAC payback</th></tr></thead>
         <tbody>
           <tr><td>$1,800</td><td class="num">5.56 : 1</td><td class="num">9.0 mo</td></tr>
           <tr><td>$2,400</td><td class="num">4.17 : 1</td><td class="num">12.0 mo</td></tr>
           <tr><td>$3,000</td><td class="num">3.33 : 1</td><td class="num">15.0 mo</td></tr>
         </tbody>
-      </table>
+      </table></div>
       <p>Doubling churn from 2% to 4% halves LTV:CAC from 4.17 to 2.08 while payback stays at 12.0 months. Cutting CAC from $2,400 to $1,800 moves both: LTV:CAC rises to 5.56 and payback drops to 9 months. The <a href="../../saas-ltv/">SaaS LTV / CAC and payback calculator</a> runs these cases from four inputs: ARPA, gross margin, monthly churn and CAC.</p>
 
       <h2 id="benchmarks">What benchmarks to compare against</h2>
       <p>The standard rules of thumb are useful as a starting conversation, not as a verdict. Where a metric sits depends on the segment, the contract length and how CAC is defined.</p>
-      <table>
+      <div class="table-scroll"><table>
         <thead><tr><th>LTV : CAC</th><th>Typical reading</th></tr></thead>
         <tbody>
           <tr><td>Below 1:1</td><td>Every customer destroys value. Fix pricing, retention or acquisition cost before scaling spend.</td></tr>
@@ -264,7 +264,7 @@
           <tr><td>3:1</td><td>The common rule of thumb for a healthy acquisition engine.</td></tr>
           <tr><td>Above 5:1</td><td>Often means the company is underspending on growth or overpricing — or has unusually strong retention.</td></tr>
         </tbody>
-      </table>
+      </table></div>
       <p>On payback, many finance teams use 12 months as a working ceiling for SMB-focused self-serve or inside sales, and accept 12–18 months for mid-market or enterprise deals where contracts are larger and retention is higher. Above roughly 24 months, the business needs either a strong retention profile or continued funding to carry the cash gap. These are conventions, not law: a bootstrapped company should weigh payback against its cash runway, while a venture-backed one can carry a longer payback if the cohort retains.</p>
       <p>Two more references sit beside these. Net revenue retention is the scoreboard for whether the base grows without new sales — the calculator at <a href="../../saas-nrr/">SaaS NRR simulator</a> and the guide <a href="../saas-ltv-nrr-benchmarks/">SaaS benchmarks in context</a> cover how to read it. And gross margin is the bridge between revenue and the gross profit used in both formulas; 75–85% is a common range for software, lower when hosting or support is heavy.</p>
 
@@ -281,7 +281,7 @@
       </ul>
 
       <h2 id="improve">Levers when the numbers miss</h2>
-      <table>
+      <div class="table-scroll"><table>
         <thead><tr><th>Lever</th><th>Affects CAC payback?</th><th>Affects LTV:CAC?</th><th>Note</th></tr></thead>
         <tbody>
           <tr><td>Raise ARPA (price, packaging, seats)</td><td>Yes — faster</td><td>Yes</td><td>Usually the fastest lever; test churn after the change</td></tr>
@@ -291,7 +291,7 @@
           <tr><td>Annual prepay</td><td>Cash only</td><td>No</td><td>Improves cash flow, not the monthly payback ratio unless CAC drops</td></tr>
           <tr><td>Raise NRR through expansion</td><td>No (in this model)</td><td>Yes, in practice</td><td>Extends the effective lifetime beyond the constant-churn baseline</td></tr>
         </tbody>
-      </table>
+      </table></div>
       <p>When a number misses, pick the lever that moves it without breaking the other one. Cutting churn will make LTV:CAC look better while the cash payback stays the same; only price, CAC or gross margin will shorten the payback and ease the funding need. Re-run the calculator after each change and keep the cohort history — a single month's ratio says little.</p>
 
 
