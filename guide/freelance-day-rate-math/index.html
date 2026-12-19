@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing Freelance Retainers vs Day Rates: Utilization, Taxes, and Buffer Math — FinMetric Lab</title>
+<meta name="description" content="How to convert a take-home income target into an hourly rate, day rate and monthly retainer — with utilization, tax gross-up, expense buffer and a worked comparison table.">
+<meta name="keywords" content="freelance day rate calculation, retainer pricing, freelance hourly rate, utilization rate, billable hours, self-employment tax reserve, freelance pricing formula">
+<meta name="robots" content="index, follow">
+<meta name="naver-site-verification" content="75491e49b6df9b9de2e1764f49eab2075cacf99f" />
+<link rel="canonical" href="https://finmetriclab.com/guide/freelance-day-rate-math/">
+<link rel="alternate" type="application/rss+xml" title="FinMetric Lab RSS Feed" href="https://finmetriclab.com/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FinMetric Lab">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Pricing Freelance Retainers vs Day Rates: Utilization, Taxes, and Buffer Math">
+<meta property="og:description" content="Turn a take-home target into a day rate and compare retainer offers on the same basis: utilization, tax gross-up and buffer math.">
+<meta property="og:url" content="https://finmetriclab.com/guide/freelance-day-rate-math/">
+<meta property="og:image" content="https://finmetriclab.com/assets/og/guide-freelance-day-rate-math.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Pricing Freelance Retainers vs Day Rates: Utilization, Taxes, and Buffer Math">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pricing Freelance Retainers vs Day Rates: Utilization, Taxes, and Buffer Math">
+<meta name="twitter:description" content="Turn a take-home target into a day rate and compare retainer offers on the same basis: utilization, tax gross-up and buffer math.">
+<meta name="twitter:image" content="https://finmetriclab.com/assets/og/guide-freelance-day-rate-math.png">
+<meta name="twitter:image:alt" content="Pricing Freelance Retainers vs Day Rates: Utilization, Taxes, and Buffer Math">
+<meta name="theme-color" content="#111827">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css?v=8">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Pricing Freelance Retainers vs Day Rates: Utilization, Taxes, and Buffer Math",
+      "description": "How to convert a take-home income target into an hourly rate, day rate and monthly retainer — with utilization, tax gross-up, expense buffer and a worked comparison table.",
+      "url": "https://finmetriclab.com/guide/freelance-day-rate-math/",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://finmetriclab.com/assets/og/guide-freelance-day-rate-math.png",
+        "width": 1200,
+        "height": 630
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://finmetriclab.com/guide/freelance-day-rate-math/"
+      },
+      "inLanguage": "en",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "author": {
+        "@type": "Organization",
+        "name": "FinMetric Lab",
+        "url": "https://finmetriclab.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "FinMetric Lab",
+        "url": "https://finmetriclab.com/"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "FinMetric Lab",
+        "url": "https://finmetriclab.com/"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Freelance day rate"
+        },
+        {
+          "@type": "Thing",
+          "name": "Retainer pricing"
+        },
+        {
+          "@type": "Thing",
+          "name": "Utilization"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://finmetriclab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://finmetriclab.com/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Freelance day rates vs retainers",
+          "item": "https://finmetriclab.com/guide/freelance-day-rate-math/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I calculate my freelance day rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Gross up for tax and expenses first: revenue needed = target take-home ÷ (1 − effective tax rate) + business expenses. Divide by billable hours a year (billable hours per week × (52 − weeks off)), then multiply the hourly rate by 8. In the example, $132,000 ÷ 1,380 hours = $95.65 an hour, or $765.22 a day."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What utilization rate should I assume?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Count only client-billable hours. A 40-hour week with 30 billable hours is 75% utilization, and that is already optimistic for many freelancers once sales calls, proposals and admin are counted. At 25 billable hours a week (62.5%), the same $132,000 revenue needs $114.78 an hour instead of $95.65."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a retainer cheaper than a day rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Compare the effective day rate: monthly retainer ÷ days committed each month. A $6,000 retainer for 10 days is $600 a day — 21.6% below a $765.22 target day rate. A discount is only justified when the client guarantees volume or pays ahead, which reduces your unbilled sales time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much should I set aside for taxes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Monthly tax reserve = (revenue − expenses) × effective tax rate ÷ 12. In the example, $120,000 of profit at a 25% effective rate is $30,000 a year, or $2,500 a month. Keep VAT or GST separate — it is collected for the government and is not your revenue."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I charge VAT or GST on top of my rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That depends on your registration and location. Where you are registered, quote the rate exclusive of VAT or GST and add it on the invoice; where you are not, leave it out. Either way, keep turnover tax in its own bucket so it never looks like income you can spend."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="../../">FinMetric Lab<span class="brand-sub">Unit economics</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../#tools">Tools</a>
+      <a href="../../#guides" aria-current="page">Guides</a>
+      <a href="../../about/">About</a>
+      <a href="../../contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <div class="page-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a><span>/</span><a href="../../#guides">Guides</a><span>/</span>Freelance day rates vs retainers</nav>
+      <h1>Pricing Freelance Retainers vs Day Rates: Utilization, Taxes, and Buffer Math</h1>
+      <p class="lead">Most freelance pricing advice stops at “target income divided by hours”, which is wrong twice: it ignores tax and business expenses, and it assumes hours you can actually sell. The real question is not what you want to earn but what your capacity, tax rate and overhead turn that into — and whether a retainer offer beats your day rate once you count the days it consumes.</p>
+      <p class="page-meta">Guide · 19 December 2026 · Freelance pricing</p>
+    </div>
+
+    <article class="prose" style="margin:22px 0 0">
+      <nav class="toc" aria-label="Contents">
+        <strong>In this guide</strong>
+        <ol>
+          <li><a href="#summary">Short answer</a></li>
+          <li><a href="#worked">Worked example: a $90,000 take-home target</a></li>
+          <li><a href="#utilization">Utilization: the hidden multiplier</a></li>
+          <li><a href="#tax">Tax gross-up and the monthly reserve</a></li>
+          <li><a href="#retainer">Retainers vs day rates: comparing offers</a></li>
+          <li><a href="#buffer">Where the buffer goes</a></li>
+          <li><a href="#mistakes">Common pricing mistakes</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="summary">Short answer</h2>
+      <div class="lead-note">
+        <ul>
+          <li><strong>Billable hours a year</strong> = billable hours per week × (52 − weeks off). Count client work only; admin, sales calls and invoicing are not billable.</li>
+          <li><strong>Revenue needed</strong> = target take-home ÷ (1 − effective tax rate) + business expenses.</li>
+          <li><strong>Hourly rate</strong> = revenue needed ÷ billable hours a year. <strong>Day rate = hourly rate × 8.</strong></li>
+          <li><strong>Monthly tax reserve</strong> = (revenue − expenses) × effective tax rate ÷ 12.</li>
+          <li><strong>Retainer effective day rate</strong> = monthly retainer ÷ days committed each month. Compare it with the day rate, not with the hourly rate.</li>
+        </ul>
+      </div>
+
+      <h2 id="worked">Worked example: a $90,000 take-home target</h2>
+      <p>Take a freelancer who wants to keep $90,000 a year after tax and expenses, can bill 30 hours a week, takes 6 weeks off a year, spends $12,000 on software, insurance, equipment, accounting and co-working, and faces a 25% effective tax rate. Start with capacity: 30 billable hours × 46 working weeks = 1,380 billable hours a year.</p>
+      <div class="formula">
+        <span class="c">// hours you can actually sell</span><br>
+        Billable hours/year = Hours per week × (52 − Weeks off)<br><br>
+        <span class="c">// revenue the business must invoice</span><br>
+        Revenue = Target net ÷ (1 − Tax rate) + Expenses<br><br>
+        <span class="c">// the rate to quote</span><br>
+        Hourly rate = Revenue ÷ Billable hours per year<br>
+        Day rate = Hourly rate × 8<br>
+        <b>Monthly tax reserve = (Revenue − Expenses) × Tax rate ÷ 12</b>
+      </div>
+      <table>
+        <thead><tr><th>Step</th><th>Calculation</th><th class="num">Value</th></tr></thead>
+        <tbody>
+          <tr><td>Billable hours</td><td>30 × (52 − 6)</td><td class="num">1,380 h</td></tr>
+          <tr><td>Revenue needed</td><td>$90,000 ÷ 0.75 + $12,000</td><td class="num">$132,000</td></tr>
+          <tr><td>Hourly rate</td><td>$132,000 ÷ 1,380 h</td><td class="num">$95.65</td></tr>
+          <tr><td>Day rate (8 h)</td><td>$95.65 × 8</td><td class="num">$765.22</td></tr>
+          <tr><td>Profit before tax</td><td>$132,000 − $12,000</td><td class="num">$120,000</td></tr>
+          <tr><td>Tax set aside (annual)</td><td>$120,000 × 25%</td><td class="num">$30,000</td></tr>
+          <tr><td>Monthly tax reserve</td><td>$30,000 ÷ 12</td><td class="num">$2,500</td></tr>
+          <tr><td>Monthly revenue target</td><td>$132,000 ÷ 12</td><td class="num">$11,000</td></tr>
+        </tbody>
+      </table>
+      <p>The $95.65 hourly rate is not a rate you picked; it is what the take-home target requires at 1,380 sellable hours. Change either input and the rate moves. The <a href="../../freelance-rate/">freelance hourly rate and tax reserve calculator</a> runs this from the same five inputs and shows the rate at different weekly billing levels.</p>
+
+      <h2 id="utilization">Utilization: the hidden multiplier</h2>
+      <p>Utilization is the share of working time you can actually bill. In the example above, 30 billable hours out of a 40-hour week is 75% utilization. The other 10 hours go to proposals, email, invoicing, learning and unpaid revisions. If you assume 40 billable hours a week, you are pricing as if you had no admin time at all — and you will miss the target.</p>
+      <table>
+        <thead><tr><th>Billable hours / week</th><th class="num">Billable hours / year</th><th class="num">Utilization of a 40 h week</th><th class="num">Required hourly rate</th><th class="num">Day rate (8 h)</th></tr></thead>
+        <tbody>
+          <tr><td>20</td><td class="num">920</td><td class="num">50.0%</td><td class="num">$143.48</td><td class="num">$1,147.83</td></tr>
+          <tr><td>25</td><td class="num">1,150</td><td class="num">62.5%</td><td class="num">$114.78</td><td class="num">$918.26</td></tr>
+          <tr><td>30</td><td class="num">1,380</td><td class="num">75.0%</td><td class="num">$95.65</td><td class="num">$765.22</td></tr>
+          <tr><td>35</td><td class="num">1,610</td><td class="num">87.5%</td><td class="num">$81.99</td><td class="num">$655.90</td></tr>
+          <tr><td>40</td><td class="num">1,840</td><td class="num">100.0%</td><td class="num">$71.74</td><td class="num">$573.91</td></tr>
+        </tbody>
+      </table>
+      <p>Dropping from 30 to 25 billable hours a week — the same income over 230 fewer hours — raises the required rate from $95.65 to $114.78. That gap is the real cost of unpaid admin time, and it is also the lever retainer clients are really buying when they ask for a discount: they are offering to remove some sales and admin work from your week.</p>
+
+      <h2 id="tax">Tax gross-up and the monthly reserve</h2>
+      <p>Tax comes out of profit before you see it, so the target take-home has to be grossed up: divide by (1 − effective tax rate) before adding expenses. The effective rate is an input you confirm with an accountant, not a rate this tool knows. It should combine income tax and self-employment or social contributions, and it should be applied to profit (revenue − expenses), not to revenue.</p>
+      <p>Move the reserve out of the operating account every month. In the example, profit before tax is $120,000 and the annual tax bill at 25% is $30,000, so the monthly reserve is $2,500. If you invoice unevenly, base the reserve on the month's profit rather than a flat amount. And keep turnover taxes — VAT, GST or sales tax — in a separate bucket entirely: they are collected on behalf of the government, not part of your revenue, and they sit on top of the quoted rate.</p>
+      <p>The buffer question follows directly. Expenses in this model cover recurring business costs. They do not cover slow-paying clients, a month with no work, or scope creep on a fixed-price project. Many freelancers add a buffer of 10–15% to the rate, or keep three to six months of expenses in cash. Either way, decide it deliberately: if you want the buffer inside the rate, raise the revenue target by that percentage before dividing by billable hours.</p>
+
+      <h2 id="retainer">Retainers vs day rates: comparing offers</h2>
+      <p>A retainer is prepaid or committed monthly revenue in exchange for a set number of days or deliverables. To compare it with your day rate, divide the monthly amount by the days it commits you to. The question is not whether the monthly number sounds large; it is whether the effective day rate clears your target.</p>
+      <table>
+        <thead><tr><th>Monthly retainer</th><th class="num">Days committed / month</th><th class="num">Effective day rate</th><th class="num">vs $765.22 target</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr><td>$6,000</td><td class="num">8</td><td class="num">$750.00</td><td class="num">−2.0%</td><td>Fair discount for committed volume</td></tr>
+          <tr><td>$6,000</td><td class="num">10</td><td class="num">$600.00</td><td class="num">−21.6%</td><td>Below target; needs fewer days or a higher fee</td></tr>
+          <tr><td>$8,000</td><td class="num">10</td><td class="num">$800.00</td><td class="num">+4.5%</td><td>Clears the target</td></tr>
+          <tr><td>$9,000</td><td class="num">12</td><td class="num">$750.00</td><td class="num">−2.0%</td><td>Fair discount; 144 days a year committed</td></tr>
+          <tr><td>$11,000</td><td class="num">12</td><td class="num">$916.67</td><td class="num">+19.8%</td><td>Premium rate; check scope and exclusivity</td></tr>
+        </tbody>
+      </table>
+      <p>Two rules of thumb fall out of the table. First, a retainer discount is only reasonable when the client guarantees volume or pays ahead, because that reduces your unbilled sales time and improves cash. Second, watch the annual commitment: a 12-day monthly retainer is 144 days a year, about 1,152 hours — most of the 1,380 billable hours in the example. That leaves little room for other clients, so price exclusivity into the deal.</p>
+      <p>When a client asks for a blended “hourly” rate inside a retainer, convert it back to a day rate and compare. A $6,000 retainer for 10 days is $600 a day, whatever hourly figure it is divided into. And keep revision rounds defined: “two rounds included, further rounds billed at the day rate” protects the retainer from turning into unlimited work.</p>
+
+      <h2 id="buffer">Where the buffer goes</h2>
+      <ul>
+        <li><strong>Non-billable buffer</strong> — proposals, onboarding and admin. If a new retainer adds a weekly status call, count those hours against the days it commits.</li>
+        <li><strong>Payment terms</strong> — net-30 or net-45 means you finance the work. Ask for a deposit or prepaid retainer, or add the cost of waiting to the fee.</li>
+        <li><strong>Scope creep</strong> — define deliverables, revision rounds and what counts as a change order in the proposal. A clear scope is a pricing tool.</li>
+        <li><strong>Holidays and sick days</strong> — the 6 weeks off in the model covers holidays and time off. If you get sick, the reserve and cash buffer cover the gap.</li>
+        <li><strong>Rate reviews</strong> — revisit the rate every six to twelve months, or whenever utilization rises above roughly 85% for several months. A full calendar is a signal to raise the rate, not to add hours.</li>
+      </ul>
+
+      <h2 id="mistakes">Common pricing mistakes</h2>
+      <ol>
+        <li><strong>Assuming 40 billable hours.</strong> That leaves no room for sales, admin or learning, and understates the rate by 25% in the example.</li>
+        <li><strong>Forgetting tax.</strong> “$90,000 ÷ 1,380 = $65 an hour” ignores the 25% tax bill and the $12,000 of expenses — the real rate is $95.65.</li>
+        <li><strong>Mixing business and personal expenses.</strong> Expenses reduce profit and therefore tax, so track them properly and add them to the revenue target.</li>
+        <li><strong>Discounting retainers without a commitment.</strong> A lower day rate for a 10-day retainer that can be cancelled monthly is not a volume discount; it is a rate cut.</li>
+        <li><strong>Treating the day rate as eight hours of output.</strong> If a “day” regularly runs to ten hours, the effective hourly rate has fallen by 20%.</li>
+      </ol>
+
+      <h2>Putting it together</h2>
+      <p>Start from the take-home you need, gross it up for tax, add business expenses, and divide by the hours you can realistically bill after weeks off. That gives the hourly rate and the day rate. Then judge any retainer by its effective day rate and the days it locks up. If you also run the business itself, pair this with the <a href="../../burn-runway/">net burn and runway calculator</a> to see how many months of expenses your cash covers, and with <a href="../../roas/">break-even ROAS</a> if you spend on ads to win clients.</p>
+
+
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">
+        <details open>
+          <summary>How do I calculate my freelance day rate?</summary>
+          <div class="a"><p>Gross up for tax and expenses first: revenue needed = target take-home ÷ (1 − effective tax rate) + business expenses. Divide by billable hours a year (billable hours per week × (52 − weeks off)), then multiply the hourly rate by 8. In the example, $132,000 ÷ 1,380 hours = $95.65 an hour, or $765.22 a day.</p></div>
+        </details>
+        <details>
+          <summary>What utilization rate should I assume?</summary>
+          <div class="a"><p>Count only client-billable hours. A 40-hour week with 30 billable hours is 75% utilization, and that is already optimistic for many freelancers once sales calls, proposals and admin are counted. At 25 billable hours a week (62.5%), the same $132,000 revenue needs $114.78 an hour instead of $95.65.</p></div>
+        </details>
+        <details>
+          <summary>Is a retainer cheaper than a day rate?</summary>
+          <div class="a"><p>Compare the effective day rate: monthly retainer ÷ days committed each month. A $6,000 retainer for 10 days is $600 a day — 21.6% below a $765.22 target day rate. A discount is only justified when the client guarantees volume or pays ahead, which reduces your unbilled sales time.</p></div>
+        </details>
+        <details>
+          <summary>How much should I set aside for taxes?</summary>
+          <div class="a"><p>Monthly tax reserve = (revenue − expenses) × effective tax rate ÷ 12. In the example, $120,000 of profit at a 25% effective rate is $30,000 a year, or $2,500 a month. Keep VAT or GST separate — it is collected for the government and is not your revenue.</p></div>
+        </details>
+        <details>
+          <summary>Should I charge VAT or GST on top of my rate?</summary>
+          <div class="a"><p>That depends on your registration and location. Where you are registered, quote the rate exclusive of VAT or GST and add it on the invoice; where you are not, leave it out. Either way, keep turnover tax in its own bucket so it never looks like income you can spend.</p></div>
+        </details>
+      </div>
+
+      <h2>Related tools</h2>
+      <div class="related">
+        <a href="../../freelance-rate/"><strong>Freelance hourly rate & tax reserve calculator</strong><span>Rate, day rate and monthly tax reserve from your income target</span></a>
+        <a href="../../burn-runway/"><strong>Net burn & runway calculator</strong><span>How many months your cash covers at the current net burn</span></a>
+        <a href="../../roas/"><strong>Break-even ROAS calculator</strong><span>ROAS where paid traffic stops losing money</span></a>
+      </div>
+
+      <h2>Related guides</h2>
+      <div class="related">
+        <a href="../ad-spend-pacing-framework/"><strong>Daily ad spend pacing: catching over/under-delivery before month-end</strong><span>Pacing %, projected spend and daily correction budget</span></a>
+        <a href="../breakeven-roas-formula/"><strong>How to calculate break-even ROAS from contribution margin (and avoid ad waste)</strong><span>The formula, worked examples and common mistakes</span></a>
+        <a href="../saas-cac-payback-guide/"><strong>SaaS CAC payback period vs LTV:CAC: what investors check in 2026</strong><span>How the two acquisition metrics disagree and which to fix</span></a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../../">FinMetric Lab</a>
+        <p style="max-width:32em;margin:0">Unit economics calculators for e-commerce, SaaS and freelance operators. Formulas and assumptions are published on every page.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="../../roas/">Break-even ROAS</a></li>
+          <li><a href="../../sku-margin/">SKU contribution margin</a></li>
+          <li><a href="../../ad-pacing/">Ad spend pacing</a></li>
+          <li><a href="../../saas-ltv/">SaaS LTV / CAC</a></li>
+          <li><a href="../../saas-nrr/">SaaS NRR</a></li>
+          <li><a href="../../burn-runway/">Net burn &amp; runway</a></li>
+          <li><a href="../../freelance-rate/">Freelance rate</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="../../about/">About</a></li>
+          <li><a href="../../privacy/">Privacy policy</a></li>
+          <li><a href="../../contact/">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      FinMetric Lab provides planning estimates, not financial, tax or legal advice. Results depend on the inputs you enter and on assumptions that may not match your business. Verify material decisions with your accountant or finance lead.
+      <div class="visitor-counter" data-visitor-counter data-ns="finmetriclab" data-locale="en-US" hidden>
+        <span class="vc-label">Visitors</span>
+        <span class="vc-item">Today <strong data-vc-today>0</strong></span>
+        <span class="vc-sep" aria-hidden="true">·</span>
+        <span class="vc-item">Total <strong data-vc-total>0</strong></span>
+      </div>
+      <div class="copy">© 2026 FinMetric Lab.</div>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/js/visitor-counter.js?v=1"></script>
+</body>
+</html>

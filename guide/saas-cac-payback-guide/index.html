@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS CAC Payback Period vs LTV:CAC: What Investors Check in 2026 — FinMetric Lab</title>
+<meta name="description" content="How to calculate SaaS CAC payback and LTV:CAC from ARPA, gross margin and churn — where the two metrics disagree, and the benchmarks and diligence questions investors actually apply in 2026.">
+<meta name="keywords" content="SaaS CAC payback, LTV CAC ratio, SaaS unit economics, CAC payback period formula, gross margin churn, SaaS benchmarks 2026, ARPA CAC, net revenue retention">
+<meta name="robots" content="index, follow">
+<meta name="naver-site-verification" content="75491e49b6df9b9de2e1764f49eab2075cacf99f" />
+<link rel="canonical" href="https://finmetriclab.com/guide/saas-cac-payback-guide/">
+<link rel="alternate" type="application/rss+xml" title="FinMetric Lab RSS Feed" href="https://finmetriclab.com/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FinMetric Lab">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="SaaS CAC Payback Period vs LTV:CAC: What Investors Check in 2026">
+<meta property="og:description" content="CAC payback and LTV:CAC answer different questions. How to calculate both, why they disagree, and what investors check.">
+<meta property="og:url" content="https://finmetriclab.com/guide/saas-cac-payback-guide/">
+<meta property="og:image" content="https://finmetriclab.com/assets/og/guide-saas-cac-payback-guide.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="SaaS CAC Payback Period vs LTV:CAC: What Investors Check in 2026">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SaaS CAC Payback Period vs LTV:CAC: What Investors Check in 2026">
+<meta name="twitter:description" content="CAC payback and LTV:CAC answer different questions. How to calculate both, why they disagree, and what investors check.">
+<meta name="twitter:image" content="https://finmetriclab.com/assets/og/guide-saas-cac-payback-guide.png">
+<meta name="twitter:image:alt" content="SaaS CAC Payback Period vs LTV:CAC: What Investors Check in 2026">
+<meta name="theme-color" content="#111827">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css?v=8">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "SaaS CAC Payback Period vs LTV:CAC: What Investors Check in 2026",
+      "description": "How to calculate SaaS CAC payback and LTV:CAC from ARPA, gross margin and churn — where the two metrics disagree, and the benchmarks and diligence questions investors actually apply in 2026.",
+      "url": "https://finmetriclab.com/guide/saas-cac-payback-guide/",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://finmetriclab.com/assets/og/guide-saas-cac-payback-guide.png",
+        "width": 1200,
+        "height": 630
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://finmetriclab.com/guide/saas-cac-payback-guide/"
+      },
+      "inLanguage": "en",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "author": {
+        "@type": "Organization",
+        "name": "FinMetric Lab",
+        "url": "https://finmetriclab.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "FinMetric Lab",
+        "url": "https://finmetriclab.com/"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "FinMetric Lab",
+        "url": "https://finmetriclab.com/"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "CAC payback period"
+        },
+        {
+          "@type": "Thing",
+          "name": "LTV:CAC ratio"
+        },
+        {
+          "@type": "Thing",
+          "name": "SaaS unit economics"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://finmetriclab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://finmetriclab.com/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CAC payback vs LTV:CAC",
+          "item": "https://finmetriclab.com/guide/saas-cac-payback-guide/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the CAC payback formula?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CAC payback (months) = CAC ÷ (ARPA × gross margin %). In the example, $2,400 ÷ ($250 × 80%) = $2,400 ÷ $200 = 12.0 months. It depends only on CAC, ARPA and gross margin — churn does not change the payback period."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a good CAC payback period?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A common working rule is 12 months or less for SMB-focused businesses, with 12–18 months often accepted for mid-market or enterprise deals with larger contracts and stronger retention. Above about 24 months the business needs high retention or funding to carry the cash gap. Treat these as conventions and compare against cohort trends."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do LTV:CAC and CAC payback give different answers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are linked by LTV:CAC = 1 ÷ (monthly churn × payback in months). Churn changes the lifetime and therefore LTV:CAC, but it does not change how many months of gross profit it takes to repay CAC. A 3:1 ratio at 2% monthly churn implies a 16.7-month payback; at 4% churn it implies 8.3 months."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should LTV use revenue or gross profit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Gross profit. LTV = ARPA × gross margin % ÷ monthly churn %. CAC is cash out, so comparing it with revenue LTV makes acquisition look cheaper than it is. A revenue LTV of ARPA ÷ churn should be restated with gross margin before it is compared with CAC."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does net revenue retention affect these numbers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The LTV calculator uses a constant churn rate with no expansion revenue, so it is a conservative baseline. If NRR is above 100%, expansion extends the effective lifetime and the real LTV is higher than the model shows. Cross-check with the SaaS NRR simulator and the NRR benchmarks guide."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="../../">FinMetric Lab<span class="brand-sub">Unit economics</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../#tools">Tools</a>
+      <a href="../../#guides" aria-current="page">Guides</a>
+      <a href="../../about/">About</a>
+      <a href="../../contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <div class="page-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a><span>/</span><a href="../../#guides">Guides</a><span>/</span>CAC payback vs LTV:CAC</nav>
+      <h1>SaaS CAC Payback Period vs LTV:CAC: What Investors Check in 2026</h1>
+      <p class="lead">LTV:CAC and CAC payback are usually quoted in the same slide, but they measure different things and can point in opposite directions. One rewards retention over a long life; the other asks how fast cash comes back. Here is how to calculate both, why they disagree, and the questions a 2026 diligence model will ask beyond the headline ratio.</p>
+      <p class="page-meta">Guide · 19 December 2026 · SaaS unit economics</p>
+    </div>
+
+    <article class="prose" style="margin:22px 0 0">
+      <nav class="toc" aria-label="Contents">
+        <strong>In this guide</strong>
+        <ol>
+          <li><a href="#summary">Short answer</a></li>
+          <li><a href="#formulas">The two formulas (and why they disagree)</a></li>
+          <li><a href="#example">Worked example: $250 ARPA, 80% margin, 2% churn</a></li>
+          <li><a href="#benchmarks">What benchmarks to compare against</a></li>
+          <li><a href="#investors">What investors check in 2026</a></li>
+          <li><a href="#improve">Levers when the numbers miss</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="summary">Short answer</h2>
+      <div class="lead-note">
+        <ul>
+          <li><strong>LTV (gross profit)</strong> = ARPA × gross margin % ÷ monthly churn %. <strong>Average lifetime</strong> = 1 ÷ monthly churn %.</li>
+          <li><strong>LTV:CAC</strong> = LTV ÷ CAC. The common rule of thumb is 3:1, with 1:1–3:1 read as an investment phase.</li>
+          <li><strong>CAC payback (months)</strong> = CAC ÷ (ARPA × gross margin %). The common rule of thumb is 12 months or less.</li>
+          <li>The two are linked by a single identity: <strong>LTV:CAC = 1 ÷ (monthly churn × payback in months)</strong>. That is why a 3:1 ratio can come with a 16.7-month payback at 2% monthly churn.</li>
+          <li>Use gross-profit LTV, not revenue LTV. CAC is cash out; comparing it with revenue makes acquisition look cheaper than it is.</li>
+        </ul>
+      </div>
+
+      <h2 id="formulas">The two formulas (and why they disagree)</h2>
+      <div class="formula">
+        <span class="c">// lifetime value (gross profit)</span><br>
+        LTV = ARPA × Gross margin % ÷ Monthly churn %<br>
+        Average lifetime (months) = 1 ÷ Monthly churn %<br><br>
+        <span class="c">// acquisition efficiency</span><br>
+        LTV : CAC = LTV ÷ CAC<br>
+        <b>CAC payback (months) = CAC ÷ (ARPA × Gross margin %)</b><br><br>
+        <span class="c">// churn conversion</span><br>
+        Annual churn = 1 − (1 − Monthly churn)<sup>12</sup><br>
+        <span class="c">// the identity that links the two metrics</span><br>
+        LTV : CAC = 1 ÷ (Monthly churn % × CAC payback in months)
+      </div>
+      <p>LTV:CAC is a stock measure: it multiplies monthly gross profit by the expected lifetime and divides by acquisition cost. CAC payback is a flow measure: it asks how many months of gross profit it takes to return the cash spent to win the customer. Payback does not depend on churn at all — only on CAC, ARPA and gross margin. Churn changes LTV and the ratio, but not the payback period.</p>
+      <p>That difference matters in negotiations and in diligence. Cutting churn improves LTV:CAC while leaving payback untouched. Cutting CAC or raising price improves both. And because the two metrics are tied by the identity above, a company can look healthy on one and weak on the other: a 3:1 LTV:CAC at 2% monthly churn implies a 16.7-month payback, while 3:1 at 4% churn implies 8.3 months.</p>
+
+      <h2 id="example">Worked example: $250 ARPA, 80% gross margin, 2% monthly churn</h2>
+      <p>Take a subscription business with ARPA of $250 a month, 80% gross margin, 2% monthly churn and a CAC of $2,400. Gross profit per account is $250 × 80% = $200 a month.</p>
+      <table>
+        <thead><tr><th>Metric</th><th class="num">Value</th><th>Calculation</th></tr></thead>
+        <tbody>
+          <tr><td>Gross profit per account / month</td><td class="num">$200</td><td>$250 × 80%</td></tr>
+          <tr><td>Average lifetime</td><td class="num">50 months</td><td>1 ÷ 2%</td></tr>
+          <tr><td>LTV (gross profit)</td><td class="num">$10,000</td><td>$200 × 50</td></tr>
+          <tr><td>LTV : CAC</td><td class="num">4.17 : 1</td><td>$10,000 ÷ $2,400</td></tr>
+          <tr><td>CAC payback</td><td class="num">12.0 months</td><td>$2,400 ÷ $200</td></tr>
+          <tr><td>Annual churn</td><td class="num">21.5%</td><td>1 − (1 − 0.02)<sup>12</sup></td></tr>
+        </tbody>
+      </table>
+      <p>The business clears both common rules: LTV:CAC is above 3:1 and payback is right at 12 months. Now change one input at a time to see which metric reacts.</p>
+      <table>
+        <thead><tr><th>Monthly churn</th><th class="num">LTV</th><th class="num">LTV : CAC</th><th class="num">CAC payback</th><th class="num">Annual churn</th></tr></thead>
+        <tbody>
+          <tr><td>1%</td><td class="num">$20,000</td><td class="num">8.33 : 1</td><td class="num">12.0 mo</td><td class="num">11.4%</td></tr>
+          <tr><td>2%</td><td class="num">$10,000</td><td class="num">4.17 : 1</td><td class="num">12.0 mo</td><td class="num">21.5%</td></tr>
+          <tr><td>3%</td><td class="num">$6,667</td><td class="num">2.78 : 1</td><td class="num">12.0 mo</td><td class="num">30.6%</td></tr>
+          <tr><td>4%</td><td class="num">$5,000</td><td class="num">2.08 : 1</td><td class="num">12.0 mo</td><td class="num">38.7%</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <thead><tr><th>CAC</th><th class="num">LTV : CAC (2% churn)</th><th class="num">CAC payback</th></tr></thead>
+        <tbody>
+          <tr><td>$1,800</td><td class="num">5.56 : 1</td><td class="num">9.0 mo</td></tr>
+          <tr><td>$2,400</td><td class="num">4.17 : 1</td><td class="num">12.0 mo</td></tr>
+          <tr><td>$3,000</td><td class="num">3.33 : 1</td><td class="num">15.0 mo</td></tr>
+        </tbody>
+      </table>
+      <p>Doubling churn from 2% to 4% halves LTV:CAC from 4.17 to 2.08 while payback stays at 12.0 months. Cutting CAC from $2,400 to $1,800 moves both: LTV:CAC rises to 5.56 and payback drops to 9 months. The <a href="../../saas-ltv/">SaaS LTV / CAC and payback calculator</a> runs these cases from four inputs: ARPA, gross margin, monthly churn and CAC.</p>
+
+      <h2 id="benchmarks">What benchmarks to compare against</h2>
+      <p>The standard rules of thumb are useful as a starting conversation, not as a verdict. Where a metric sits depends on the segment, the contract length and how CAC is defined.</p>
+      <table>
+        <thead><tr><th>LTV : CAC</th><th>Typical reading</th></tr></thead>
+        <tbody>
+          <tr><td>Below 1:1</td><td>Every customer destroys value. Fix pricing, retention or acquisition cost before scaling spend.</td></tr>
+          <tr><td>1:1 – 3:1</td><td>Usually an investment phase. Growth is affordable, but payback and churn decide whether it is sustainable.</td></tr>
+          <tr><td>3:1</td><td>The common rule of thumb for a healthy acquisition engine.</td></tr>
+          <tr><td>Above 5:1</td><td>Often means the company is underspending on growth or overpricing — or has unusually strong retention.</td></tr>
+        </tbody>
+      </table>
+      <p>On payback, many finance teams use 12 months as a working ceiling for SMB-focused self-serve or inside sales, and accept 12–18 months for mid-market or enterprise deals where contracts are larger and retention is higher. Above roughly 24 months, the business needs either a strong retention profile or continued funding to carry the cash gap. These are conventions, not law: a bootstrapped company should weigh payback against its cash runway, while a venture-backed one can carry a longer payback if the cohort retains.</p>
+      <p>Two more references sit beside these. Net revenue retention is the scoreboard for whether the base grows without new sales — the calculator at <a href="../../saas-nrr/">SaaS NRR simulator</a> and the guide <a href="../saas-ltv-nrr-benchmarks/">SaaS benchmarks in context</a> cover how to read it. And gross margin is the bridge between revenue and the gross profit used in both formulas; 75–85% is a common range for software, lower when hosting or support is heavy.</p>
+
+      <h2 id="investors">What investors check in 2026</h2>
+      <p>No two investors run the same diligence model, but the questions below are the common core. Expect them beyond the headline LTV:CAC ratio.</p>
+      <ul>
+        <li><strong>Cohort payback, not blended payback.</strong> A blended average mixes old, efficient channels with new, expensive ones. Ask for CAC and payback by cohort and by acquisition channel, and look at whether the trend is worsening.</li>
+        <li><strong>Is CAC fully loaded?</strong> Does it include sales and marketing salaries, tools, agency fees and overhead, or only ad spend? A low CAC on a narrow definition is not comparable with a fully loaded one.</li>
+        <li><strong>Gross retention vs net retention.</strong> LTV:CAC can look fine while gross retention leaks. NRR above 100% can extend the effective lifetime, so cross-check with the NRR calculator; the LTV model here uses a constant churn rate with no expansion and is therefore a conservative baseline.</li>
+        <li><strong>Payback and cash.</strong> A 15-month payback with 24 months of runway is a different risk than the same payback with a profitable base. Pair the payback with <a href="../../burn-runway/">net burn and runway</a>.</li>
+        <li><strong>Sales efficiency.</strong> Magic number (net new ARR ÷ sales and marketing spend in the prior period) and growth efficiency show whether the next dollar of sales and marketing buys more or less than the last. These are spend-efficiency measures, not replacements for unit economics.</li>
+        <li><strong>Expansion vs new logos.</strong> How much of growth comes from existing accounts versus new customers? Expansion is usually cheaper and changes the quality of the CAC figure.</li>
+        <li><strong>Revenue LTV vs gross-profit LTV.</strong> If a deck shows revenue LTV (ARPA ÷ churn), restate it with gross margin before comparing.</li>
+      </ul>
+
+      <h2 id="improve">Levers when the numbers miss</h2>
+      <table>
+        <thead><tr><th>Lever</th><th>Affects CAC payback?</th><th>Affects LTV:CAC?</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td>Raise ARPA (price, packaging, seats)</td><td>Yes — faster</td><td>Yes</td><td>Usually the fastest lever; test churn after the change</td></tr>
+          <tr><td>Cut CAC (channel mix, conversion, sales efficiency)</td><td>Yes</td><td>Yes</td><td>Improves both; check lead quality, not just volume</td></tr>
+          <tr><td>Cut monthly churn</td><td>No</td><td>Yes</td><td>Longer lifetime lifts LTV; payback is unchanged</td></tr>
+          <tr><td>Improve gross margin</td><td>Yes</td><td>Yes</td><td>Hosting, support and onboarding cost reductions compound</td></tr>
+          <tr><td>Annual prepay</td><td>Cash only</td><td>No</td><td>Improves cash flow, not the monthly payback ratio unless CAC drops</td></tr>
+          <tr><td>Raise NRR through expansion</td><td>No (in this model)</td><td>Yes, in practice</td><td>Extends the effective lifetime beyond the constant-churn baseline</td></tr>
+        </tbody>
+      </table>
+      <p>When a number misses, pick the lever that moves it without breaking the other one. Cutting churn will make LTV:CAC look better while the cash payback stays the same; only price, CAC or gross margin will shorten the payback and ease the funding need. Re-run the calculator after each change and keep the cohort history — a single month's ratio says little.</p>
+
+
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">
+        <details open>
+          <summary>What is the CAC payback formula?</summary>
+          <div class="a"><p>CAC payback (months) = CAC ÷ (ARPA × gross margin %). In the example, $2,400 ÷ ($250 × 80%) = $2,400 ÷ $200 = 12.0 months. It depends only on CAC, ARPA and gross margin — churn does not change the payback period.</p></div>
+        </details>
+        <details>
+          <summary>What is a good CAC payback period?</summary>
+          <div class="a"><p>A common working rule is 12 months or less for SMB-focused businesses, with 12–18 months often accepted for mid-market or enterprise deals with larger contracts and stronger retention. Above about 24 months the business needs high retention or funding to carry the cash gap. Treat these as conventions and compare against cohort trends.</p></div>
+        </details>
+        <details>
+          <summary>Why do LTV:CAC and CAC payback give different answers?</summary>
+          <div class="a"><p>They are linked by LTV:CAC = 1 ÷ (monthly churn × payback in months). Churn changes the lifetime and therefore LTV:CAC, but it does not change how many months of gross profit it takes to repay CAC. A 3:1 ratio at 2% monthly churn implies a 16.7-month payback; at 4% churn it implies 8.3 months.</p></div>
+        </details>
+        <details>
+          <summary>Should LTV use revenue or gross profit?</summary>
+          <div class="a"><p>Gross profit. LTV = ARPA × gross margin % ÷ monthly churn %. CAC is cash out, so comparing it with revenue LTV makes acquisition look cheaper than it is. A revenue LTV of ARPA ÷ churn should be restated with gross margin before it is compared with CAC.</p></div>
+        </details>
+        <details>
+          <summary>Does net revenue retention affect these numbers?</summary>
+          <div class="a"><p>The LTV calculator uses a constant churn rate with no expansion revenue, so it is a conservative baseline. If NRR is above 100%, expansion extends the effective lifetime and the real LTV is higher than the model shows. Cross-check with the SaaS NRR simulator and the NRR benchmarks guide.</p></div>
+        </details>
+      </div>
+
+      <h2>Related tools</h2>
+      <div class="related">
+        <a href="../../saas-ltv/"><strong>SaaS LTV / CAC & payback calculator</strong><span>LTV, LTV:CAC, CAC payback and average lifetime</span></a>
+        <a href="../../saas-nrr/"><strong>SaaS net revenue retention simulator</strong><span>NRR and GRR from starting ARR, expansion, contraction and churn</span></a>
+        <a href="../../burn-runway/"><strong>Net burn & runway calculator</strong><span>How many months of cash the current net burn leaves</span></a>
+      </div>
+
+      <h2>Related guides</h2>
+      <div class="related">
+        <a href="../saas-ltv-nrr-benchmarks/"><strong>SaaS benchmarks in context: LTV:CAC, CAC payback and NRR</strong><span>What the standard SaaS rules of thumb really tell you</span></a>
+        <a href="../startup-burn-runway/"><strong>Net burn and runway: how to read your zero-cash date</strong><span>Gross burn vs net burn and what moves the date</span></a>
+        <a href="../freelance-day-rate-math/"><strong>Pricing freelance retainers vs day rates: utilization, taxes, and buffer math</strong><span>Turn a take-home target into a day rate and compare retainer offers</span></a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../../">FinMetric Lab</a>
+        <p style="max-width:32em;margin:0">Unit economics calculators for e-commerce, SaaS and freelance operators. Formulas and assumptions are published on every page.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="../../roas/">Break-even ROAS</a></li>
+          <li><a href="../../sku-margin/">SKU contribution margin</a></li>
+          <li><a href="../../ad-pacing/">Ad spend pacing</a></li>
+          <li><a href="../../saas-ltv/">SaaS LTV / CAC</a></li>
+          <li><a href="../../saas-nrr/">SaaS NRR</a></li>
+          <li><a href="../../burn-runway/">Net burn &amp; runway</a></li>
+          <li><a href="../../freelance-rate/">Freelance rate</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="../../about/">About</a></li>
+          <li><a href="../../privacy/">Privacy policy</a></li>
+          <li><a href="../../contact/">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      FinMetric Lab provides planning estimates, not financial, tax or legal advice. Results depend on the inputs you enter and on assumptions that may not match your business. Verify material decisions with your accountant or finance lead.
+      <div class="visitor-counter" data-visitor-counter data-ns="finmetriclab" data-locale="en-US" hidden>
+        <span class="vc-label">Visitors</span>
+        <span class="vc-item">Today <strong data-vc-today>0</strong></span>
+        <span class="vc-sep" aria-hidden="true">·</span>
+        <span class="vc-item">Total <strong data-vc-total>0</strong></span>
+      </div>
+      <div class="copy">© 2026 FinMetric Lab.</div>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/js/visitor-counter.js?v=1"></script>
+</body>
+</html>

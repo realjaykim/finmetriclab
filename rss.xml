@@ -5,7 +5,7 @@
     <link>https://finmetriclab.com/</link>
     <description>Free unit economics calculators for e-commerce, SaaS, startups and freelance operators: contribution margin, break-even ROAS, NRR, LTV/CAC, burn and runway, ad pacing and hourly rate — formulas and assumptions on every page.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 18 Dec 2026 06:37:39 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 04:40:00 +0000</lastBuildDate>
     <atom:link href="https://finmetriclab.com/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>ROAS vs SKU contribution margin: which one decides if ads are profitable?</title>
@@ -30,6 +30,46 @@
       <pubDate>Thu, 17 Dec 2026 10:00:00 +0900</pubDate>
       <category>Guide</category>
       <description>Gross burn vs net burn, the runway formula, and how to use a zero-cash date to plan a raise, a hire or a cost cut.</description>
+    </item>
+    <item>
+      <title>How to calculate break-even ROAS from contribution margin (and avoid ad waste)</title>
+      <link>https://finmetriclab.com/guide/breakeven-roas-formula/</link>
+      <guid isPermaLink="true">https://finmetriclab.com/guide/breakeven-roas-formula/</guid>
+      <pubDate>Sat, 19 Dec 2026 10:00:00 +0900</pubDate>
+      <category>Guide</category>
+      <description>The break-even ROAS formula from contribution margin, three SKUs at the same ROAS, and the mistakes that waste ad budget.</description>
+    </item>
+    <item>
+      <title>Pricing freelance retainers vs day rates: utilization, taxes, and buffer math</title>
+      <link>https://finmetriclab.com/guide/freelance-day-rate-math/</link>
+      <guid isPermaLink="true">https://finmetriclab.com/guide/freelance-day-rate-math/</guid>
+      <pubDate>Sat, 19 Dec 2026 10:00:00 +0900</pubDate>
+      <category>Guide</category>
+      <description>Turn a take-home target into an hourly rate, day rate and retainer check — with utilization, tax gross-up and buffer math.</description>
+    </item>
+    <item>
+      <title>Daily ad spend pacing: catching over/under-delivery before month-end</title>
+      <link>https://finmetriclab.com/guide/ad-spend-pacing-framework/</link>
+      <guid isPermaLink="true">https://finmetriclab.com/guide/ad-spend-pacing-framework/</guid>
+      <pubDate>Sat, 19 Dec 2026 10:00:00 +0900</pubDate>
+      <category>Guide</category>
+      <description>Pacing %, projected month-end spend and the daily correction budget, with worked examples and a mid-month action table.</description>
+    </item>
+    <item>
+      <title>Hidden costs in ecommerce SKU margin: returns, payment fees, and pick-pack</title>
+      <link>https://finmetriclab.com/guide/ecommerce-sku-profitability/</link>
+      <guid isPermaLink="true">https://finmetriclab.com/guide/ecommerce-sku-profitability/</guid>
+      <pubDate>Sat, 19 Dec 2026 10:00:00 +0900</pubDate>
+      <category>Guide</category>
+      <description>A per-unit P&amp;L for the costs that quietly erase ecommerce margin — returns, fees, pick-pack and discounts — and how they move break-even.</description>
+    </item>
+    <item>
+      <title>SaaS CAC payback period vs LTV:CAC: what investors check in 2026</title>
+      <link>https://finmetriclab.com/guide/saas-cac-payback-guide/</link>
+      <guid isPermaLink="true">https://finmetriclab.com/guide/saas-cac-payback-guide/</guid>
+      <pubDate>Sat, 19 Dec 2026 10:00:00 +0900</pubDate>
+      <category>Guide</category>
+      <description>How CAC payback and LTV:CAC differ, churn and CAC sensitivity tables, and the cohort questions a 2026 diligence model asks.</description>
     </item>
     <item>
       <title>Break-Even ROAS Calculator</title>

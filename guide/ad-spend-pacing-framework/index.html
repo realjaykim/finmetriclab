@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Ad Spend Pacing: Catching Over/Under-Delivery Before Month-End — FinMetric Lab</title>
+<meta name="description" content="How to read pacing %, project month-end spend and set a daily correction budget — with worked examples, a mid-month action table, and the limits of a straight-line plan.">
+<meta name="keywords" content="ad spend pacing, pacing formula, projected month-end spend, daily ad budget, budget overspend, under-delivery, media spend control, ad pacing calculator">
+<meta name="robots" content="index, follow">
+<meta name="naver-site-verification" content="75491e49b6df9b9de2e1764f49eab2075cacf99f" />
+<link rel="canonical" href="https://finmetriclab.com/guide/ad-spend-pacing-framework/">
+<link rel="alternate" type="application/rss+xml" title="FinMetric Lab RSS Feed" href="https://finmetriclab.com/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FinMetric Lab">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Daily Ad Spend Pacing: Catching Over/Under-Delivery Before Month-End">
+<meta property="og:description" content="Read pacing %, project month-end spend and set a daily correction budget before the month gets away from you.">
+<meta property="og:url" content="https://finmetriclab.com/guide/ad-spend-pacing-framework/">
+<meta property="og:image" content="https://finmetriclab.com/assets/og/guide-ad-spend-pacing-framework.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Daily Ad Spend Pacing: Catching Over/Under-Delivery Before Month-End">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Daily Ad Spend Pacing: Catching Over/Under-Delivery Before Month-End">
+<meta name="twitter:description" content="Read pacing %, project month-end spend and set a daily correction budget before the month gets away from you.">
+<meta name="twitter:image" content="https://finmetriclab.com/assets/og/guide-ad-spend-pacing-framework.png">
+<meta name="twitter:image:alt" content="Daily Ad Spend Pacing: Catching Over/Under-Delivery Before Month-End">
+<meta name="theme-color" content="#111827">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css?v=8">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Daily Ad Spend Pacing: Catching Over/Under-Delivery Before Month-End",
+      "description": "How to read pacing %, project month-end spend and set a daily correction budget — with worked examples, a mid-month action table, and the limits of a straight-line plan.",
+      "url": "https://finmetriclab.com/guide/ad-spend-pacing-framework/",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://finmetriclab.com/assets/og/guide-ad-spend-pacing-framework.png",
+        "width": 1200,
+        "height": 630
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://finmetriclab.com/guide/ad-spend-pacing-framework/"
+      },
+      "inLanguage": "en",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "author": {
+        "@type": "Organization",
+        "name": "FinMetric Lab",
+        "url": "https://finmetriclab.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "FinMetric Lab",
+        "url": "https://finmetriclab.com/"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "FinMetric Lab",
+        "url": "https://finmetriclab.com/"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Ad spend pacing"
+        },
+        {
+          "@type": "Thing",
+          "name": "Projected month-end spend"
+        },
+        {
+          "@type": "Thing",
+          "name": "Daily ad budget"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://finmetriclab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://finmetriclab.com/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Ad spend pacing framework",
+          "item": "https://finmetriclab.com/guide/ad-spend-pacing-framework/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the ad spend pacing formula?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pacing % = (spend ÷ budget) ÷ (days elapsed ÷ days in month) × 100. Projected month-end spend = spend ÷ days elapsed × days in month. Daily spend to finish on budget = (budget − spend) ÷ (days in month − days elapsed). Even-spend target to date = budget × days elapsed ÷ days in month."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What pacing percentage is acceptable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "100% is exactly on the straight-line plan. A gap of about 5 points is usually noise, especially early in the month. A 20-point gap at mid-month rarely closes without intervention. In the worked example, 88.4% pacing at day 18 puts the month $3,478 under budget unless daily spend rises from about $856 to about $1,123."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I catch up if I am underspending?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the remaining-days formula: daily spend = (budget − spend) ÷ days left. In the example, $14,600 over 13 days is $1,123 a day. Spread the correction across the remaining days and check the delivery causes first — a narrow audience or learning phase will not be fixed by a late budget spike."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my platform spend behind my budget?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Common causes are a daily budget too low to win auctions, a campaign still in its learning phase, rejected ads or a broken feed, an audience too narrow to absorb the budget, and one-day reporting lag. Check the cause before adding budget."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does perfect pacing mean my ads are profitable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Pacing is a control metric: it says whether the budget lands where planned. A campaign can pace at 100% while its actual ROAS sits below break-even ROAS. Decide profitability with the break-even ROAS and target ROAS first, then use pacing to stay within the budget you chose."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="../../">FinMetric Lab<span class="brand-sub">Unit economics</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../#tools">Tools</a>
+      <a href="../../#guides" aria-current="page">Guides</a>
+      <a href="../../about/">About</a>
+      <a href="../../contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <div class="page-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a><span>/</span><a href="../../#guides">Guides</a><span>/</span>Ad spend pacing framework</nav>
+      <h1>Daily Ad Spend Pacing: Catching Over/Under-Delivery Before Month-End</h1>
+      <p class="lead">Month-to-date spend tells you nothing on its own. Spending $15,400 by day 18 looks fine until you compare it with the 58% of the month that has already passed. Pacing puts spend and time on the same scale, so you can see whether the month will finish over budget, under budget or exactly where you planned.</p>
+      <p class="page-meta">Guide · 19 December 2026 · Paid media control</p>
+    </div>
+
+    <article class="prose" style="margin:22px 0 0">
+      <nav class="toc" aria-label="Contents">
+        <strong>In this guide</strong>
+        <ol>
+          <li><a href="#summary">Short answer</a></li>
+          <li><a href="#formula">The pacing formula</a></li>
+          <li><a href="#example">Worked example: $30,000 budget, day 18 of 31</a></li>
+          <li><a href="#bands">Reading the gap: when to act</a></li>
+          <li><a href="#causes">Why under- and over-delivery happen</a></li>
+          <li><a href="#connect">Pacing and profitability are different controls</a></li>
+          <li><a href="#rhythm">A simple weekly rhythm</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="summary">Short answer</h2>
+      <div class="lead-note">
+        <ul>
+          <li><strong>Pacing %</strong> = (spend ÷ budget) ÷ (days elapsed ÷ days in month) × 100. 100% means spending exactly on the straight-line plan.</li>
+          <li><strong>Projected month-end spend</strong> = spend ÷ days elapsed × days in month.</li>
+          <li><strong>Daily spend to finish on budget</strong> = (budget − spend) ÷ (days in month − days elapsed).</li>
+          <li><strong>Even-spend target to date</strong> = budget × days elapsed ÷ days in month.</li>
+          <li>Pacing is a control metric, not a performance metric. A campaign can pace perfectly and still lose money; <a href="../../roas/">break-even ROAS</a> decides whether the spend should happen at all.</li>
+        </ul>
+      </div>
+
+      <h2 id="formula">The pacing formula</h2>
+      <p>Pacing compares two percentages: how much of the budget you have used and how much of the month has passed. Count today as elapsed, and be consistent about whether today's partial spend is included.</p>
+      <div class="formula">
+        <span class="c">// pace against an even monthly plan</span><br>
+        <b>Pacing % = (Spend ÷ Budget) ÷ (Days elapsed ÷ Days in month) × 100</b><br><br>
+        <span class="c">// where the month ends at the current rate</span><br>
+        Projected spend = Spend ÷ Days elapsed × Days in month<br><br>
+        <span class="c">// what to spend from here to land on budget</span><br>
+        Daily spend = (Budget − Spend) ÷ (Days in month − Days elapsed)<br><br>
+        <span class="c">// spend level that would have been on plan today</span><br>
+        Even-spend target = Budget × Days elapsed ÷ Days in month
+      </div>
+      <p>Pacing above 100% means faster than plan, below 100% means slower. Two numbers are easy to confuse: pacing is a ratio, not a dollar gap. A 90% pacing on a $30,000 budget is a different problem from 90% pacing on a $3,000 budget, so always translate it into the dollar gap and the projected month-end figure before acting.</p>
+
+      <h2 id="example">Worked example: $30,000 budget, day 18 of 31</h2>
+      <p>A campaign has a $30,000 monthly budget. It is day 18 of a 31-day month, and $15,400 has been spent across all campaigns.</p>
+      <table>
+        <thead><tr><th>Line</th><th class="num">Value</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td>Monthly budget</td><td class="num">$30,000</td><td>Plan for the whole month</td></tr>
+          <tr><td>Days in month / elapsed</td><td class="num">31 / 18</td><td>58.1% of the month gone</td></tr>
+          <tr><td>Spend to date</td><td class="num">$15,400</td><td>51.3% of budget used</td></tr>
+          <tr><td>Even-spend target to date</td><td class="num">$17,419</td><td>$30,000 × 18 ÷ 31</td></tr>
+          <tr><td>Pacing</td><td class="num">88.4%</td><td>About $2,019 behind plan</td></tr>
+          <tr><td>Current daily average</td><td class="num">$856</td><td>$15,400 ÷ 18</td></tr>
+          <tr><td>Projected month-end spend</td><td class="num">$26,522</td><td>$3,478 under budget at this rate</td></tr>
+          <tr><td>Daily spend to finish on budget</td><td class="num">$1,123</td><td>$14,600 ÷ 13 remaining days</td></tr>
+        </tbody>
+      </table>
+      <p>The campaign is not in trouble, but it is heading for a $3,478 underspend, or 11.6% of budget. To land on $30,000, daily spend has to rise from about $856 to about $1,123 for the remaining 13 days. That is a 31% increase — a decision to make now, not on day 29.</p>
+      <p>Now flip the example to see an overspend. Same kind of plan, $20,000 budget, day 10 of a 30-day month, $9,000 spent. Budget consumed is 45% while only 33.3% of the month has passed, so pacing is 135%. Projected month-end spend is $9,000 ÷ 10 × 30 = $27,000 — $7,000 or 35% over budget. Spending to finish on plan is ($20,000 − $9,000) ÷ 20 = $550 a day, against a current average of $900: a 39% cut that needs to happen early.</p>
+
+      <h2 id="bands">Reading the gap: when to act</h2>
+      <p>How far from 100% is acceptable depends on how much room the platform has to adjust. A 5-point gap is usually noise, especially early in the month; a 20-point gap at mid-month rarely closes without intervention. Use the band as a prompt to look, not as an automatic rule.</p>
+      <table>
+        <thead><tr><th>Pacing band</th><th>Reading</th><th>What to do</th></tr></thead>
+        <tbody>
+          <tr><td>95–105%</td><td>On plan</td><td>No change; keep the budget and review performance metrics</td></tr>
+          <tr><td>85–95% or 105–115%</td><td>Slightly off plan</td><td>Watch for two or three days; adjust the daily budget only if the trend persists</td></tr>
+          <tr><td>80–85% or 115–120%</td><td>Off plan</td><td>Set a daily budget for the remaining days using the finish-on-budget formula</td></tr>
+          <tr><td>Below 80% or above 120% mid-month</td><td>Will miss budget materially</td><td>Investigate delivery causes first, then rebudget or pause underperforming campaigns</td></tr>
+        </tbody>
+      </table>
+      <p>The worst habit is the late-month dump: cutting delivery for three weeks and then raising daily caps on the last three days to spend the remaining budget. Platforms cannot always absorb that much budget as efficiently, and the last-day spend often buys the most expensive conversions of the month. A correction spread over the remaining days is cheaper than a panic spike.</p>
+
+      <h2 id="causes">Why under- and over-delivery happen</h2>
+      <p><strong>Under-delivery</strong> is not always a setting mistake. A daily budget may be too low to win auctions in a competitive audience; a campaign may still be in its learning phase; an ad may have been rejected or a feed may be broken; the audience may be too narrow to spend the budget; or more of the budget is scheduled toward a later date. Platform-reported spend can also lag by a day, which makes a perfectly paced account look behind for a few hours.</p>
+      <p><strong>Over-delivery</strong> usually comes from auto-bidding reacting to a spike, weekend or seasonal demand, a change in currency or tax settings, or a campaign that was meant to spend less but kept its old daily cap. Compare pacing with the same period last month before cutting: if the spike is seasonal, the budget may be right and the next week self-corrects.</p>
+      <p>Either way, check the cause before turning the dial. A campaign that is behind because its audience is too small will not be fixed by adding budget; one that is ahead because a campaign unexpectedly started spending will not be fixed by cutting the whole account.</p>
+
+      <h2 id="connect">Pacing and profitability are different controls</h2>
+      <p>Pacing answers a narrow question: will the budget land where it was supposed to? It does not say whether the spend was worth making. A campaign at 100% pacing with a 2.1× ROAS on a product that needs 2.6× to break even is distributing a loss evenly across the month. Run the profitability check first, then use pacing to stay inside the budget you chose.</p>
+      <ol>
+        <li><strong>Set the budget from margin, not from habit.</strong> Use the <a href="../../roas/">break-even ROAS calculator</a> to find the floor and target, and the <a href="../../sku-margin/">SKU contribution margin calculator</a> to see the margin per unit.</li>
+        <li><strong>Translate the budget into orders.</strong> A $30,000 budget at a $50 cost per order buys 600 orders; check that 600 orders at your contribution margin covers the spend plus fixed costs.</li>
+        <li><strong>Then pace within it.</strong> Use the <a href="../../ad-pacing/">ad spend pacing calculator</a> to get pacing %, projected spend and the daily figure for the rest of the month.</li>
+        <li><strong>Re-check after a return or conversion lag.</strong> Platform spend and platform revenue are both provisional for a day or two; returns arrive later. Judge the month on settled revenue.</li>
+      </ol>
+
+      <h2 id="rhythm">A simple weekly rhythm</h2>
+      <table>
+        <thead><tr><th>Day</th><th>Check</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td>Monday</td><td>Days elapsed, spend to date, pacing %, projected month-end</td><td>Note the gap; no change if pacing is within ±5 points</td></tr>
+          <tr><td>Wednesday</td><td>If pacing is outside the 85–115% band</td><td>Set daily budget = (budget − spend) ÷ days remaining; check delivery causes</td></tr>
+          <tr><td>Friday</td><td>Actual ROAS against break-even and target ROAS</td><td>Cut or scale campaigns on unit economics, not on pacing alone</td></tr>
+          <tr><td>Month-end</td><td>Final pacing and variance against budget</td><td>Record it; use the variance to set next month's budget</td></tr>
+        </tbody>
+      </table>
+      <p>Two habits keep the rhythm honest. Hold a budget change for at least three days so the platform's learning phase is not reset by constant tinkering. And write down why each change was made: a month from now, the note is worth more than the dashboard.</p>
+
+
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">
+        <details open>
+          <summary>What is the ad spend pacing formula?</summary>
+          <div class="a"><p>Pacing % = (spend ÷ budget) ÷ (days elapsed ÷ days in month) × 100. Projected month-end spend = spend ÷ days elapsed × days in month. Daily spend to finish on budget = (budget − spend) ÷ (days in month − days elapsed). Even-spend target to date = budget × days elapsed ÷ days in month.</p></div>
+        </details>
+        <details>
+          <summary>What pacing percentage is acceptable?</summary>
+          <div class="a"><p>100% is exactly on the straight-line plan. A gap of about 5 points is usually noise, especially early in the month. A 20-point gap at mid-month rarely closes without intervention. In the worked example, 88.4% pacing at day 18 puts the month $3,478 under budget unless daily spend rises from about $856 to about $1,123.</p></div>
+        </details>
+        <details>
+          <summary>How do I catch up if I am underspending?</summary>
+          <div class="a"><p>Use the remaining-days formula: daily spend = (budget − spend) ÷ days left. In the example, $14,600 over 13 days is $1,123 a day. Spread the correction across the remaining days and check the delivery causes first — a narrow audience or learning phase will not be fixed by a late budget spike.</p></div>
+        </details>
+        <details>
+          <summary>Why is my platform spend behind my budget?</summary>
+          <div class="a"><p>Common causes are a daily budget too low to win auctions, a campaign still in its learning phase, rejected ads or a broken feed, an audience too narrow to absorb the budget, and one-day reporting lag. Check the cause before adding budget.</p></div>
+        </details>
+        <details>
+          <summary>Does perfect pacing mean my ads are profitable?</summary>
+          <div class="a"><p>No. Pacing is a control metric: it says whether the budget lands where planned. A campaign can pace at 100% while its actual ROAS sits below break-even ROAS. Decide profitability with the break-even ROAS and target ROAS first, then use pacing to stay within the budget you chose.</p></div>
+        </details>
+      </div>
+
+      <h2>Related tools</h2>
+      <div class="related">
+        <a href="../../ad-pacing/"><strong>Ad spend pacing calculator</strong><span>Pacing %, projected month-end spend, daily budget</span></a>
+        <a href="../../roas/"><strong>Break-even ROAS calculator</strong><span>Break-even and target ROAS from price, COGS, shipping and fees</span></a>
+        <a href="../../sku-margin/"><strong>SKU contribution margin & break-even calculator</strong><span>CM per unit, CM%, break-even units</span></a>
+      </div>
+
+      <h2>Related guides</h2>
+      <div class="related">
+        <a href="../breakeven-roas-formula/"><strong>How to calculate break-even ROAS from contribution margin (and avoid ad waste)</strong><span>The formula, worked examples and common mistakes</span></a>
+        <a href="../ecommerce-sku-profitability/"><strong>Hidden costs in ecommerce SKU margin: returns, payment fees, and pick-pack</strong><span>The per-unit costs that quietly erase margin</span></a>
+        <a href="../roas-vs-sku-margin/"><strong>ROAS vs SKU contribution margin: which one decides if ads are profitable?</strong><span>Connect break-even ROAS to real unit margin and set a target ROAS</span></a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../../">FinMetric Lab</a>
+        <p style="max-width:32em;margin:0">Unit economics calculators for e-commerce, SaaS and freelance operators. Formulas and assumptions are published on every page.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="../../roas/">Break-even ROAS</a></li>
+          <li><a href="../../sku-margin/">SKU contribution margin</a></li>
+          <li><a href="../../ad-pacing/">Ad spend pacing</a></li>
+          <li><a href="../../saas-ltv/">SaaS LTV / CAC</a></li>
+          <li><a href="../../saas-nrr/">SaaS NRR</a></li>
+          <li><a href="../../burn-runway/">Net burn &amp; runway</a></li>
+          <li><a href="../../freelance-rate/">Freelance rate</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="../../about/">About</a></li>
+          <li><a href="../../privacy/">Privacy policy</a></li>
+          <li><a href="../../contact/">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      FinMetric Lab provides planning estimates, not financial, tax or legal advice. Results depend on the inputs you enter and on assumptions that may not match your business. Verify material decisions with your accountant or finance lead.
+      <div class="visitor-counter" data-visitor-counter data-ns="finmetriclab" data-locale="en-US" hidden>
+        <span class="vc-label">Visitors</span>
+        <span class="vc-item">Today <strong data-vc-today>0</strong></span>
+        <span class="vc-sep" aria-hidden="true">·</span>
+        <span class="vc-item">Total <strong data-vc-total>0</strong></span>
+      </div>
+      <div class="copy">© 2026 FinMetric Lab.</div>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/js/visitor-counter.js?v=1"></script>
+</body>
+</html>

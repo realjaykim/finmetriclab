@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden Costs in Ecommerce SKU Margin: Returns, Payment Fees, and Pick-Pack — FinMetric Lab</title>
+<meta name="description" content="A checklist of the costs that quietly erase ecommerce margin — returns, payment and marketplace fees, pick-pack, shipping and discounts — with a worked per-unit table and break-even math.">
+<meta name="keywords" content="ecommerce SKU profitability, hidden costs ecommerce, product margin, returns cost, payment fees, pick and pack cost, contribution margin per unit, SKU profitability analysis">
+<meta name="robots" content="index, follow">
+<meta name="naver-site-verification" content="75491e49b6df9b9de2e1764f49eab2075cacf99f" />
+<link rel="canonical" href="https://finmetriclab.com/guide/ecommerce-sku-profitability/">
+<link rel="alternate" type="application/rss+xml" title="FinMetric Lab RSS Feed" href="https://finmetriclab.com/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FinMetric Lab">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Hidden Costs in Ecommerce SKU Margin: Returns, Payment Fees, and Pick-Pack">
+<meta property="og:description" content="Returns, payment fees, pick-pack and discounts: the per-unit costs that quietly erase ecommerce SKU margin.">
+<meta property="og:url" content="https://finmetriclab.com/guide/ecommerce-sku-profitability/">
+<meta property="og:image" content="https://finmetriclab.com/assets/og/guide-ecommerce-sku-profitability.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Hidden Costs in Ecommerce SKU Margin: Returns, Payment Fees, and Pick-Pack">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hidden Costs in Ecommerce SKU Margin: Returns, Payment Fees, and Pick-Pack">
+<meta name="twitter:description" content="Returns, payment fees, pick-pack and discounts: the per-unit costs that quietly erase ecommerce SKU margin.">
+<meta name="twitter:image" content="https://finmetriclab.com/assets/og/guide-ecommerce-sku-profitability.png">
+<meta name="twitter:image:alt" content="Hidden Costs in Ecommerce SKU Margin: Returns, Payment Fees, and Pick-Pack">
+<meta name="theme-color" content="#111827">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css?v=8">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Hidden Costs in Ecommerce SKU Margin: Returns, Payment Fees, and Pick-Pack",
+      "description": "A checklist of the costs that quietly erase ecommerce margin — returns, payment and marketplace fees, pick-pack, shipping and discounts — with a worked per-unit table and break-even math.",
+      "url": "https://finmetriclab.com/guide/ecommerce-sku-profitability/",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://finmetriclab.com/assets/og/guide-ecommerce-sku-profitability.png",
+        "width": 1200,
+        "height": 630
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://finmetriclab.com/guide/ecommerce-sku-profitability/"
+      },
+      "inLanguage": "en",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "author": {
+        "@type": "Organization",
+        "name": "FinMetric Lab",
+        "url": "https://finmetriclab.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "FinMetric Lab",
+        "url": "https://finmetriclab.com/"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "FinMetric Lab",
+        "url": "https://finmetriclab.com/"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "E-commerce SKU profitability"
+        },
+        {
+          "@type": "Thing",
+          "name": "Contribution margin"
+        },
+        {
+          "@type": "Thing",
+          "name": "Return costs"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://finmetriclab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://finmetriclab.com/#guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Hidden costs in SKU margin",
+          "item": "https://finmetriclab.com/guide/ecommerce-sku-profitability/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What costs belong in SKU contribution margin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every cost that moves when one more unit ships: landed COGS, packaging, outbound shipping and pick-pack, payment processing and marketplace fees, return leakage and chargebacks. Fixed costs such as ads, software, salaries and store subscriptions are covered by total contribution and are not part of per-unit CM."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How should returns be modelled?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Model returns as refunded price spread over shipped units: net revenue = price × (1 − return rate), with fees usually still charged on the gross price and returned units keeping their COGS and shipping. In the example, an 8% return rate takes SKU B's CM from $17.50 to $14.30 and its break-even ROAS from 2.29× to 2.57×."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a payment fee a fixed or variable cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is variable: a percentage of the transaction plus a fixed per-transaction amount (for example 2.9% + $0.30). The fixed part is proportionally heavy on small orders — on a $25 order, $0.30 alone is 1.2%. A monthly store subscription is a fixed cost and belongs outside CM."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does a 20% discount hurt margin more than 20%?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because costs stay. On SKU B, a 20% discount cuts price from $40 to $32 and fee from $6.00 to $4.80, but COGS and shipping still cost $16.50. CM falls from $14.30 to $8.14 — 43% lower — and break-even ROAS rises from 2.57× to 3.62×."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is break-even units?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Break-even units = fixed costs ÷ CM per unit. If a SKU contributes $14.30 per unit and your fixed costs are $9,000 a month, you need $9,000 ÷ $14.30 = 630 units a month to cover them before any profit."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="../../">FinMetric Lab<span class="brand-sub">Unit economics</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../#tools">Tools</a>
+      <a href="../../#guides" aria-current="page">Guides</a>
+      <a href="../../about/">About</a>
+      <a href="../../contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <div class="page-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a><span>/</span><a href="../../#guides">Guides</a><span>/</span>Hidden costs in SKU margin</nav>
+      <h1>Hidden Costs in Ecommerce SKU Margin: Returns, Payment Fees, and Pick-Pack</h1>
+      <p class="lead">Gross margin subtracts only the cost of the product. Contribution margin subtracts every cost that moves when a unit ships — returns, fees, shipping, pick-pack — and it is the number that decides whether a SKU makes money. This guide walks through the lines most often left out and shows what each one does to your break-even.</p>
+      <p class="page-meta">Guide · 19 December 2026 · E-commerce unit economics</p>
+    </div>
+
+    <article class="prose" style="margin:22px 0 0">
+      <nav class="toc" aria-label="Contents">
+        <strong>In this guide</strong>
+        <ol>
+          <li><a href="#summary">Short answer</a></li>
+          <li><a href="#table">The full per-unit P&amp;L</a></li>
+          <li><a href="#returns">Returns: the biggest hidden line</a></li>
+          <li><a href="#fees">Payment and marketplace fees</a></li>
+          <li><a href="#pickpack">Pick, pack, and shipping costs people forget</a></li>
+          <li><a href="#discounts">Discounts: why 20% off costs more than 20%</a></li>
+          <li><a href="#audit">How to audit SKU profitability</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="summary">Short answer</h2>
+      <div class="lead-note">
+        <ul>
+          <li><strong>Gross margin = price − COGS.</strong> It ignores every other cost that moves with an order.</li>
+          <li><strong>Contribution margin (CM) = net revenue − COGS − packaging &amp; shipping − payment or marketplace fees</strong>, after return leakage. It is the most you can spend to acquire one order before the SKU stops paying for itself.</li>
+          <li><strong>Break-even ROAS = net revenue ÷ CM.</strong> <strong>Break-even units = fixed costs ÷ CM per unit.</strong></li>
+          <li>Returns are modelled as refunded price spread over shipped units: net revenue = price × (1 − return rate). Fees usually stay on the gross price.</li>
+          <li>Fixed costs — tools, salaries, store subscriptions, ads — belong outside CM. Mixing them in makes every SKU look unprofitable.</li>
+        </ul>
+      </div>
+
+      <h2 id="table">The full per-unit P&amp;L</h2>
+      <p>Start with one shipped unit and subtract in order: what comes back, what the product costs, what it costs to get it out the door, and what the payment or marketplace takes. SKU B below sells for $40 through a marketplace at 15% commission and has an 8% return rate.</p>
+      <table>
+        <thead><tr><th>Line</th><th class="num">SKU B ($40, marketplace)</th><th class="num">SKU D ($59, DTC, 12% returns)</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td>Selling price</td><td class="num">$40.00</td><td class="num">$59.00</td><td>Listed price</td></tr>
+          <tr><td>Returns leakage</td><td class="num">−$3.20 (8%)</td><td class="num">−$7.08 (12%)</td><td>Refunded price spread over shipped units</td></tr>
+          <tr><td>Net revenue per shipped unit</td><td class="num">$36.80</td><td class="num">$51.92</td><td>What the unit actually brings in</td></tr>
+          <tr><td>COGS</td><td class="num">−$12.00</td><td class="num">−$18.00</td><td>Paid on every unit, returned or not</td></tr>
+          <tr><td>Packaging &amp; outbound shipping</td><td class="num">−$4.50</td><td class="num">−$8.50</td><td>SKU D includes $2.50 pick-pack</td></tr>
+          <tr><td>Fees</td><td class="num">−$6.00 (15%)</td><td class="num">−$2.01 (2.9% + $0.30)</td><td>Charged on the gross price</td></tr>
+          <tr><td>Contribution margin (CM)</td><td class="num">$14.30 (38.9%)</td><td class="num">$23.41 (45.1%)</td><td>What one shipped unit leaves</td></tr>
+          <tr><td>Break-even ROAS</td><td class="num">2.57×</td><td class="num">2.22×</td><td>Net revenue ÷ CM</td></tr>
+          <tr><td>Gross margin (price − COGS only)</td><td class="num">$28.00 (70.0%)</td><td class="num">$41.00 (69.5%)</td><td>The number that overstates ad room</td></tr>
+        </tbody>
+      </table>
+      <p>Look at the last two rows. SKU B's gross margin is 70% of price, which looks like plenty of room to buy traffic. After shipping, a 15% marketplace fee and an 8% return rate, contribution margin is $14.30 — 38.9% of net revenue. The 70% was never available to spend on ads. SKU D looks similar on gross margin (69.5%) but keeps 45.1% of net revenue because it sells direct and carries a lighter fee load, even with more returns and $2.50 of pick-pack.</p>
+
+      <h2 id="returns">Returns: the biggest hidden line</h2>
+      <p>Returns cost more than the refund. The customer gets the price back, but the unit already consumed COGS and outbound shipping, fees may stay on the original transaction, and the returned item may not be sellable as new. The calculator models returns as refunded price spread over shipped units: net revenue = price × (1 − return rate), with fees still charged on the gross price. If you know your return shipping and restocking cost per returned unit, add that as a separate line or fold it into the return rate.</p>
+      <table>
+        <thead><tr><th>Return rate (SKU B)</th><th class="num">Net revenue</th><th class="num">CM per unit</th><th class="num">CM %</th><th class="num">Break-even ROAS</th></tr></thead>
+        <tbody>
+          <tr><td>0%</td><td class="num">$40.00</td><td class="num">$17.50</td><td class="num">43.8%</td><td class="num">2.29×</td></tr>
+          <tr><td>5%</td><td class="num">$38.00</td><td class="num">$15.50</td><td class="num">40.8%</td><td class="num">2.45×</td></tr>
+          <tr><td>8%</td><td class="num">$36.80</td><td class="num">$14.30</td><td class="num">38.9%</td><td class="num">2.57×</td></tr>
+          <tr><td>12%</td><td class="num">$35.20</td><td class="num">$12.70</td><td class="num">36.1%</td><td class="num">2.77×</td></tr>
+          <tr><td>15%</td><td class="num">$34.00</td><td class="num">$11.50</td><td class="num">33.8%</td><td class="num">2.96×</td></tr>
+        </tbody>
+      </table>
+      <p>Each step up in returns removes margin per shipped unit and pushes break-even ROAS higher. Moving from 8% to 12% returns costs about $1.60 of CM per shipped unit and adds 0.20× to the ROAS you need — about the same as a 4-point rise in marketplace commission on this $40 item. If your marketplace refunds commission on returned orders, enter the net effective fee instead of the headline rate.</p>
+
+      <h2 id="fees">Payment and marketplace fees</h2>
+      <ul>
+        <li><strong>Payment processing</strong> — typically a percentage plus a fixed per-transaction fee (for example 2.9% + $0.30). The fixed part is heavy on small baskets: on a $25 order, $0.30 alone is 1.2%, taking the effective rate above 4%. Model the fixed fee per order, not only the percentage.</li>
+        <li><strong>Marketplace commission</strong> — often around 15% for third-party marketplaces and category-dependent. It is charged on the gross price, including the part that will later be refunded.</li>
+        <li><strong>Store subscriptions</strong> — a monthly platform or app fee is a fixed cost, not a per-unit cost. Keep it out of CM and cover it with units, or every SKU will look slightly worse than it is.</li>
+        <li><strong>Chargebacks and disputes</strong> — count the ones you actually lose, plus any dispute fee, as a per-order cost. A 0.5% chargeback rate on a $40 order is $0.20.</li>
+        <li><strong>International and currency fees</strong> — cross-border cards and currency conversion can add 1–3% on international orders. If you have a meaningful share of overseas sales, use a blended fee rate.</li>
+      </ul>
+
+      <h2 id="pickpack">Pick, pack, and shipping costs people forget</h2>
+      <p>Shipping is more than the label. Count each of these per order or per unit:</p>
+      <ul>
+        <li><strong>Packaging materials</strong> — box or mailer, tape, padding, insert card: commonly $0.50–$1.50 a unit.</li>
+        <li><strong>Pick-pack labour</strong> — three to five minutes at your real hourly cost. At $18 an hour, four minutes is $1.20 a unit.</li>
+        <li><strong>Outbound shipping</strong> — dimensional weight and zone matter. A bulky, light product can cost more to ship than a heavy, small one.</li>
+        <li><strong>Inbound freight, duty and storage</strong> — landed cost belongs in COGS. Storage and inbound freight can move a landed COGS from $12 to $14 or more.</li>
+        <li><strong>3PL pick-pack fees</strong> — if a fulfilment provider handles it, its per-order fee is the pick-pack line.</li>
+        <li><strong>Last-mile surcharges</strong> — residential, fuel or oversized surcharges vary by carrier and season; use an average from the last quarter.</li>
+      </ul>
+      <p>In SKU D above, $6.00 of shipping and $2.50 of pick-pack are both in the packaging and shipping line. Leaving out the $2.50 would raise CM from $23.41 to $25.91 and understate break-even ROAS from 2.22× to 2.00× — enough to approve a campaign that does not pay.</p>
+
+      <h2 id="discounts">Discounts: why 20% off costs more than 20%</h2>
+      <p>A discount lowers revenue but leaves most costs untouched, so it falls almost entirely on margin. On SKU B, a 20% off promotion cuts price from $40 to $32. Net revenue falls to $29.44 and the 15% fee falls to $4.80, but COGS and shipping still cost $16.50. CM drops from $14.30 to $8.14 — a 43% fall from a 20% discount.</p>
+      <table>
+        <thead><tr><th>Discount (SKU B, 8% returns)</th><th class="num">Price</th><th class="num">Net revenue</th><th class="num">CM per unit</th><th class="num">Break-even ROAS</th></tr></thead>
+        <tbody>
+          <tr><td>0%</td><td class="num">$40.00</td><td class="num">$36.80</td><td class="num">$14.30</td><td class="num">2.57×</td></tr>
+          <tr><td>10%</td><td class="num">$36.00</td><td class="num">$33.12</td><td class="num">$11.22</td><td class="num">2.95×</td></tr>
+          <tr><td>20%</td><td class="num">$32.00</td><td class="num">$29.44</td><td class="num">$8.14</td><td class="num">3.62×</td></tr>
+          <tr><td>30%</td><td class="num">$28.00</td><td class="num">$25.76</td><td class="num">$5.06</td><td class="num">5.09×</td></tr>
+        </tbody>
+      </table>
+      <p>This is why a discount campaign needs its own ROAS target. At 20% off, SKU B needs 3.62× to break even instead of 2.57×. If you run ads to the discounted price with the same target ROAS as usual, you will lose money on every order. Either accept a lower target for clearance stock or use bundle and threshold offers that raise average order value instead of cutting unit price.</p>
+
+      <h2 id="audit">How to audit SKU profitability</h2>
+      <ol>
+        <li><strong>Start from net revenue.</strong> Use the return rate from the last 90 days by SKU, not the catalogue average.</li>
+        <li><strong>List every variable cost per shipped unit.</strong> COGS (landed), packaging, outbound shipping, pick-pack, payment and marketplace fees, return leakage, chargebacks.</li>
+        <li><strong>Keep fixed costs separate.</strong> Ads, software, salaries and subscriptions are covered by the total contribution of all units.</li>
+        <li><strong>Compute CM and CM%.</strong> The <a href="../../sku-margin/">SKU contribution margin calculator</a> returns CM per unit, CM%, break-even units and break-even revenue from these inputs.</li>
+        <li><strong>Compare actual ROAS with each SKU's break-even.</strong> A blended campaign ROAS hides a winner and a loser sold through the same ad set. Use the <a href="../../roas/">break-even ROAS calculator</a> per SKU.</li>
+        <li><strong>Re-run when a cost moves.</strong> A supplier increase, a fee change or a higher return rate shifts break-even immediately; a quarterly review is not enough.</li>
+      </ol>
+      <p>Fixed costs come on top of CM: break-even units = fixed costs ÷ CM per unit. If a SKU cannot clear its share of fixed costs at a realistic volume, the answer is price, cost or channel — not more ad spend. The companion guide <a href="../roas-vs-sku-margin/">ROAS vs SKU contribution margin</a> connects the two calculations in detail, and <a href="../ad-spend-pacing-framework/">the pacing framework</a> keeps ad budget from running ahead of margin.</p>
+
+
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">
+        <details open>
+          <summary>What costs belong in SKU contribution margin?</summary>
+          <div class="a"><p>Every cost that moves when one more unit ships: landed COGS, packaging, outbound shipping and pick-pack, payment processing and marketplace fees, return leakage and chargebacks. Fixed costs such as ads, software, salaries and store subscriptions are covered by total contribution and are not part of per-unit CM.</p></div>
+        </details>
+        <details>
+          <summary>How should returns be modelled?</summary>
+          <div class="a"><p>Model returns as refunded price spread over shipped units: net revenue = price × (1 − return rate), with fees usually still charged on the gross price and returned units keeping their COGS and shipping. In the example, an 8% return rate takes SKU B&#x27;s CM from $17.50 to $14.30 and its break-even ROAS from 2.29× to 2.57×.</p></div>
+        </details>
+        <details>
+          <summary>Is a payment fee a fixed or variable cost?</summary>
+          <div class="a"><p>It is variable: a percentage of the transaction plus a fixed per-transaction amount (for example 2.9% + $0.30). The fixed part is proportionally heavy on small orders — on a $25 order, $0.30 alone is 1.2%. A monthly store subscription is a fixed cost and belongs outside CM.</p></div>
+        </details>
+        <details>
+          <summary>Why does a 20% discount hurt margin more than 20%?</summary>
+          <div class="a"><p>Because costs stay. On SKU B, a 20% discount cuts price from $40 to $32 and fee from $6.00 to $4.80, but COGS and shipping still cost $16.50. CM falls from $14.30 to $8.14 — 43% lower — and break-even ROAS rises from 2.57× to 3.62×.</p></div>
+        </details>
+        <details>
+          <summary>What is break-even units?</summary>
+          <div class="a"><p>Break-even units = fixed costs ÷ CM per unit. If a SKU contributes $14.30 per unit and your fixed costs are $9,000 a month, you need $9,000 ÷ $14.30 = 630 units a month to cover them before any profit.</p></div>
+        </details>
+      </div>
+
+      <h2>Related tools</h2>
+      <div class="related">
+        <a href="../../sku-margin/"><strong>SKU contribution margin & break-even calculator</strong><span>CM per unit, CM%, break-even units and revenue</span></a>
+        <a href="../../roas/"><strong>Break-even ROAS calculator</strong><span>Break-even and target ROAS from price, COGS, shipping and fees</span></a>
+        <a href="../../ad-pacing/"><strong>Ad spend pacing calculator</strong><span>Pacing %, projected month-end spend, daily budget</span></a>
+      </div>
+
+      <h2>Related guides</h2>
+      <div class="related">
+        <a href="../roas-vs-sku-margin/"><strong>ROAS vs SKU contribution margin: which one decides if ads are profitable?</strong><span>Connect break-even ROAS to real unit margin and set a target ROAS</span></a>
+        <a href="../breakeven-roas-formula/"><strong>How to calculate break-even ROAS from contribution margin (and avoid ad waste)</strong><span>The formula, worked examples and common mistakes</span></a>
+        <a href="../ad-spend-pacing-framework/"><strong>Daily ad spend pacing: catching over/under-delivery before month-end</strong><span>Pacing %, projected spend and daily correction budget</span></a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../../">FinMetric Lab</a>
+        <p style="max-width:32em;margin:0">Unit economics calculators for e-commerce, SaaS and freelance operators. Formulas and assumptions are published on every page.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="../../roas/">Break-even ROAS</a></li>
+          <li><a href="../../sku-margin/">SKU contribution margin</a></li>
+          <li><a href="../../ad-pacing/">Ad spend pacing</a></li>
+          <li><a href="../../saas-ltv/">SaaS LTV / CAC</a></li>
+          <li><a href="../../saas-nrr/">SaaS NRR</a></li>
+          <li><a href="../../burn-runway/">Net burn &amp; runway</a></li>
+          <li><a href="../../freelance-rate/">Freelance rate</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="../../about/">About</a></li>
+          <li><a href="../../privacy/">Privacy policy</a></li>
+          <li><a href="../../contact/">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      FinMetric Lab provides planning estimates, not financial, tax or legal advice. Results depend on the inputs you enter and on assumptions that may not match your business. Verify material decisions with your accountant or finance lead.
+      <div class="visitor-counter" data-visitor-counter data-ns="finmetriclab" data-locale="en-US" hidden>
+        <span class="vc-label">Visitors</span>
+        <span class="vc-item">Today <strong data-vc-today>0</strong></span>
+        <span class="vc-sep" aria-hidden="true">·</span>
+        <span class="vc-item">Total <strong data-vc-total>0</strong></span>
+      </div>
+      <div class="copy">© 2026 FinMetric Lab.</div>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/js/visitor-counter.js?v=1"></script>
+</body>
+</html>
